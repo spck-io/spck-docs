@@ -1,255 +1,99 @@
 # <a name="cli-reference"></a>Referensi CLI
 
-## <a name="key-features"></a>Fitur Utama
+<a name="key-features"></a>
 
-- **Filesystem Jarak Jauh**: Akses dan edit file lokal dari aplikasi mobile Spck Editor
-- **Integrasi Git**: Operasi git lengkap (commit, push, pull, manajemen branch) — memerlukan Git 2.20.0+
-- **Akses Terminal**: Sesi terminal interaktif dengan xterm.js
-- **Browser Proxy**: Pratinjau server lokal Anda dalam tampilan browser layar penuh di dalam Spck Editor
-- **Pencarian Cepat**: Pencarian file yang dioptimalkan dengan deteksi ripgrep otomatis (100x lebih cepat saat terinstal)
-- **Agen AI Coding Lokal (ACP)**: Jalankan Claude Code, Codex, atau Gemini CLI dari AI Chat Spck Editor melalui [Agent Client Protocol](https://agentclientprotocol.com/). Agen berjalan di mesin Anda dengan langganan Anda sendiri. Lihat [Agen AI Coding di Mobile (ACP)](./cli-acp).
-- **Fast Lane** (Supporter & Gold): Koneksi WebRTC peer-to-peer langsung antara Spck Editor dan CLI, rata-rata 2x lebih cepat daripada relay. Lihat [Fast Lane](#fast-lane).
-- **Aman**: Permintaan yang ditandatangani secara kriptografis dengan autentikasi Firebase opsional
+Baru mengenal CLI? Mulailah dengan [Memulai](./cli-start).
 
-## <a name="relay-server"></a>Server Relay
+## <a name="commands"></a>Perintah
 
-CLI terhubung ke Spck Editor melalui server relay yang meneruskan pesan di antara keduanya. Pada pertama kali dijalankan, CLI secara otomatis memilih server relay dengan latensi terendah dan menyimpan preferensi ke `~/.spck-editor/.credentials.json`.
+<a name="cli-commands"></a>
 
-**PENTING**: Baik CLI maupun klien Spck Editor harus menggunakan server relay yang sama untuk terhubung. Jika klien tidak dapat menemukan CLI, verifikasi bahwa kedua sisi telah memilih server relay yang sama.
+| Perintah | Fungsinya |
+| --- | --- |
+| `spck` | Menjalankan CLI di folder saat ini |
+| `spck --setup` | Menjalankan wizard penyiapan lagi |
+| `spck --account` | Menampilkan email akun dan langganan Anda |
+| `spck --logout` | Logout serta menghapus kredensial dan pengaturan koneksi yang tersimpan |
+| `spck -r <dir>`, `--root <dir>` | Menyajikan folder lain untuk sesi ini |
+| `spck -c <file>`, `--config <file>` | Memakai [file konfigurasi](./cli-config) lain |
+| `spck -s <host>`, `--server <host>` | Memakai [server relay](#relay-server) tertentu |
+| `spck --no-language-server` | Mematikan server bahasa TypeScript dan Python jarak jauh |
+| `spck --locale <code>` | Mengatur bahasa CLI, misalnya `en`, `ja`, atau `zh-Hans` |
+| `spck -h`, `spck -v` | Menampilkan bantuan atau versi |
 
-### Server Relay yang Tersedia
+## <a name="dashboard"></a>Dasbor
 
-| Wilayah       | URL                 |
-| ------------- | ------------------- |
-| Eropa         | `cli-eu-1.spck.io`  |
-| Amerika Utara | `cli-na-1.spck.io`  |
-| Asia Selatan  | `cli-sas-1.spck.io` |
-| Asia Timur    | `cli-ea-1.spck.io`  |
+Di terminal interaktif, `spck` membuka dasbor layar penuh. Dasbor menampilkan editor yang terhubung, ping, jenis koneksi (Relay atau Jalur Cepat), dan pengaturan. Saat dijalankan dari pipe atau sebagai layanan, CLI mencetak log teks biasa.
 
-### Mengganti Server Relay
+| Tampilan | Tombol |
+| --- | --- |
+| Utama | `l` log · `c` kode QR · `r` relay · `m` terminal · `w` cegah komputer tidur · `q` `q` keluar |
+| Pengaturan (tampilan utama) | `t` terminal · `b` pratinjau browser · `a` agen AI · `s` server bahasa · `u` verifikasi pengguna · `f` Jalur Cepat · `p` prompt ringkas · `i` wajibkan PIN |
+| Log | `↑` `↓` atau `j` `k` gulir · `PgUp` `PgDn` per halaman · `←` `→` geser · `g` `G` atas / bawah · `Esc` kembali |
+| Terminal | `↑` `↓` atau `j` `k` pilih · `x` `x` tutup · `Esc` kembali |
+| Relay | `↑` `↓` pilih · `Enter` ganti · `Esc` kembali |
 
-```bash
-# Use a specific relay server
-spck --server cli-eu-1.spck.io
+`Ctrl+L` menggambar ulang layar. `Ctrl+C` keluar; tekan sekali lagi untuk langsung keluar.
 
-# Short form
-spck -s cli-na-1.spck.io
-```
+## <a name="relay-server"></a>Server relay
 
-Penggantian disimpan dan digunakan kembali pada jalankan berikutnya. Untuk menjalankan ulang pemilihan otomatis, hapus kredensial Anda dan mulai ulang:
+CLI dan editor bertemu melalui server relay. Saat pertama kali dijalankan, CLI memilih relay tercepat dan mengingatnya.
 
-```bash
-spck --logout
-spck
-```
+| Relay | Host |
+| --- | --- |
+| Relay US | `cli-na-1.spck.io` |
+| Relay EU | `cli-eu-1.spck.io` |
+| Relay Asia | `cli-ea-1.spck.io` |
 
-### Memilih Server Relay di Spck Editor
+**Anda tidak memilih relay di editor.** Kode QR membawa relay milik CLI. Saat Anda memasukkan ID Klien secara manual, editor memulai dari relay terdekat, yang lalu meneruskannya ke relay milik CLI.
 
-Saat menghubungkan dari aplikasi mobile melalui **Link Remote Server**, pilih server relay yang sama dari dropdown **Relay Server** yang digunakan oleh CLI. Nama server relay ditampilkan di output CLI setelah terhubung.
+Untuk berganti, tekan `r` di dasbor untuk melihat ping setiap relay, atau mulai dengan `spck -s <host>`. Pilihan Anda disimpan. Host lama `cli-sa-1` dan `cli-sas-1` masih berfungsi dan mengarah ke Relay US dan Relay Asia.
 
-## <a name="fast-lane"></a>Fast Lane
+## <a name="fast-lane"></a>Jalur Cepat (Fast Lane)
 
-Fast Lane adalah fitur premium untuk pelanggan **Supporter** dan **Gold**. Alih-alih mengirim setiap pesan melalui server relay, Spck Editor terhubung **langsung ke CLI Anda** menggunakan WebRTC (peer-to-peer). Dengan menghilangkan perantara relay dan mengurangi bolak-balik data, Fast Lane **rata-rata 2x lebih cepat daripada relay**, sehingga operasi file, pencarian, Git, dan input terminal terasa jauh lebih responsif.
+Jalur Cepat menghubungkan editor **langsung** ke CLI melalui WebRTC, alih-alih meneruskan setiap pesan lewat relay. Rata-rata sekitar 2× lebih cepat, sehingga file, pencarian, Git, dan terminal terasa lebih responsif. Relay tetap dipakai untuk menyiapkan koneksi.
 
-Server relay tetap diperlukan: di sanalah CLI Anda terdaftar, dan relay menengahi handshake awal antara editor dan CLI. Setelah jalur langsung terbentuk, data proyek Anda mengalir melaluinya, bukan melalui relay.
+**Memerlukan:** langganan Pendukung atau Emas pada akun yang dipakai login di CLI, Spck CLI 0.7.0+, dan dukungan WebRTC di kedua perangkat.
 
-### Persyaratan
+**Mengaktifkan atau menonaktifkan:**
 
-- Langganan **Supporter** atau **Gold** yang aktif pada akun yang digunakan untuk masuk di CLI
-- Spck CLI **0.7.0 atau lebih baru** (`npm i -g spck`)
-- Dukungan WebRTC, baik di perangkat yang menjalankan Spck Editor maupun di mesin yang menjalankan CLI
+- **Editor:** gunakan sakelar **⚡ Jalur Cepat** di **Hubungkan ke CLI**, atau saat mengedit koneksi. Sakelar ini aktif secara default untuk koneksi baru pada Pendukung dan Emas, dan nonaktif secara default di Lite.
+- **CLI:** tekan `f` di dasbor, atau atur [`fastLane.enabled`](./cli-config#fast-lane-settings). Mulai ulang CLI untuk menerapkannya.
 
-### Mengaktifkan atau Menonaktifkan Fast Lane
+Panel Berkas menunjukkan koneksi yang sedang Anda pakai, misalnya `Fast Lane · 24 ms` atau `Relay · 80 ms`.
 
-**Di Spck Editor:** Buka **Link Remote Server** (atau edit koneksi yang sudah ada dari menu) lalu gunakan sakelar **⚡ Fast Lane**. Sakelar ini aktif secara default untuk koneksi baru pada akun Supporter dan Gold.
+**Jika Jalur Cepat tidak dapat terhubung**, editor kembali ke relay dan memberi tahu alasannya. Penyebab umum: CLI versi lama (`npm i -g spck`), Jalur Cepat dimatikan di CLI, tidak ada WebRTC di salah satu sisi, atau jaringan yang memblokir lalu lintas peer-to-peer.
 
-**Di CLI:** Fast Lane aktif secara default. Tekan **`f`** di dasbor CLI untuk mengaktifkan atau menonaktifkannya pada proyek saat ini, atau atur `fastLane.enabled` di [konfigurasi proyek](./cli-config#fast-lane-settings). Perubahan berlaku setelah CLI dimulai ulang. Nonaktifkan di jaringan yang memblokir lalu lintas peer-to-peer.
+**Keamanan:** WebRTC mengenkripsi lalu lintas (DTLS), dan bukti login CLI terikat pada sesi tersebut. Permintaan tetap ditandatangani, sama seperti di relay.
 
-Dasbor CLI menampilkan status Fast Lane saat ini (aktif, tersedia, dinonaktifkan, atau tidak tersedia di platform ini), dan panel File di Spck Editor menampilkan transport yang sedang digunakan beserta ping saat ini, misalnya `Fast Lane · 24 ms` atau `Relay · 80 ms`.
+## <a name="connection-limits"></a>Paket dan batasan
 
-### Fallback Otomatis
+| Paket | CLI sekaligus | Waktu harian | Jalur Cepat |
+| --- | :---: | :---: | :---: |
+| Gratis | 1 | 30 menit | — |
+| Pendukung | 2 | Tanpa batas | ✓ |
+| Emas | 5 | Tanpa batas | ✓ |
 
-Jika koneksi langsung tidak dapat dibuat, Spck Editor otomatis beralih ke relay agar Anda tetap bisa bekerja, dan menampilkan pemberitahuan yang menjelaskan alasannya. Alasan umum:
+- Batas harian gratis direset pukul 00:00 UTC.
+- Setiap CLI yang berjalan memakai satu slot. Hanya satu editor yang dapat terhubung ke sebuah CLI dalam satu waktu.
+- Batasan mengikuti akun yang dipakai login di **CLI**, termasuk saat Anda terhubung dari Lite. Lihat [Paket](./plans#remote-projects).
+- Jalankan `spck --account` untuk melihat paket Anda.
 
-- CLI sudah usang — perbarui dengan `npm i -g spck`
-- Fast Lane dinonaktifkan di konfigurasi proyek CLI
-- WebRTC tidak tersedia di mesin yang menjalankan CLI, atau di perangkat Anda
-- Server relay belum mendukung Fast Lane
-- Jaringan memblokir jalur peer-to-peer langsung (misalnya firewall perusahaan yang ketat atau NAT)
+## <a name="troubleshooting"></a>Pemecahan masalah
 
-### Keamanan
+<a name="daily-workflow"></a>
 
-Lalu lintas Fast Lane dienkripsi end-to-end oleh WebRTC (DTLS). Selain itu, handshake autentikasi CLI terikat pada sesi DTLS tertentu, sehingga CLI harus membuktikan bahwa ia memegang rahasia koneksi Anda pada kanal yang sama persis sebelum data proyek apa pun dipertukarkan. Semua permintaan tetap ditandatangani secara kriptografis, sama seperti pada relay. Lihat [Keamanan CLI](./cli-config#security).
+| Masalah | Solusi |
+| --- | --- |
+| Editor tidak menemukan CLI | Pastikan keduanya memakai **relay yang sama**. Lalu coba `spck --logout` dan `spck`. Pastikan firewall Anda mengizinkan lalu lintas WebSocket di port 443. |
+| "Jalur Cepat tidak tersedia … menggunakan relay" | Anda masih terhubung melalui relay. Lihat [Jalur Cepat](#fast-lane) untuk penyebabnya. |
+| Kode QR tidak dapat dipindai | Pindai dari **Hubungkan ke CLI** di Spck Editor, atau perbesar terminal. Hindari aplikasi QR pihak ketiga: kode tersebut berisi rahasia Anda. |
+| Direktori root tidak ditemukan | Jalankan `spck --setup`, atau `spck --root /correct/path`. |
+| Pengaturan tampak rusak | Jalankan `spck --logout`, lalu `spck --setup`. |
+| Git tidak berfungsi | Instal Git 2.20+ dan periksa dengan `git --version`. |
+| Pencarian lambat | Instal ripgrep (`brew install ripgrep`, `sudo apt-get install ripgrep`, atau `choco install ripgrep`). CLI menemukannya secara otomatis. |
+| Izin ditolak | Jalankan CLI sebagai pengguna pemilik file. Jangan memakai `sudo`. |
+| "Batas maksimum X koneksi CLI tercapai" | Tutup CLI lain yang sedang berjalan, atau upgrade. Lihat [batasan](#connection-limits). |
+| "Batas harian gratis … telah tercapai" | Tunggu reset pukul 00:00 UTC, atau upgrade ke Pendukung atau Emas. |
 
-## <a name="daily-workflow"></a>Alur Kerja Harian
-
-### Memulai Sesi Anda
-
-```bash
-cd /path/to/project
-spck
-# Connect from mobile app (auto-connects to saved server)
-# Start coding
-```
-
-### Mengedit File
-
-1. Jelajahi file di aplikasi mobile
-2. Ketuk untuk membuka dan mengedit
-3. File tersimpan secara otomatis ke komputer Anda
-
-### Menjalankan Perintah Git
-
-**Opsi 1 - GUI Aplikasi Mobile:**
-
-- Buka panel Git
-- Lihat perubahan, stage file
-- Commit dan push
-
-**Opsi 2 - Terminal:**
-
-```bash
-git status
-git add .
-git commit -m "Update feature"
-git push
-```
-
-### Sesi Terminal
-
-Ketuk ikon terminal di aplikasi mobile untuk akses shell penuh dengan izin pengguna Anda.
-
-### Mengakhiri Sesi Anda
-
-```bash
-# Keep CLI running for quick reconnects (recommended)
-# Or stop with Ctrl+C
-```
-
-## <a name="troubleshooting"></a>Pemecahan Masalah
-
-### Direktori Root Tidak Ditemukan
-
-```bash
-# Reconfigure with correct path
-spck --setup
-
-# Or specify directly
-spck --root /correct/path/to/project
-```
-
-### Konfigurasi Rusak
-
-```bash
-# Clear settings and start fresh
-spck --logout
-spck --setup
-```
-
-### Masalah Koneksi
-
-1. Periksa koneksi internet
-2. Verifikasi bahwa CLI dan Spck Editor keduanya menggunakan **server relay yang sama** (ditampilkan di output CLI setelah terhubung)
-3. Coba logout dan hubungkan kembali:
-   ```bash
-   spck --logout
-   spck
-   ```
-4. Periksa pengaturan firewall — pastikan koneksi WebSocket (port 443) diizinkan
-5. Jika muncul pemberitahuan bahwa Fast Lane tidak tersedia dan relay digunakan, koneksi tetap berfungsi melalui relay. Lihat bagian "Fallback Otomatis" di [Fast Lane](#fast-lane) untuk alasan dan solusinya
-
-### Kode QR Tidak Dapat Dipindai
-
-- Pindai dari Spck Editor: Proyek → Proyek Baru → Tautkan Server Jarak Jauh, lalu ketuk ikon kode QR
-- Jika terminal terlalu kecil untuk menampilkan kode, CLI menampilkan ukuran yang diperlukan. Perbesar jendela, atau masukkan detailnya secara manual di dialog yang sama
-- Hindari pemindai pihak ketiga, yang dapat mengekspos kunci rahasia Anda
-
-### Operasi Git Tidak Berfungsi
-
-1. Verifikasi Git sudah terinstal:
-
-   ```bash
-   git --version  # Requires 2.20.0+
-   ```
-
-2. Instal jika diperlukan:
-
-   ```bash
-   # macOS
-   brew install git
-
-   # Ubuntu/Debian
-   sudo apt-get install git
-
-   # Windows: Download from git-scm.com
-   ```
-
-### Performa Pencarian Lambat
-
-Instal ripgrep untuk pencarian 100x lebih cepat:
-
-```bash
-# macOS
-brew install ripgrep
-
-# Ubuntu/Debian
-sudo apt-get install ripgrep
-
-# Windows (Chocolatey)
-choco install ripgrep
-
-# CLI automatically detects and uses ripgrep
-```
-
-### Izin Ditolak
-
-```bash
-# View permissions
-ls -la /path/to/file
-
-# Fix if needed
-chmod 644 /path/to/file
-
-# Don't use sudo - CLI should run as the user who owns the files
-```
-
-## <a name="connection-limits"></a>Batas Koneksi
-
-Lite mendukung pengeditan proyek di komputer desktop atau VM publik melalui Spck CLI. Proyek Jarak Jauh memerlukan **akun Spck dan langganan Spck aktif**, terpisah dari pembelian satu kali Lite. Langganan membantu menanggung biaya berkelanjutan untuk hosting, pengoperasian, dan pemeliharaan server Spck. Alat pengeditan lokal dan Git yang disertakan tetap dapat digunakan tanpa langganan.
-
-Jumlah maksimum koneksi CLI simultan dan batas penggunaan harian bergantung pada jenis akun Anda:
-
-| Paket     | Koneksi CLI | Batas Harian | Fast Lane |
-| --------- | ----------- | ------------ | --------- |
-| Gratis    | 1           | 30 menit     | —         |
-| Supporter | 2           | Tidak terbatas | ✓         |
-| Gold      | 5           | Tidak terbatas | ✓         |
-
-Penggunaan tingkat gratis direset setiap hari pada pukul 12:00 AM UTC.
-
-Ketika batas koneksi tercapai:
-
-```
-⚠️  Maximum of X CLI connections reached.
-Close other CLI instances and try again.
-```
-
-Ketika batas tingkat gratis harian tercapai:
-
-```
-⚠️  Daily free tier limit of 30 minutes has been reached.
-Upgrade to continue using CLI.
-```
-
-Periksa koneksi aktif:
-
-```bash
-spck --account
-```
-
-> 💡 **Catatan**: Hanya satu perangkat mobile yang dapat terhubung ke instans CLI pada satu waktu. Setiap instans CLI menggunakan satu slot koneksi.
-
-## <a name="support"></a>Dukungan
-
-- **Situs Web**: [https://spck.io](https://spck.io)
-- **Dukungan**: Hubungi melalui aplikasi mobile Spck Editor
+<a name="support"></a>Masih buntu? Kirim email ke [support@spck.io](mailto:support@spck.io) atau gunakan **Laporkan Masalah** di preferensi Spck Editor.

@@ -1,255 +1,99 @@
 # <a name="cli-reference"></a>CLI 参考
 
-## <a name="key-features"></a>核心功能
+<a name="key-features"></a>
 
-- **远程文件系统**：通过 Spck Editor 移动应用访问和编辑本地文件
-- **Git 集成**：完整的 Git 操作支持（提交、推送、拉取、分支管理）— 需要 Git 2.20.0 及以上版本
-- **终端访问**：基于 xterm.js 的交互式终端会话
-- **浏览器代理**：在 Spck Editor 内以全屏浏览器视图预览本地服务器
-- **快速搜索**：自动检测 ripgrep 的优化文件搜索（安装后速度提升 100 倍）
-- **本地 AI 编程助手 (ACP)**：通过 [Agent Client Protocol](https://agentclientprotocol.com/)，从 Spck Editor 的 AI 聊天中驱动 Claude Code、Codex 或 Gemini CLI。智能体在您的本地机器上使用您自己的订阅运行。请参阅 [移动端 AI 编程助手 (ACP)](./cli-acp)。
-- **Fast Lane**（Supporter 和 Gold）：Spck Editor 与 CLI 之间的 WebRTC 点对点直连，平均速度是中继的 2 倍。参见 [Fast Lane](#fast-lane)。
-- **安全可靠**：加密签名请求，支持可选的 Firebase 身份验证
+第一次使用 CLI？请先阅读[快速入门](./cli-start)。
+
+## <a name="commands"></a>命令
+
+<a name="cli-commands"></a>
+
+| 命令 | 作用 |
+| --- | --- |
+| `spck` | 在当前文件夹中启动 CLI |
+| `spck --setup` | 重新运行设置向导 |
+| `spck --account` | 显示您的账户邮箱和订阅 |
+| `spck --logout` | 退出登录，并清除保存的凭据和连接设置 |
+| `spck -r <dir>`、`--root <dir>` | 本次运行改为提供另一个文件夹 |
+| `spck -c <file>`、`--config <file>` | 使用另一个[配置文件](./cli-config) |
+| `spck -s <host>`、`--server <host>` | 使用指定的[中继服务器](#relay-server) |
+| `spck --no-language-server` | 关闭远程 TypeScript 和 Python 语言服务器 |
+| `spck --locale <code>` | 设置 CLI 的语言，例如 `en`、`ja` 或 `zh-Hans` |
+| `spck -h`、`spck -v` | 显示帮助或版本 |
+
+## <a name="dashboard"></a>仪表盘
+
+在交互式终端中，`spck` 会打开全屏仪表盘，显示已连接的编辑器、延迟、连接类型（中继或快速通道）以及设置。从管道或服务中运行时，它会改为输出纯文本日志。
+
+| 视图 | 按键 |
+| --- | --- |
+| 主视图 | `l` 日志 · `c` 二维码 · `r` 中继 · `m` 终端 · `w` 防止电脑休眠 · `q` `q` 退出 |
+| 设置（主视图） | `t` 终端 · `b` 浏览器预览 · `a` AI 代理 · `s` 语言服务器 · `u` 用户验证 · `f` 快速通道 · `p` 紧凑提示符 · `i` 要求 PIN |
+| 日志 | `↑` `↓` 或 `j` `k` 滚动 · `PgUp` `PgDn` 翻页 · `←` `→` 左右移动 · `g` `G` 顶部 / 底部 · `Esc` 返回 |
+| 终端 | `↑` `↓` 或 `j` `k` 选择 · `x` `x` 关闭 · `Esc` 返回 |
+| 中继 | `↑` `↓` 选择 · `Enter` 切换 · `Esc` 返回 |
+
+`Ctrl+L` 重绘屏幕。`Ctrl+C` 退出；再按一次可立即退出。
 
 ## <a name="relay-server"></a>中继服务器
 
-CLI 通过中继服务器与 Spck Editor 连接，该服务器负责在两者之间转发消息。首次运行时，CLI 会自动选择延迟最低的中继服务器，并将偏好保存到 `~/.spck-editor/.credentials.json`。
+CLI 和编辑器通过中继服务器会合。首次运行时，CLI 会选出最快的中继并记住它。
 
-**重要提示**：CLI 和 Spck Editor 客户端必须使用同一个中继服务器才能连接。如果客户端无法找到 CLI，请确认两端选择了相同的中继服务器。
+| 中继 | 主机 |
+| --- | --- |
+| Relay US | `cli-na-1.spck.io` |
+| Relay EU | `cli-eu-1.spck.io` |
+| Relay Asia | `cli-ea-1.spck.io` |
 
-### 可用中继服务器
+**无需在编辑器中选择中继。** 二维码中带有 CLI 所用的中继。手动输入客户端 ID 时，编辑器会先连接最近的中继，再由它转到 CLI 所在的中继。
 
-| 地区        | URL                 |
-| ------------- | ------------------- |
-| 欧洲        | `cli-eu-1.spck.io`  |
-| 北美 | `cli-na-1.spck.io`  |
-| 南亚    | `cli-sas-1.spck.io` |
-| 东亚     | `cli-ea-1.spck.io`  |
+要切换中继，请在仪表盘中按 `r` 查看每个中继的延迟，或用 `spck -s <host>` 启动。您的选择会被保存。旧主机 `cli-sa-1` 和 `cli-sas-1` 仍然可用，分别指向 Relay US 和 Relay Asia。
 
-### 覆盖中继服务器
+## <a name="fast-lane"></a>快速通道（Fast Lane）
 
-```bash
-# 使用指定的中继服务器
-spck --server cli-eu-1.spck.io
+快速通道通过 WebRTC 把编辑器与 CLI **直接** 连接起来，而不是让每条消息都经过中继。平均速度约为中继的 2 倍，因此文件、搜索、Git 和终端的响应都更快。建立连接时仍会用到中继。
 
-# 简写形式
-spck -s cli-na-1.spck.io
-```
+**要求：** CLI 所登录的账户拥有支持者或金方案订阅，使用 Spck CLI 0.7.0+，并且两台设备都支持 WebRTC。
 
-覆盖设置将被保存并在后续运行中复用。如需重新自动选择，请清除凭证后重启：
+**开启或关闭：**
 
-```bash
-spck --logout
-spck
-```
+- **编辑器：** 在 **连接到 CLI** 中或编辑连接时，使用 **⚡ 快速通道** 开关。支持者和金方案的新连接默认开启，Lite 中默认关闭。
+- **CLI：** 在仪表盘中按 `f`，或设置 [`fastLane.enabled`](./cli-config#fast-lane-settings)。重启 CLI 后生效。
 
-### 在 Spck Editor 中选择中继服务器
+文件面板会显示当前使用的连接，例如 `Fast Lane · 24 ms` 或 `Relay · 80 ms`。
 
-通过移动应用的 **Link Remote Server** 功能连接时，请在 **Relay Server** 下拉菜单中选择与 CLI 相同的中继服务器。CLI 连接后，输出中会显示中继服务器名称。
+**如果快速通道无法连接**，编辑器会回退到中继，并告诉您原因。常见原因：CLI 版本过旧（`npm i -g spck`）、CLI 中关闭了快速通道、某一端不支持 WebRTC，或者网络阻止了点对点流量。
 
-## <a name="fast-lane"></a>Fast Lane
+**安全：** WebRTC 会加密流量（DTLS），CLI 的登录证明与这一特定会话绑定。请求仍然像经过中继时一样进行签名。
 
-Fast Lane 是面向 **Supporter** 和 **Gold** 订阅用户的高级功能。Spck Editor 不再让每条消息都经过中继服务器，而是使用 WebRTC（点对点）**直接连接到您的 CLI**。由于省去了中继这一跳并减少了往返次数，Fast Lane **平均速度是中继的 2 倍**，文件操作、搜索、Git 和终端输入的响应都会明显更流畅。
+## <a name="connection-limits"></a>方案与限制
 
-中继服务器仍然是必需的：您的 CLI 在其上注册，并由它协调编辑器与 CLI 之间的初始握手。直连通道建立后，项目数据会通过该通道传输，而不再经过中继。
+| 方案 | 可同时连接的 CLI | 每日时长 | 快速通道 |
+| --- | :---: | :---: | :---: |
+| 免费 | 1 | 30 分钟 | — |
+| 支持者 | 2 | 无限制 | ✓ |
+| 金 | 5 | 无限制 | ✓ |
 
-### 要求
-
-- CLI 所登录账户拥有有效的 **Supporter** 或 **Gold** 订阅
-- Spck CLI **0.7.0 或更高版本**（`npm i -g spck`）
-- 运行 Spck Editor 的设备和运行 CLI 的机器都支持 WebRTC
-
-### 开启或关闭 Fast Lane
-
-**在 Spck Editor 中：** 打开 **Link Remote Server**（或从菜单编辑已有连接），使用 **⚡ Fast Lane** 开关。对于 Supporter 和 Gold 账户，新建连接默认开启。
-
-**在 CLI 中：** Fast Lane 默认启用。在 CLI 仪表盘中按 **`f`** 可为当前项目切换开关，也可以在[项目配置](./cli-config#fast-lane-settings)中设置 `fastLane.enabled`。更改在重启 CLI 后生效。在屏蔽点对点流量的网络中请将其关闭。
-
-CLI 仪表盘会显示当前的 Fast Lane 状态（已启用、可用、已关闭或此平台不可用），Spck Editor 的文件面板则会显示当前使用的传输方式及延迟，例如 `Fast Lane · 24 ms` 或 `Relay · 80 ms`。
-
-### 自动回退
-
-如果无法建立直连，Spck Editor 会自动回退到中继，让您可以继续工作，并显示说明原因的提示。常见原因：
-
-- CLI 版本过旧 — 请使用 `npm i -g spck` 更新
-- CLI 项目配置中已关闭 Fast Lane
-- 运行 CLI 的机器或您的设备不支持 WebRTC
-- 中继服务器尚不支持 Fast Lane
-- 网络阻止了点对点直连路径（例如严格的企业防火墙或 NAT）
-
-### 安全
-
-Fast Lane 流量由 WebRTC（DTLS）进行端到端加密。此外，CLI 的身份验证握手与具体的 DTLS 会话绑定，因此在交换任何项目数据之前，CLI 必须在该通道上证明自己持有您的连接密钥。所有请求仍与中继一样经过加密签名。参见 [CLI 安全](./cli-config#security)。
-
-## <a name="daily-workflow"></a>日常工作流程
-
-### 开始会话
-
-```bash
-cd /path/to/project
-spck
-# 从移动应用连接（自动连接到已保存的服务器）
-# 开始编写代码
-```
-
-### 编辑文件
-
-1. 在移动应用中浏览文件
-2. 点击打开并编辑
-3. 文件自动保存到您的计算机
-
-### 运行 Git 命令
-
-**方式一 - 移动应用图形界面：**
-
-- 打开 Git 面板
-- 查看变更，暂存文件
-- 提交并推送
-
-**方式二 - 终端：**
-
-```bash
-git status
-git add .
-git commit -m "Update feature"
-git push
-```
-
-### 终端会话
-
-在移动应用中点击终端图标，即可获得具有用户权限的完整 Shell 访问。
-
-### 结束会话
-
-```bash
-# 保持 CLI 运行以便快速重连（推荐）
-# 或按 Ctrl+C 停止
-```
+- 免费的每日限额在 UTC 00:00 重置。
+- 每个运行中的 CLI 占用一个名额。一个 CLI 同一时间只能连接一个编辑器。
+- 限制取决于 **CLI** 所登录的账户，从 Lite 连接时也是如此。请参阅[方案](./plans#remote-projects)。
+- 运行 `spck --account` 可查看您的方案。
 
 ## <a name="troubleshooting"></a>故障排除
 
-### 根目录未找到
+<a name="daily-workflow"></a>
 
-```bash
-# 使用正确路径重新配置
-spck --setup
+| 问题 | 解决方法 |
+| --- | --- |
+| 编辑器找不到 CLI | 检查两者是否使用 **同一个中继**。然后尝试 `spck --logout` 和 `spck`。确保防火墙允许 443 端口上的 WebSocket 流量。 |
+| “……无法使用快速通道，改用中继……” | 您仍然通过中继连接。原因请参阅[快速通道](#fast-lane)。 |
+| 二维码无法扫描 | 在 Spck Editor 的 **连接到 CLI** 中扫描，或把终端调大。不要使用第三方二维码应用：二维码中包含您的密钥。 |
+| 找不到根目录 | 运行 `spck --setup` 或 `spck --root /correct/path`。 |
+| 设置似乎已损坏 | 运行 `spck --logout`，然后运行 `spck --setup`。 |
+| Git 无法使用 | 安装 Git 2.20+，并用 `git --version` 检查。 |
+| 搜索很慢 | 安装 ripgrep（`brew install ripgrep`、`sudo apt-get install ripgrep` 或 `choco install ripgrep`）。CLI 会自动找到它。 |
+| 权限被拒绝 | 以文件所有者的身份运行 CLI。不要使用 `sudo`。 |
+| “已达到最大 CLI 连接数 X” | 关闭另一个正在运行的 CLI，或升级方案。请参阅[限制](#connection-limits)。 |
+| “已达到每日……免费使用限额” | 等待 UTC 00:00 重置，或升级到支持者或金方案。 |
 
-# 或直接指定
-spck --root /correct/path/to/project
-```
-
-### 配置已损坏
-
-```bash
-# 清除设置并重新开始
-spck --logout
-spck --setup
-```
-
-### 连接问题
-
-1. 检查网络连接
-2. 确认 CLI 和 Spck Editor 使用的是**相同的中继服务器**（CLI 连接后输出中会显示）
-3. 尝试退出后重新连接：
-   ```bash
-   spck --logout
-   spck
-   ```
-4. 检查防火墙设置 — 确保允许 WebSocket 连接（端口 443）
-5. 如果看到提示称 Fast Lane 不可用并改用中继，连接仍可通过中继正常工作。原因和解决方法请参见 [Fast Lane](#fast-lane) 中的“自动回退”
-
-### 二维码无法扫描
-
-- 在 Spck Editor 中扫描：项目 → 新建项目 → 链接远程服务器，然后点击二维码图标
-- 如果终端太小而无法显示二维码，CLI 会显示所需的尺寸。请放大窗口，或在同一对话框中手动输入信息
-- 避免使用第三方扫描器，它们可能会泄露您的密钥
-
-### Git 操作不可用
-
-1. 确认已安装 Git：
-
-   ```bash
-   git --version  # 需要 2.20.0 及以上版本
-   ```
-
-2. 如需安装：
-
-   ```bash
-   # macOS
-   brew install git
-
-   # Ubuntu/Debian
-   sudo apt-get install git
-
-   # Windows：从 git-scm.com 下载
-   ```
-
-### 搜索性能慢
-
-安装 ripgrep 可获得 100 倍速度提升：
-
-```bash
-# macOS
-brew install ripgrep
-
-# Ubuntu/Debian
-sudo apt-get install ripgrep
-
-# Windows (Chocolatey)
-choco install ripgrep
-
-# CLI 自动检测并使用 ripgrep
-```
-
-### 权限被拒绝
-
-```bash
-# 查看权限
-ls -la /path/to/file
-
-# 如需修复
-chmod 644 /path/to/file
-
-# 不要使用 sudo — CLI 应以文件所有者的身份运行
-```
-
-## <a name="connection-limits"></a>连接限制
-
-Lite 支持通过 Spck CLI 编辑桌面电脑或公共虚拟机上的项目。远程项目需要 **Spck 账户和有效的 Spck 订阅**，不包含在 Lite 的一次性购买中。订阅有助于承担 Spck 服务器持续产生的托管、运行和维护费用。随 Lite 提供的本地编辑和 Git 工具仍可无需订阅使用。
-
-同时 CLI 连接数上限及每日使用限制取决于您的账号类型：
-
-| 套餐      | CLI 连接数 | 每日限制 | Fast Lane |
-| --------- | --------------- | ----------- | --------- |
-| 免费版      | 1               | 30 分钟  | —         |
-| 支持者 | 2               | 无限制   | ✓         |
-| 黄金版      | 5               | 无限制   | ✓         |
-
-免费套餐用量每天在 UTC 时间 12:00 AM 重置。
-
-达到连接数上限时：
-
-```
-⚠️  Maximum of X CLI connections reached.
-Close other CLI instances and try again.
-```
-
-达到免费套餐每日限制时：
-
-```
-⚠️  Daily free tier limit of 30 minutes has been reached.
-Upgrade to continue using CLI.
-```
-
-查看活跃连接：
-
-```bash
-spck --account
-```
-
-> 💡 **提示**：同一时间只能有一台移动设备连接到一个 CLI 实例。每个 CLI 实例占用一个连接名额。
-
-## <a name="support"></a>支持
-
-- **官网**：[https://spck.io](https://spck.io)
-- **客服支持**：通过 Spck Editor 移动应用联系
+<a name="support"></a>仍然无法解决？请发送邮件至 [support@spck.io](mailto:support@spck.io)，或使用 Spck Editor 设置中的 **报告问题**。

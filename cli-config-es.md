@@ -1,14 +1,12 @@
-# <a name="cli-configuration"></a>Configuración CLI
+# <a name="cli-configuration"></a>Configuración de la CLI
 
-## <a name="configuration"></a>Configuración
+<a name="configuration"></a>
 
-### Ubicación del Archivo de Configuración
+Los ajustes de cada proyecto están en `.spck-editor/config/spck-cli.config.json`. Esa carpeta `config` es un enlace a `~/.spck-editor/projects/<project-id>/`, así que los secretos se quedan fuera de tu proyecto.
 
-La configuración se almacena en `.spck-editor/config/spck-cli.config.json` en el directorio de tu proyecto.
+La mayoría de los interruptores también se pueden cambiar desde el [panel](./cli#dashboard) sin editar el archivo.
 
-**Importante**: `.spck-editor/config` es un **enlace simbólico** a `~/.spck-editor/projects/{project_id}/`, manteniendo los secretos fuera del directorio de tu proyecto.
-
-### Configuración Predeterminada
+## <a name="default-config"></a>Configuración por defecto
 
 ```json
 {
@@ -18,7 +16,7 @@ La configuración se almacena en `.spck-editor/config/spck-cli.config.json` en e
   "terminal": {
     "enabled": true,
     "compactPrompt": true,
-    "maxBufferedLines": 10000,
+    "maxBufferedLines": 5000,
     "maxTerminals": 10
   },
   "security": {
@@ -37,193 +35,83 @@ La configuración se almacena en `.spck-editor/config/spck-cli.config.json` en e
       "**/build/**"
     ]
   },
-  "browserProxy": {
-    "enabled": true
-  },
-  "acp": {
-    "enabled": true
-  },
-  "fastLane": {
-    "enabled": true
-  }
+  "browserProxy": { "enabled": true },
+  "acp": { "enabled": true }
 }
 ```
 
-### Configuración del Proxy de Navegador
+Las opciones que no aparecen en el archivo usan sus valores por defecto.
 
-- **`browserProxy.enabled`** (boolean): Habilitar/deshabilitar la función de proxy de navegador
-  - Predeterminado: `true`
-  - Establecer en `false` para evitar que la aplicación móvil abra una sesión de proxy de navegador a través de la CLI
+## <a name="options"></a>Opciones
 
-### Configuración de ACP (Agente IA Local)
+### <a name="terminal"></a>Terminal
 
-- **`acp.enabled`** (boolean): Habilitar/deshabilitar la integración ACP (agente de codificación IA local)
-  - Predeterminado: `true`
-  - Controla si Spck Editor puede operar un agente de codificación IA instalado localmente (Claude Code, Codex, Gemini CLI) en este host a través del [Agent Client Protocol](https://agentclientprotocol.com/)
-  - Cuando es `false`, `acp.capabilities` responde con `{ available: false, agents: [] }`, el conmutador de transporte de agente local del editor se oculta y se usa la ruta en la nube (SSE) en su lugar
-  - El agente tiene acceso indirecto al shell y al sistema de archivos, así que deshabilita esta opción por proyecto si no quieres esa superficie de exposición
-  - **Compatibilidad hacia atrás**: las configuraciones creadas antes de añadir esta opción se cargan con `acp: { enabled: true }` rellenado automáticamente y se guardan de nuevo
+| Opción | Por defecto | Descripción |
+| --- | --- | --- |
+| `terminal.enabled` | `true` | Permite los terminales. Tecla: `t`. |
+| <a name="compact-prompt"></a>`terminal.compactPrompt` | `true` | Prompt corto en Bash, Zsh, Fish y PowerShell: `folder $`, o `folder #` como root. No se modifican los archivos de configuración de tu shell. Se aplica a los terminales nuevos. Tecla: `p`. |
+| `terminal.maxBufferedLines` | `5000` | Líneas de historial que se guardan por terminal. |
+| `terminal.maxTerminals` | `10` | Terminales abiertos a la vez. |
 
-> 💡 **Véase también**: [Agentes de IA en el móvil (ACP)](./cli-acp) para el recorrido completo de agentes admitidos (Claude Code, Codex, Gemini CLI), autenticación y **facturación** — incluyendo el bucket de límite de tasa independiente que Anthropic aplica a Claude Code cuando lo controla una herramienta de terceros como Spck Editor.
+### <a name="files"></a>Archivos
 
-### <a name="fast-lane-settings"></a>Configuración de Fast Lane
+| Opción | Por defecto | Descripción |
+| --- | --- | --- |
+| `filesystem.maxFileSize` | `"10MB"` | Tamaño máximo de archivo que el editor puede leer o escribir, como `"50MB"`. |
+| `filesystem.watchIgnorePatterns` | Carpetas de compilación y de dependencias | Rutas en las que no se vigilan los cambios. Añade más para reducir el uso de CPU. |
+| `filesystem.followLinksOutsideRoot` | `false` | Permite enlaces simbólicos y junctions que apunten fuera de la carpeta raíz. |
 
-- **`fastLane.enabled`** (boolean): Permitir que los editores se conecten directamente a esta CLI mediante WebRTC ([Fast Lane](./cli#fast-lane), cuentas Supporter y Gold)
-  - Predeterminado: `true` (las configuraciones sin una entrada `fastLane` se consideran habilitadas)
-  - Establecer en `false` en redes donde no se permite el tráfico peer-to-peer; los editores se conectarán a través del relay
-  - También se puede activar o desactivar desde el panel de la CLI con la tecla **`f`**
-  - Requiere reiniciar la CLI para que surta efecto
+### <a name="features"></a>Funciones
 
-### Configuración del Terminal
+| Opción | Por defecto | Descripción |
+| --- | --- | --- |
+| `browserProxy.enabled` | `true` | Permite que el editor muestre la vista previa de los servidores que se ejecutan en este ordenador. Tecla: `b`. |
+| <a name="acp-settings"></a>`acp.enabled` | `true` | Permite que el editor ejecute un [agente de IA](./cli-acp) local en este ordenador. El agente puede ejecutar comandos y editar archivos. Tecla: `a`. |
+| `languageServer.enabled` | `true` | Servidores de lenguaje remotos de TypeScript y Python. Tecla: `s`, o `--no-language-server`. Reinicia para aplicarlo. |
+| <a name="fast-lane-settings"></a>`fastLane.enabled` | `true` | Permite las conexiones directas por [Carril rápido](./cli#fast-lane). Desactívalo en redes que bloqueen el tráfico peer-to-peer. Tecla: `f`. Reinicia para aplicarlo. |
 
-- **`terminal.enabled`** (boolean): Habilitar/deshabilitar el acceso al terminal
-  - Predeterminado: `true`
-  - Establecer en `false` para reducir el riesgo de acceso no autorizado a tu terminal
+### <a name="security-options"></a>Seguridad
 
-<a name="compact-prompt"></a>
+| Opción | Por defecto | Descripción |
+| --- | --- | --- |
+| <a name="connection-pin"></a>`security.requirePin` | `false` | Pide un PIN cuando se conecta un editor. Tecla: `i`. |
+| `security.userAuthenticationEnabled` | `false` | Verifica además la cuenta de Spck del editor. No es compatible con Lite. Tecla: `u`. Consulta [más abajo](#user-authentication). |
 
-- **`terminal.compactPrompt`** (boolean): Prompt compacto para Bash, Zsh y Fish (`folder $`, o `folder #` para root; `~` para el directorio personal). Predeterminado: `true`, también en configuraciones antiguas sin esta clave. Pulsa **`p`** en el panel; se aplica a terminales nuevos. Usa `false` para conservar tu prompt habitual. No modifica archivos de configuración del shell.
+## <a name="pin"></a>PIN de conexión
 
-- **`terminal.maxBufferedLines`** (number): Búfer de desplazamiento máximo
-  - Predeterminado: `10000`
-  - Afecta el uso de memoria (~1MB por cada 10.000 líneas)
+Pulsa `i` en el panel y luego introduce y confirma un PIN de 4–6 dígitos. A partir de entonces, los editores muestran un teclado numérico antes de poder acceder a los archivos, Git, los terminales, la vista previa o los agentes.
 
-- **`terminal.maxTerminals`** (number): Sesiones de terminal simultáneas máximas
-  - Predeterminado: `10`
-  - Cada terminal usa ~5-10MB de memoria
-
-### Configuración del Sistema de Archivos
-
-- **`filesystem.maxFileSize`** (string): Tamaño máximo de archivo para lectura/escritura
-  - Predeterminado: `"10MB"`
-  - Acepta: `"5MB"`, `"50MB"`, etc.
-
-- **`filesystem.watchIgnorePatterns`** (string[]): Patrones a excluir de la vigilancia de archivos
-  - Predeterminado: Ignora salidas de compilación y dependencias
-  - Mejora el rendimiento al evitar miles de archivos generados
-
-### Configuración de Seguridad
-
-<a name="connection-pin"></a>
-
-- **`security.requirePin`** (boolean): Exigir un PIN de conexión de 4–6 dígitos. Predeterminado: `false`. Pulsa **`i`** en el panel, elige y confirma un PIN. La app lo pide antes de conceder acceso y nunca lo guarda. El QR no contiene el PIN; `security.pin` guarda un verificador con sal. Cinco intentos incorrectos provocan un bloqueo de 60 segundos compartido entre dispositivos y reconexiones. Se aplica a conexiones nuevas y reconexiones; las existentes siguen abiertas. Desactívalo para quitar la protección; al activarlo de nuevo puedes elegir otro PIN.
-
-- **`security.userAuthenticationEnabled`** (boolean): Habilitar autenticación de usuario Firebase
-  - Predeterminado: `false`
-  - Cuando es `false`: Menor latencia, compatible con Lite, aún protegido por firma de secreto
-  - Cuando es `true`: Capa de seguridad adicional, verificación de identidad de usuario, añade 2-20s de latencia inicial
-  - **Todas las solicitudes siempre están firmadas criptográficamente independientemente de esta configuración**
+- El PIN no se guarda en el teléfono ni se incluye en el código QR. La configuración solo guarda un hash con sal.
+- Cinco intentos fallidos bloquean la entrada durante 60 segundos, en todos los dispositivos.
+- Se aplica a las conexiones nuevas y a las reconexiones. Los editores que ya están conectados siguen conectados.
+- Pulsa `i` otra vez para desactivarlo. Al volver a activarlo se pide un PIN nuevo.
 
 ## <a name="security"></a>Seguridad
 
-### Conexiones Encriptadas
+- **Cifrado:** el tráfico del relay usa TLS (WSS/HTTPS). El [Carril rápido](./cli#fast-lane) usa el cifrado de WebRTC (DTLS).
+- **Firmado:** cada solicitud se firma con un secreto generado en tu ordenador. El secreto nunca se envía por internet. No escanees el código QR con apps de terceros.
 
-Toda la comunicación utiliza:
+**Buenas prácticas:**
 
-- **WSS (WebSocket Secure)**: Encriptación TLS/SSL
-- **HTTPS**: Handshake inicial encriptado
+1. Mantén `.spck-editor/` en `.gitignore`. La configuración inicial ofrece añadirlo.
+2. Sirve solo la carpeta que necesites: `spck --root /path/to/project`, no tu carpeta personal.
+3. Desactiva lo que no uses: `terminal`, `browserProxy` o `acp`.
+4. En equipos compartidos, ejecuta `spck --logout` cuando termines.
 
-### Cifrado de Fast Lane
+## <a name="user-authentication"></a>Verificación de usuario
 
-Cuando [Fast Lane](./cli#fast-lane) está activo, los datos viajan por una conexión WebRTC directa cifrada con DTLS. La prueba de autenticación de la CLI está vinculada a esa sesión DTLS, por lo que una conexión no puede secuestrarse ni reproducirse en otro canal.
+Las solicitudes siempre van firmadas. La verificación de usuario añade una segunda comprobación: el editor debe demostrar que ha iniciado sesión en tu cuenta de Spck.
 
-### Firma de Solicitudes
+| | Desactivada (por defecto) | Activada |
+| --- | --- | --- |
+| Protección | Solicitudes firmadas | Solicitudes firmadas + comprobación de la cuenta |
+| Primera conexión | Rápida | Entre 2 y 20 segundos más lenta |
+| Spck Editor Lite | Funciona | **No puede conectarse** |
+| Necesita internet para renovar el token | No | Sí |
 
-Cada solicitud está firmada criptográficamente:
-
-- La clave secreta se genera localmente, nunca se transmite por internet
-- Se recomienda no usar escáneres QR de terceros que puedan exponer tu clave secreta
-
-### Mejores Prácticas
-
-1. **Proteger credenciales**:
-
-   ```bash
-   # Añadir a .gitignore (automático durante la configuración)
-   echo ".spck-editor/" >> .gitignore
-   ```
-
-2. **Cerrar sesión en máquinas compartidas**:
-
-   ```bash
-   spck --logout
-   ```
-
-3. **Limitar directorios expuestos**:
-
-   ```bash
-   # En lugar del directorio home completo
-   spck --root /path/to/specific/project
-   ```
-
-4. **Deshabilitar el terminal si no es necesario**:
-
-   ```json
-   {
-     "terminal": {
-       "enabled": false
-     }
-   }
-   ```
-
-5. **Deshabilitar el proxy de navegador si no es necesario**:
-   ```json
-   {
-     "browserProxy": {
-       "enabled": false
-     }
-   }
-   ```
-
-6. **Deshabilitar ACP (agente IA local) si no es necesario**:
-   ```json
-   {
-     "acp": {
-       "enabled": false
-     }
-   }
-   ```
-
-## <a name="user-authentication"></a>Autenticación de Usuario
-
-Lite permite editar proyectos ubicados en tu computadora o en una VM pública mediante Spck CLI. Los proyectos remotos requieren una **cuenta de Spck y una suscripción activa de Spck**, aparte de la compra única de Lite. La suscripción ayuda a cubrir los costos continuos de alojamiento, operación y mantenimiento de los servidores de Spck. Las herramientas locales de edición y Git incluidas siguen disponibles sin suscripción. La opción de la CLI `userAuthenticationEnabled` no elimina este requisito de cuenta y suscripción.
-
-Spck CLI soporta autenticación de usuario Firebase opcional como segunda capa de seguridad sobre la firma de solicitudes siempre activa.
-
-### Cómo Funciona
-
-Cuando está habilitada, la CLI requiere que inicies sesión con tu cuenta de Spck Editor. Las conexiones se autentican usando tokens de ID de Firebase que expiran cada hora y se renuevan automáticamente usando tokens de actualización seguros almacenados en `~/.spck-editor/.credentials.json`.
-
-### Habilitar Autenticación de Usuario
+Actívala si la CLI se ejecuta en un servidor expuesto a internet y no usas Lite:
 
 ```json
-{
-  "security": {
-    "userAuthenticationEnabled": true
-  }
-}
+{ "security": { "userAuthenticationEnabled": true } }
 ```
 
-### Compromisos
-
-|                        | Deshabilitado (predeterminado) | Habilitado                               |
-| ---------------------- | ------------------------------ | ---------------------------------------- |
-| **Protección**         | Clave de firma secreta         | + Verificación de identidad Firebase     |
-| **Latencia inicial**   | Sin sobrecarga de auth         | Añade 2–20s en la primera conexión       |
-| **Spck Editor Lite**   | ✅ Soportado                   | ❌ No soportado                          |
-| **Uso sin conexión**   | Funciona sin internet          | Requiere internet para renovar tokens    |
-
-### Cuándo Habilitar
-
-**Mantener deshabilitado (predeterminado) cuando:**
-
-- Se usa **Spck Editor Lite** — el inicio de sesión Firebase no está soportado en Lite; establecer esto en `true` impedirá que los usuarios de Lite se conecten
-- Se trabaja en una red local o entorno de confianza donde la clave de firma secreta es suficiente
-- Minimizar la latencia de conexión es una prioridad
-
-**Habilitar cuando:**
-
-- La CLI está expuesta en un servidor accesible por internet
-- Se desea verificación de identidad de usuario como capa adicional de control de acceso más allá de la clave de firma
-
-> ⚠️ **Spck Editor Lite no soporta autenticación Firebase.** Si `userAuthenticationEnabled` se establece en `true`, Spck Editor Lite no puede conectarse. Mantén esta configuración en `false` cuando uses Lite.

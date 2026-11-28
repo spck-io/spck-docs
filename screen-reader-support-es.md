@@ -1,33 +1,28 @@
 # <a name="screen-reader-support"></a>Compatibilidad con lectores de pantalla (experimental)
 
-La compatibilidad con lectores de pantalla es **experimental** y abarca las tareas principales del editor. Puede variar según el dispositivo, el sistema operativo y el lector; algunos controles y funciones avanzadas todavía pueden necesitar mejoras.
+La compatibilidad con lectores de pantalla es **experimental**. Cubre los flujos de edición principales, y los resultados varían según el dispositivo, el sistema operativo y el lector de pantalla.
 
-## <a name="screen-reader-activation"></a>Activar la edición con lector de pantalla
+## <a name="screen-reader-activation"></a>Activarla
 
-Activa el lector de pantalla en los ajustes de accesibilidad del dispositivo. En las versiones móviles que comunican su estado, Spck muestra automáticamente el documento activo en un campo de texto accesible. No hay que activar otro ajuste en el editor.
+Activa el lector de pantalla de tu dispositivo (TalkBack o VoiceOver). En las apps de Android e iOS, Spck lo detecta y cambia el archivo abierto a un campo de texto accesible. No hay ninguna opción que cambiar en Spck.
 
-El campo expone el contenido y el nombre del archivo para leer, seleccionar y editar texto. Los cambios usan el guardado automático habitual; la selección permanece sincronizada y se mantienen las funciones de deshacer y rehacer. Cambiar de archivo actualiza el contenido y el nombre; los documentos de solo lectura siguen siendo de solo lectura. Desactivar el lector restaura el editor habitual en las versiones compatibles.
+En ese modo puedes leer, seleccionar y editar el texto como siempre. El guardado automático, deshacer y rehacer siguen funcionando, y los archivos de solo lectura siguen siendo de solo lectura. Desactiva el lector de pantalla para volver al editor normal.
 
-## <a name="screen-reader-navigation"></a>Navegación y controles
+## <a name="screen-reader-navigation"></a>Qué funciona
 
-Las funciones compatibles incluyen:
+- Los botones, las pestañas, las pestañas de archivo, la búsqueda y las acciones de Git tienen etiquetas en el idioma de tu app.
+- Las filas de archivos y de proyectos se pueden abrir con el lector de pantalla o con un teclado. Las carpetas anuncian si están expandidas.
+- Las letras de estado de Git se leen junto con los nombres de archivo, así que no necesitas los colores.
+- Las opciones anuncian sus etiquetas y sus estados. Los formularios anuncian los errores.
+- Los cuadros de diálogo mantienen el foco dentro mientras están abiertos y lo devuelven al cerrarse.
 
-- Etiquetas en el idioma de la interfaz para botones con iconos, pestañas de navegación y archivos, controles de búsqueda y acciones de control de versiones.
-- Filas de archivos y proyectos activables con el lector o el teclado. Las carpetas indican si están expandidas; con un teclado físico, las flechas derecha e izquierda permiten expandirlas y contraerlas.
-- Pestañas que indican el archivo activo y letras de estado Git que complementan los colores de los nombres de archivo.
-- Ajustes asociados a sus etiquetas y estados, y campos de formulario que exponen los errores de validación.
-- Diálogos con nombre que mantienen el foco del teclado dentro mientras están abiertos y lo devuelven al control de origen al cerrarse. Los menús de acciones reciben el foco al abrirse y lo devuelven al cerrarse con Escape.
+**Con un teclado físico:** **Tab** pasa de un control a otro, **Intro** o **Espacio** lo activan, **Escape** cierra los menús, y **←** / **→** contraen y expanden las carpetas.
 
-Con un teclado físico, usa **Tab** para recorrer los controles, **Intro** o **Espacio** para activar botones y **Escape** para cerrar menús de acciones. También puedes usar los gestos habituales de navegación y activación del lector de pantalla.
+## <a name="screen-reader-limitations"></a>Limitaciones
 
-## <a name="screen-reader-limitations"></a>Limitaciones actuales
+- El campo de texto accesible solo se activa en las apps de Android e iOS. El navegador y el editor integrado no cambian automáticamente.
+- Es posible que las funciones de edición avanzadas y algunas otras pantallas no funcionen bien con todos los lectores de pantalla.
 
-- La edición accesible depende de que la aplicación móvil indique que el lector está activado. El navegador y el editor integrado no activan automáticamente este modo.
-- La compatibilidad abarca actualmente las tareas principales anteriores. Las interacciones avanzadas y otras funciones de la aplicación pueden funcionar de forma diferente con cada lector.
-- El comportamiento puede variar según la versión de la aplicación, el sistema y el dispositivo. Informa de controles inaccesibles o imposibles de activar, cambios inesperados de foco y problemas al leer o editar.
+## <a name="screen-reader-feedback"></a>Enviar comentarios
 
-Consulta los [atajos de teclado](./editor#keyboard-shortcuts) para editar y la [compatibilidad y limitaciones de Git](./git-support#git-limitations) para conocer las diferencias entre Git móvil, del navegador y remoto.
-
-## <a name="screen-reader-feedback"></a>Comentarios
-
-[Envía tus comentarios a support@spck.io](mailto:support@spck.io) si un control no tiene nombre, se pierde el foco o la lectura o edición no funciona como esperabas. Incluye la versión de Spck, el dispositivo y sistema operativo, el lector de pantalla y los pasos para reproducir el problema.
+Si un control no tiene etiqueta, se pierde el foco o la lectura o la edición no funcionan, escribe a [support@spck.io](mailto:support@spck.io). Indica la versión de la app, el dispositivo, la versión del sistema operativo, el lector de pantalla y los pasos para reproducir el problema.

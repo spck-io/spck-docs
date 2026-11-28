@@ -1,6 +1,9 @@
 # <a name="tmux"></a>Spck CLI で Tmux を使う
 
-Tmux（ターミナルマルチプレクサー）を使うと、ターミナルセッションをそれを起動したウィンドウやSSH接続から独立して実行し続けることができます。Spck CLIユーザーにとっては、再接続をまたいでセッションを維持したり、実行中のエージェントセッションをデスクトップとモバイルの間で共有したり、SSHセッションが切れた後もリモートサーバーでCLIを継続実行したりできることを意味します。
+Tmux を使うと、ウィンドウを閉じたり SSH 接続が切れたりした後も、ターミナルのセッションが動き続けます。次のような用途に使えます。
+
+- 実行中の AI エージェントなど、[1 つのセッションをコンピューターとスマートフォンで共有する](#use-case-1-sharing-agent-sessions-across-desktop-and-mobile)。
+- SSH が切断された後も、[リモートサーバーで CLI を動かし続ける](#use-case-2-persistent-cli-on-a-remote-server)。
 
 ## <a name="installation"></a>インストール
 
@@ -20,36 +23,20 @@ brew install tmux
 </div>
     <div class="ptabs-pane" data-tab="linux">
 
-**Ubuntu / Debian**
-
 ```bash
-sudo apt-get install tmux
-```
-
-**Fedora / RHEL**
-
-```bash
-sudo dnf install tmux
-```
-
-**Arch Linux**
-
-```bash
-sudo pacman -S tmux
+sudo apt-get install tmux   # Ubuntu / Debian
+sudo dnf install tmux       # Fedora / RHEL
+sudo pacman -S tmux         # Arch
 ```
 
 </div>
     <div class="ptabs-pane" data-tab="windows">
 
-TmuxはLinux上でネイティブに動作します。Windowsでは[Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/install)を使用し、WSL内にtmuxをインストールしてください。
-
-**手順1 — WSLをインストールする（管理者としてPowerShellを実行）:**
+Tmux には Linux が必要です。管理者として開いた PowerShell から [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) をインストールし、その中に tmux をインストールします。
 
 ```powershell
 wsl --install
 ```
-
-**手順2 — WSLターミナルを開いてtmuxをインストールする:**
 
 ```bash
 sudo apt-get install tmux
@@ -59,55 +46,28 @@ sudo apt-get install tmux
   </div>
 </div>
 
-## <a name="use-case-1-sharing-agent-sessions-across-desktop-and-mobile"></a>ユースケース1: デスクトップとモバイル間でエージェントセッションを共有する
+## <a name="use-case-1-sharing-agent-sessions-across-desktop-and-mobile"></a>コンピューターとスマートフォンでセッションを共有する
 
-Spck CLIとtmuxを組み合わせた最も強力なワークフローは、デスクトップでAIコーディングエージェントを起動し、モバイルからシームレスに引き継ぐことです（またはその逆）。どちらも完全なスクロールバック履歴を含む、まったく同じターミナル状態を見ることができます。
+1. コンピューターで名前付きのセッションを開始し、その中でツールを実行します。
 
-> 💡 **ヒント**: ACP 互換のエージェント (Claude Code、Codex、Gemini CLI) を使用している場合、ターミナルを共有することなく Spck Editor の AI チャットから操作できます。[モバイルでの AI コーディングエージェント (ACP)](./cli-acp) を参照してください — tmux はシェルベースのエージェントやエージェントの生出力をデバイス間でリアルタイムで確認したい場合に依然として便利です。
+   ```bash
+   tmux new -s code
+   claude
+   ```
 
-### デスクトップでセッションを開始する
+2. スマートフォンで Spck Editor を CLI に接続し、ターミナルを開いてアタッチします。
 
-名前付きtmuxセッションを作成します:
+   ```bash
+   tmux attach -t code
+   ```
 
-```bash
-tmux new -s code
-```
+どちらの画面にも、スクロールバックを含めて同じセッションがリアルタイムに表示されます。コンピューターで再び作業を続けるには、`tmux attach -t code` を実行します。
 
-セッション内でAIエージェントを起動します:
+> ターミナルを眺める代わりに、Claude Code、Codex、Gemini CLI とチャットしたい場合は、[ACP](./cli-acp) を使ってください。
 
-```bash
-claude
-```
+## <a name="use-case-2-persistent-cli-on-a-remote-server"></a>サーバーで CLI を動かし続ける
 
-エージェントはtmux内で実行されます。**Ctrl+B** を押してから **D** を押すといつでもデタッチできます — セッションとその中で実行されているものはすべてバックグラウンドで継続します。
-
-### モバイルから接続する
-
-1. Spck Editorを開き、CLIサーバーに接続します
-2. Spck Editorのターミナルパネルからターミナルを開きます
-3. 実行中のtmuxセッションにアタッチします:
-
-```bash
-tmux attach -t code
-```
-
-デスクトップとまったく同じターミナルが表示されます — 実行中のエージェント、その出力、完全なスクロールバック履歴も含めて。複数のクライアントが同時にアタッチしてライブ出力を見ることができます。
-
-### デスクトップに戻る
-
-いつでも任意のターミナルから再接続できます:
-
-```bash
-tmux attach -t code
-```
-
-## <a name="use-case-2-persistent-cli-on-a-remote-server"></a>ユースケース2: リモートサーバーで継続的にCLIを実行する
-
-SSHでリモートサーバー上でSpck CLIを実行している場合、SSHセッションが終了した瞬間にCLIも停止します — ラップトップを閉じても、Wi-Fiが切れても、タイムアウトしても同様です。Tmuxは接続状態に関わらずサーバー上でプロセスを実行し続けます。
-
-### リモートサーバーでの設定
-
-サーバーにSSH接続し、CLIを起動する前に名前付きtmuxセッションを開始します:
+SSH 経由で実行した CLI は、接続が切れると停止します。代わりに tmux の中で起動してください。
 
 ```bash
 ssh user@your-server.com
@@ -115,83 +75,57 @@ tmux new -s spck
 spck
 ```
 
-CLIがサーバー上のtmux内で実行されます。SSH接続を閉じても、完全に切断されても、CLIは実行し続けます。
+**Ctrl+B** を押してから **D** を押すと、デタッチします。これで SSH を閉じても CLI は動き続け、Spck Editor から引き続き接続できます。
 
-### 切断後に再接続する
+後で戻るには：
 
 ```bash
 ssh user@your-server.com
 tmux attach -t spck
 ```
 
-CLIは中断したところからそのまま再開します。モバイルクライアントはリレーサーバー経由で通常通り再接続できます。
+## <a name="linux-service"></a>別の方法：Linux サービスとして実行する
 
-### 実行中のセッションを一覧表示する
+起動時に CLI を開始し、クラッシュしたら再起動させるには、systemd サービスとして実行します。[Claude スキル](./claude-skill)で自動的に設定することも、手動で設定することもできます。
 
-```bash
-tmux ls
-```
+1. CLI をグローバルにインストールし（`npm install -g spck`）、プロジェクトのフォルダーで `spck` を一度実行して、サインインと設定の保存を済ませます。
+2. `/etc/systemd/system/spck-cli.service` を作成します。ユーザー名、プロジェクトのパス、`which spck` の出力は、自分の環境に合わせてください。
 
-## <a name="linux-service"></a>代替手段: Linuxサービス
+   ```ini
+   [Unit]
+   Description=Spck CLI
+   After=network-online.target
+   Wants=network-online.target
 
-tmuxの手動管理なしに起動時に自動でCLIを開始する完全自動化されたセットアップには、Spck CLIをsystemdサービスとして実行します。
+   [Service]
+   Type=simple
+   User=your-username
+   WorkingDirectory=/path/to/your/project
+   ExecStart=/usr/local/bin/spck
+   Restart=on-failure
+   RestartSec=5
 
-### サービスファイルを作成する
+   [Install]
+   WantedBy=multi-user.target
+   ```
 
-```bash
-sudo nano /etc/systemd/system/spck-cli.service
-```
+3. サービスを開始し、動いていることを確認します。
 
-```ini
-[Unit]
-Description=Spck CLI Server
-After=network.target
+   ```bash
+   sudo systemctl daemon-reload
+   sudo systemctl enable --now spck-cli
+   sudo systemctl status spck-cli
+   journalctl -u spck-cli -f    # live logs
+   ```
 
-[Service]
-Type=simple
-User=your-username
-WorkingDirectory=/path/to/your/project
-ExecStart=/usr/bin/npx spck
-Restart=on-failure
-RestartSec=5
-
-[Install]
-WantedBy=multi-user.target
-```
-
-`your-username` と `/path/to/your/project` を実際の値に置き換えてください。`spck` をグローバルインストールした場合（`npm install -g spck`）、`ExecStart` を `which spck` の出力に置き換えてください。
-
-### 有効化して起動する
-
-```bash
-sudo systemctl daemon-reload
-sudo systemctl enable spck-cli
-sudo systemctl start spck-cli
-```
-
-### ステータスとログを確認する
-
-```bash
-# ステータスを確認
-sudo systemctl status spck-cli
-
-# ライブログを追跡
-journalctl -u spck-cli -f
-```
-
-サービスは再起動のたびに自動的に起動し、プロセスがクラッシュした場合は自動的に再起動します。
-
-## <a name="essential-tmux-commands"></a>主要なTmuxコマンド
+## <a name="essential-tmux-commands"></a>Tmux のコマンド
 
 | コマンド | 操作 |
 | --- | --- |
-| `tmux new -s name` | 名前付きセッションを作成 |
-| `tmux attach -t name` | 既存のセッションに接続 |
-| `tmux ls` | すべてのセッションを一覧表示 |
-| `tmux kill-session -t name` | セッションを終了 |
-| Ctrl+B, D | セッションからデタッチ（実行を継続） |
-| Ctrl+B, C | 新しいウィンドウを作成 |
-| Ctrl+B, N | 次のウィンドウに切り替え |
-| Ctrl+B, P | 前のウィンドウに切り替え |
-| Ctrl+B, [ | スクロールモードに入る（矢印キー / PgUp / PgDn） |
-| Q | スクロールモードを終了 |
+| `tmux new -s name` | 名前付きのセッションを開始する |
+| `tmux attach -t name` | セッションにアタッチする |
+| `tmux ls` | セッションを一覧表示する |
+| `tmux kill-session -t name` | セッションを終了する |
+| Ctrl+B, D | デタッチする（セッションは動き続ける） |
+| Ctrl+B, C / N / P | 新しい / 次の / 前のウィンドウ |
+| Ctrl+B, [ | スクロールモード（Q で終了） |

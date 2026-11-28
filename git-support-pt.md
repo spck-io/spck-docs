@@ -1,113 +1,80 @@
 # <a name="git-support"></a>Suporte ao Git
 
-O Spck oferece Git para projetos locais no Android e iOS, no navegador e em projetos remotos pelo Spck CLI. Este guia aborda credenciais, pull requests, inspeção de commits, resolução de conflitos e limitações das plataformas.
+O Spck tem Git integrado para projetos locais no Android, no iOS e no navegador, e para projetos remotos pelo [Spck CLI](./cli-start).
 
-A integração Git básica, o histórico de commits e a resolução de conflitos estão disponíveis na versão gratuita. A [Integração Git aprimorada](#enhanced-git-integration) adiciona gerenciamento de pull requests e diffs de arquivos de commits.
+| Recurso | Grátis | Git aprimorado |
+| --- | :---: | :---: |
+| Clone, commit, push, pull, branches, histórico | ✓ | ✓ |
+| [Resolver conflitos de merge](#merge-conflict-resolution) | ✓ | ✓ |
+| [Pull requests](#pull-request-management): criar, revisar, mesclar, fechar | — | ✓ |
+| [Diffs de commits](#enhanced-git-integration): arquivos alterados em qualquer commit | — | ✓ |
 
-## <a name="git-credentials"></a>Credenciais Git e pull requests
+<a name="enhanced-git-integration"></a>O **Git aprimorado** está incluído no Lite e nos planos Torcedor, Ouro ou Node. Veja [Planos](./plans#feature-access).
 
-Abra **Git menu → Git Credentials**, selecione o provedor e salve seu token de acesso. Os links de configuração e ajuda abaixo abrem em outra aba para que você possa voltar ao Spck e colar o token.
+## <a name="git-credentials"></a>Adicione o token do seu provedor
 
-| Provedor | Configuração do token | Permissões para Git e pull requests |
+Você precisa de um token de acesso pessoal para fazer push e usar pull requests. Crie um pelo link abaixo e cole-o em **menu Git → Credenciais**.
+
+| Provedor | Criar um token | Permissões a conceder |
 | --- | --- | --- |
-| GitHub | <a href="https://github.com/settings/personal-access-tokens/new?contents=write&amp;pull_requests=write&amp;metadata=read&amp;name=Spck-Editor&amp;expires_in=90" target="_blank" rel="noopener noreferrer">Criar token do GitHub</a> · <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank" rel="noopener noreferrer">Guia de configuração</a> | Selecione o repositório. O link pré-seleciona **Contents: Read and write**, **Pull requests: Read and write** e **Metadata: Read**. |
-| GitLab | <a href="https://gitlab.com/-/user_settings/personal_access_tokens?name=Spck-Editor&amp;scopes=api" target="_blank" rel="noopener noreferrer">Criar token do GitLab</a> · <a href="https://docs.gitlab.com/user/profile/personal_access_tokens/#prefill-personal-access-token-details" target="_blank" rel="noopener noreferrer">Guia de configuração</a> | O link pré-seleciona o escopo `api` para merge requests. |
-| Bitbucket Cloud | <a href="https://id.atlassian.com/manage-profile/security/api-tokens" target="_blank" rel="noopener noreferrer">Criar token API</a> · <a href="https://support.atlassian.com/bitbucket-cloud/docs/create-an-api-token/" target="_blank" rel="noopener noreferrer">Guia de configuração</a> | Escolha **Create API token with scopes**, selecione **Bitbucket** e marque manualmente `read:repository:bitbucket`, `write:repository:bitbucket`, `read:pullrequest:bitbucket` e `write:pullrequest:bitbucket`. A API usa o e-mail da conta Atlassian. |
-| Azure DevOps | <a href="https://learn.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate" target="_blank" rel="noopener noreferrer">Guia para criar um PAT</a> | Abra **User settings → Personal access tokens → New Token** na organização, selecione-a e marque manualmente **Code (Read & write)**. |
+| GitHub | <a href="https://github.com/settings/personal-access-tokens/new?contents=write&amp;pull_requests=write&amp;metadata=read&amp;name=Spck-Editor&amp;expires_in=90" target="_blank" rel="noopener noreferrer">Criar token</a> · <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank" rel="noopener noreferrer">Guia</a> | Escolha o repositório. O link já seleciona **Contents** e **Pull requests** (leitura e escrita) e **Metadata** (leitura). |
+| GitLab | <a href="https://gitlab.com/-/user_settings/personal_access_tokens?name=Spck-Editor&amp;scopes=api" target="_blank" rel="noopener noreferrer">Criar token</a> · <a href="https://docs.gitlab.com/user/profile/personal_access_tokens/#prefill-personal-access-token-details" target="_blank" rel="noopener noreferrer">Guia</a> | O link já seleciona `api`. |
+| Bitbucket Cloud | <a href="https://id.atlassian.com/manage-profile/security/api-tokens" target="_blank" rel="noopener noreferrer">Criar token</a> · <a href="https://support.atlassian.com/bitbucket-cloud/docs/create-an-api-token/" target="_blank" rel="noopener noreferrer">Guia</a> | Escolha **Create API token with scopes → Bitbucket** e selecione `read:repository:bitbucket`, `write:repository:bitbucket`, `read:pullrequest:bitbucket` e `write:pullrequest:bitbucket`. Entre com o e-mail da sua conta Atlassian. |
+| Azure DevOps | <a href="https://learn.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate" target="_blank" rel="noopener noreferrer">Guia</a> | Em **User settings → Personal access tokens → New Token**, escolha a organização e selecione **Code (Read & write)**. |
 
-Para criar uma pull request, faça commit e push da branch de origem e abra **Git menu → Create PR**. Selecione o remoto, as credenciais e uma branch de destino diferente, e informe título e descrição. **Generate with AI** pode redigir a mensagem com base nas alterações commitadas desde o ancestral comum das branches; primeiro faça fetch da branch de destino. Revise o rascunho antes de selecionar **Create PR**. O GitLab cria uma merge request.
+## <a name="pull-request-management"></a>Pull requests
 
-Criar e gerenciar pull requests é um **recurso Premium**, incluído na [Integração Git aprimorada](#enhanced-git-integration). O Lite inclui esse acesso na compra única. No aplicativo completo, entre com uma assinatura Supporter, Gold ou Node ativa, ou com a conta proprietária do desbloqueio vitalício do terminal Spck for NodeJS.
+Funciona com GitHub.com, GitLab.com (merge requests), Bitbucket Cloud e Azure DevOps. Requer o [Git aprimorado](#enhanced-git-integration).
 
-## <a name="pull-request-management"></a>Gerenciamento de pull requests (Premium)
+**Criar uma:**
 
-Gerencie pull requests sem sair do editor. Os remotos compatíveis são **GitHub.com, GitLab.com, Bitbucket Cloud e Azure DevOps**; o GitLab usa o nome merge requests.
+1. Faça commit do seu trabalho em uma branch. Faça fetch da branch de destino.
+2. Abra **menu Git → Criar pull request** e escolha o remoto, as credenciais e a branch de destino. Se a branch ainda não foi enviada, toque em **Empurrar (Push)**.
+3. Escreva um título e uma descrição, ou toque em **Gerar com IA** para redigi-los a partir dos seus commits.
+4. Toque em **Criar pull request**.
 
-1. Abra um projeto Git e adicione o token em **Git menu → Git Credentials**, com as permissões acima.
-2. Abra **Branches menu → Pull Requests** e escolha remoto e credenciais para listar solicitações abertas.
-3. Selecione uma solicitação para ver título, descrição, autor, branches de origem e destino e status.
-4. Selecione um arquivo alterado para examinar seu diff somente leitura antes de fazer merge.
-5. Use **Merge** para mesclar uma solicitação apta ou **Close** para fechá-la sem merge. Revisões, verificações, permissões do token e regras das branches continuam valendo; rascunhos e solicitações com conflitos não podem ser mesclados por esse diálogo.
+**Revisar e mesclar:**
 
-Use **Refresh** para atualizar a lista após alterações no provedor. Os detalhes também incluem um link para revisões, verificações e outras ações no provedor.
+1. Abra **menu de branches → Pull Requests** e escolha o remoto e as credenciais.
+2. Selecione uma solicitação para ver os detalhes. Toque em um arquivo alterado para ver o diff dele.
+3. Toque em **Mesclar** ou **Fechar**. As regras do seu provedor continuam valendo: revisões obrigatórias, verificações e proteção de branch. Rascunhos e solicitações com conflitos não podem ser mesclados aqui.
 
-Para iniciar uma solicitação, use **Git menu → Create PR** como descrito acima. Se a branch de origem precisar de push, o diálogo oferece **Push** antes da criação. A redação opcional com IA usa seu serviço configurado e seus limites; ela é separada do acesso a pull requests incluído no Lite.
+Toque em **Atualizar** para recarregar. Para revisões e verificações, siga o link para o provedor.
 
-Se a criação falhar por permissões, use o link do provedor para criar ou atualizar o token, salve-o em **Git Credentials** e tente novamente. O rascunho da PR é preservado.
+Se algo falhar por causa de permissões, atualize seu token (veja [acima](#git-credentials)) e tente de novo. Seu rascunho é mantido.
 
-## <a name="enhanced-git-integration"></a>Integração Git aprimorada
+> **Gerar com IA** usa seus [créditos de IA](./plans#ai), ou ouro se seus créditos acabarem. No Lite, usa um [agente local](./cli-acp).
 
-A Integração Git aprimorada adiciona duas ferramentas para revisar e compartilhar alterações:
+## <a name="commit-diffs"></a>Diffs de commits
 
-- **Gerenciamento de pull requests:** criar solicitações, consultar as abertas, examinar arquivos e diffs e mesclar ou fechar solicitações. Veja [Gerenciamento de pull requests](#pull-request-management) para configuração e etapas.
-- **Inspeção de commits:** examinar arquivos alterados e seus diffs sem modificar os arquivos de trabalho.
-
-Abra **History** no painel Git e selecione um commit para ver arquivos adicionados, modificados e removidos. Selecione um arquivo para abrir um diff somente leitura em relação ao primeiro pai do commit. No primeiro commit, a comparação é com uma árvore vazia. O visualizador usa versões commitadas; alterações não commitadas não afetam o diff. Arquivos binários não são exibidos como diffs de texto.
-
-Você também pode manter uma entrada do histórico pressionada, ou clicar com o botão direito, e escolher **View Commit**.
-
-A Integração Git aprimorada está incluída em:
-
-- **Spck Editor Lite:** desbloqueio permanente pela compra única, sem necessidade de login.
-- **Compra vitalícia do terminal Spck for NodeJS:** desbloqueio permanente para a conta proprietária; requer login.
-- **Assinaturas Supporter, Gold ou Node:** desbloqueio enquanto a assinatura estiver ativa; requer login.
-
-A integração Git básica e a consulta ao histórico continuam na versão gratuita. Veja os [preços](https://spck.io/pricing) para detalhes dos planos.
+Abra **Git → Histórico** e selecione um commit (ou mantenha-o pressionado e escolha **Ver commit**). Você verá os arquivos adicionados, modificados e excluídos. Toque em um arquivo para compará-lo com o commit pai. Isso não altera seus arquivos de trabalho. Arquivos binários não podem ser mostrados como diffs.
 
 ## <a name="merge-conflict-resolution"></a>Resolver conflitos de merge
 
-O visualizador de diffs também ajuda a resolver conflitos nos arquivos de trabalho. Isso faz parte da integração Git básica e não requer Premium.
+1. Abra um arquivo em conflito na lista de alterações do Git.
+2. Em cada conflito, toque em **Aceitar Atual**, **Aceitar Recebida** ou **Aceitar Ambas**, ou edite o arquivo manualmente.
+3. Quando não restarem marcadores de conflito, toque em **Marcar como resolvido** para adicionar o arquivo ao stage.
+4. Faça o commit do merge.
 
-1. Abra um arquivo em conflito na lista de alterações Git.
-2. Para cada conflito, escolha **Accept Current**, **Accept Incoming** ou **Accept Both**. Você também pode editar o arquivo para combinar as alterações manualmente.
-3. Revise o resultado. Quando todos os marcadores de conflito forem removidos, selecione **Resolve** no visualizador para colocar o arquivo resolvido na área de preparação.
-4. Resolva os demais arquivos e faça commit do merge.
+Em telas de toque, mantenha pressionados os arquivos e as entradas do Git para ver mais ações.
 
-Em dispositivos de toque, mantenha arquivos ou entradas Git pressionados para abrir menus de contexto. As letras de status Git complementam as cores dos nomes de arquivos para identificar alterações.
+## <a name="git-limitations"></a>Limitações
 
-## <a name="git-limitations"></a>Limitações do Git
+<a name="git-limitations-overview"></a>
 
-### <a name="git-limitations-overview"></a>Visão geral
-
-A implementação do Git depende de onde o projeto é armazenado e da versão do Spck:
-
-| Ambiente | Implementação do Git | Principais restrições |
+| Onde está o seu projeto | Engine do Git | Limites |
 | --- | --- | --- |
-| Aplicativos Android e iOS, incluindo Lite e Spck for NodeJS | **libgit2** compilada nativamente para projetos locais | Requer projeto no armazenamento do dispositivo; recursos e restrições do sistema de arquivos continuam valendo. |
-| Navegador e editor incorporado | [isomorphic-git](https://isomorphic-git.org/) em JavaScript | Limites de memória, armazenamento e rede do navegador. |
-| Projetos remotos pelo Spck CLI | **Binário Git** do computador anfitrião | Usa recursos, sistema de arquivos, credenciais e Git instalado no anfitrião. |
+| App Android ou iOS (incluindo Lite e NodeJS) | libgit2 nativo | O projeto precisa estar no armazenamento do dispositivo. Repositórios muito grandes podem esgotar a memória ou o disco. |
+| Navegador ou editor incorporado | [isomorphic-git](https://isomorphic-git.org/) | Limitado pela memória e pelo armazenamento do navegador. Repositórios grandes podem falhar ao clonar. |
+| Projeto remoto (Spck CLI) | O Git instalado naquele computador | Nenhum imposto pelo Spck. Usa o Git, o disco e as configurações daquele computador. |
 
-As versões móveis atuais usam Git nativo em vez do motor do navegador. Se aparecer **Native Git requires a device folder**, mova o projeto para o armazenamento do dispositivo. Projetos mantidos apenas no banco de dados do navegador do editor não podem usar o cliente Git nativo móvel.
+- <a name="git-limitations-memory"></a>**"Native Git requires a device folder":** o projeto está no armazenamento interno do app. Mova-o para o armazenamento do dispositivo.
+- **Repositórios grandes:** use um clone raso (shallow clone) ou trabalhe pelo Spck CLI.
+- <a name="git-limitations-symlinks"></a>**Links simbólicos:** projetos locais guardam links simbólicos em uma forma emulada, que algumas ferramentas de build não entendem. Use um projeto remoto se você precisa de links simbólicos reais.
+- **Pull requests** vão direto para a API do seu provedor com o token que você salvou.
 
-O gerenciamento de pull requests chama a API do provedor diretamente com o token salvo em **Git Credentials**. Cookies de login do navegador não são usados e as respostas não são armazenadas em cache, permitindo recuperar status e branches atuais ao atualizar. Veja [Credenciais Git e pull requests](#git-credentials) para permissões e [Gerenciamento de pull requests](#pull-request-management) para provedores e ações compatíveis.
+## <a name="git-limitations-cli"></a>Use o Spck CLI para repositórios grandes
 
-### <a name="git-limitations-memory"></a>Restrições de memória
+Para repositórios grandes, links simbólicos reais ou comandos Git que o editor não oferece, abra o projeto pelo [Spck CLI](./cli-start). O Git passa a rodar naquele computador, com a memória, o disco e as ferramentas dele, e você continua usando tudo pelo celular. Uma conta Spck grátis tem 30 minutos por dia; veja [Planos](./plans#feature-access).
 
-- O Git nativo no Android e iOS opera fora do motor Git em JavaScript. As restrições desse motor não são um limite fixo para o Git móvel.
-- O Git nativo ainda precisa de memória e espaço em disco disponíveis. Repositórios ou arquivos pack grandes podem exceder os recursos do dispositivo e causar falhas ou o encerramento do aplicativo pelo sistema.
-- O Git do navegador continua sujeito aos limites de memória JavaScript e armazenamento do navegador. Arquivos pack grandes podem exigir muita memória e causar falhas ao clonar ou buscar alterações.
-
-> 💡 **Dica:** Para repositórios grandes, use clones rasos quando possível ou trabalhe com uma parte menor do repositório.
-
-### <a name="git-limitations-symlinks"></a>Compatibilidade com links simbólicos
-
-- O armazenamento do navegador e a camada do sistema de arquivos do dispositivo usam **links simbólicos emulados** para repositórios que contêm links.
-- A troca para libgit2 no aplicativo móvel não remove restrições do sistema de arquivos nem garante links simbólicos reais do sistema operacional.
-- Links emulados podem se comportar de outra forma com ferramentas de compilação, gerenciadores de pacotes ou scripts que esperam links reais e resolvem destinos durante a execução.
-- Para projetos que precisam de links reais, use um projeto remoto em um anfitrião cujo sistema de arquivos e permissões os suportem.
-
-### <a name="git-limitations-cli"></a>Usar a CLI como alternativa
-
-Para repositórios grandes ou fluxos que precisam do sistema de arquivos e ferramentas Git do anfitrião, use um **projeto remoto pelo Spck CLI**. As operações usam o **binário Git do anfitrião** enquanto você edita no Spck:
-
-- As operações usam memória e disco do anfitrião em vez dos recursos do dispositivo móvel ou navegador.
-- Links simbólicos seguem o suporte e as permissões do sistema de arquivos do anfitrião.
-- Use as ferramentas Git do anfitrião para comandos não disponíveis nos controles do editor.
-
-Veja [Primeiros passos com Spck CLI](./cli-start) para conectar um anfitrião. Projetos remotos requerem uma conta Spck e seguem os limites do plano; veja [Projetos remotos](./editor-lite#remote-projects) para os requisitos de assinatura do Lite. Clonar no armazenamento do dispositivo continua usando o cliente Git nativo móvel.
-
-## <a name="git-related-guides"></a>Guias relacionados
-
-- [Suporte a leitores de tela (experimental)](./screen-reader-support): navegação acessível, controles de versão e feedback.
-- [Spck Editor Lite](./editor-lite#enhanced-git-integration): ferramentas Git incluídas na compra única.
-- [Primeiros passos com Spck CLI](./cli-start): conectar um projeto remoto para usar as ferramentas Git do anfitrião.
+<a name="git-related-guides"></a>

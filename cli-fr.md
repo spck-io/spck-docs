@@ -1,255 +1,99 @@
 # <a name="cli-reference"></a>Référence CLI
 
-## <a name="key-features"></a>Fonctionnalités Principales
+<a name="key-features"></a>
 
-- **Système de fichiers distant** : Accédez et éditez des fichiers locaux depuis l’application mobile Spck Editor
-- **Intégration Git** : Opérations git complètes (commit, push, pull, gestion des branches) — nécessite Git 2.20.0+
-- **Accès terminal** : Sessions de terminal interactives avec xterm.js
-- **Proxy navigateur** : Prévisualisez votre serveur local dans une vue navigateur plein écran dans Spck Editor
-- **Recherche rapide** : Recherche de fichiers optimisée avec détection automatique de ripgrep (100x plus rapide quand installé)
-- **Agents IA de code locaux (ACP)** : Pilotez Claude Code, Codex ou Gemini CLI depuis le Chat IA de Spck Editor via l’[Agent Client Protocol](https://agentclientprotocol.com/). L’agent s’exécute sur votre machine avec votre propre abonnement. Voir [Agents IA de code sur mobile (ACP)](./cli-acp).
-- **Fast Lane** (Supporter & Gold) : Connexion WebRTC directe en pair-à-pair entre Spck Editor et la CLI, 2 fois plus rapide que le relay en moyenne. Voir [Fast Lane](#fast-lane).
-- **Sécurisé** : Requêtes signées cryptographiquement avec authentification Firebase optionnelle
+Vous découvrez la CLI ? Commencez par [Premiers pas](./cli-start).
 
-## <a name="relay-server"></a>Serveur Relay
+## <a name="commands"></a>Commandes
 
-La CLI se connecte à Spck Editor via un serveur relay qui transmet les messages entre les deux. Au premier lancement, la CLI sélectionne automatiquement le serveur relay avec la latence la plus faible et enregistre la préférence dans `~/.spck-editor/.credentials.json`.
+<a name="cli-commands"></a>
 
-**IMPORTANT** : La CLI et le client Spck Editor doivent utiliser le même serveur relay pour se connecter. Si le client ne trouve pas la CLI, vérifiez que les deux côtés ont sélectionné le même serveur relay.
+| Commande | Effet |
+| --- | --- |
+| `spck` | Démarre la CLI dans le dossier actuel |
+| `spck --setup` | Relance l’assistant de configuration |
+| `spck --account` | Affiche l’adresse e-mail et l’abonnement de votre compte |
+| `spck --logout` | Vous déconnecte et efface les identifiants et les réglages de connexion enregistrés |
+| `spck -r <dir>`, `--root <dir>` | Sert un autre dossier pour cette exécution |
+| `spck -c <file>`, `--config <file>` | Utilise un autre [fichier de configuration](./cli-config) |
+| `spck -s <host>`, `--server <host>` | Utilise un [serveur relais](#relay-server) précis |
+| `spck --no-language-server` | Désactive les serveurs de langage distants TypeScript et Python |
+| `spck --locale <code>` | Définit la langue de la CLI, par exemple `en`, `ja` ou `zh-Hans` |
+| `spck -h`, `spck -v` | Affiche l’aide ou la version |
 
-### Serveurs Relay Disponibles
+## <a name="dashboard"></a>Tableau de bord
 
-| Région         | URL                 |
-| -------------- | ------------------- |
-| Europe         | `cli-eu-1.spck.io`  |
-| Amérique du Nord | `cli-na-1.spck.io`  |
-| Asie du Sud    | `cli-sas-1.spck.io` |
-| Asie de l’Est | `cli-ea-1.spck.io`  |
+Dans un terminal interactif, `spck` ouvre un tableau de bord plein écran. Il affiche les éditeurs connectés, le ping, le type de connexion (Relais ou Fast Lane) et les réglages. Lancé depuis un pipe ou un service, il affiche plutôt des journaux en texte brut.
 
-### Remplacer le Serveur Relay
+| Vue | Touches |
+| --- | --- |
+| Principale | `l` journaux · `c` QR code · `r` relais · `m` terminaux · `w` empêcher la veille de l’ordinateur · `q` `q` quitter |
+| Réglages (vue principale) | `t` terminal · `b` aperçu navigateur · `a` agents IA · `s` serveur de langage · `u` vérification de l’utilisateur · `f` Voie rapide · `p` invite compacte · `i` exiger un code PIN |
+| Journaux | `↑` `↓` ou `j` `k` défiler · `PgUp` `PgDn` page par page · `←` `→` défilement horizontal · `g` `G` début / fin · `Esc` retour |
+| Terminaux | `↑` `↓` ou `j` `k` sélectionner · `x` `x` fermer · `Esc` retour |
+| Relais | `↑` `↓` sélectionner · `Enter` changer · `Esc` retour |
 
-```bash
-# Utiliser un serveur relay spécifique
-spck --server cli-eu-1.spck.io
+`Ctrl+L` redessine l’écran. `Ctrl+C` quitte ; appuyez de nouveau pour quitter immédiatement.
 
-# Forme courte
-spck -s cli-na-1.spck.io
-```
+## <a name="relay-server"></a>Serveurs relais
 
-Le remplacement est sauvegardé et réutilisé lors des exécutions suivantes. Pour relancer la sélection automatique, effacez vos identifiants et redémarrez :
+La CLI et l’éditeur se retrouvent via un serveur relais. Au premier lancement, la CLI choisit le plus rapide et le mémorise.
 
-```bash
-spck --logout
-spck
-```
+| Relais | Hôte |
+| --- | --- |
+| Relay US | `cli-na-1.spck.io` |
+| Relay EU | `cli-eu-1.spck.io` |
+| Relay Asia | `cli-ea-1.spck.io` |
 
-### Choisir un Serveur Relay dans Spck Editor
+**Vous ne choisissez pas de relais dans l’éditeur.** Le QR code contient le relais de la CLI. Quand vous saisissez l’ID client à la main, l’éditeur commence par le relais le plus proche, qui le redirige vers celui de la CLI.
 
-Lors de la connexion depuis l’application mobile via **Link Remote Server**, sélectionnez le même serveur relay dans le menu déroulant **Relay Server** que celui utilisé par la CLI. Le nom du serveur relay est affiché dans la sortie de la CLI après la connexion.
+Pour changer de relais, appuyez sur `r` dans le tableau de bord pour voir le ping de chacun, ou démarrez avec `spck -s <host>`. Votre choix est enregistré. Les anciens hôtes `cli-sa-1` et `cli-sas-1` fonctionnent toujours et pointent vers Relay US et Relay Asia.
 
-## <a name="fast-lane"></a>Fast Lane
+## <a name="fast-lane"></a>Voie rapide (Fast Lane)
 
-Fast Lane est une fonctionnalité premium réservée aux abonnés **Supporter** et **Gold**. Au lieu de faire transiter chaque message par le serveur relay, Spck Editor se connecte **directement à votre CLI** via WebRTC (pair-à-pair). En supprimant l’étape du relay et en réduisant les allers-retours, Fast Lane est **en moyenne 2 fois plus rapide que le relay** : les opérations sur les fichiers, la recherche, Git et la saisie dans le terminal paraissent nettement plus réactives.
+La Voie rapide relie l’éditeur **directement** à la CLI via WebRTC, au lieu de faire passer chaque message par le relais. Elle est en moyenne environ 2 fois plus rapide : les fichiers, la recherche, Git et les terminaux réagissent plus vite. Le relais sert toujours à établir la connexion.
 
-Le serveur relay reste nécessaire : c’est là que votre CLI est enregistrée, et il orchestre la négociation initiale entre l’éditeur et la CLI. Une fois le chemin direct établi, les données de votre projet y transitent au lieu de passer par le relay.
+**Prérequis :** un abonnement Supporter ou Or sur le compte auquel la CLI est connectée, Spck CLI 0.7.0+ et la prise en charge de WebRTC sur les deux appareils.
 
-### Prérequis
+**L’activer ou la désactiver :**
 
-- Un abonnement **Supporter** ou **Gold** actif sur le compte avec lequel la CLI est connectée
-- Spck CLI **0.7.0 ou ultérieur** (`npm i -g spck`)
-- La prise en charge de WebRTC, à la fois sur l’appareil exécutant Spck Editor et sur la machine exécutant la CLI
+- **Éditeur :** utilisez l’interrupteur **⚡ Voie rapide** dans **Se connecter à la CLI**, ou en modifiant une connexion. Il est activé par défaut pour les nouvelles connexions avec Supporter et Or, et désactivé par défaut dans Lite.
+- **CLI :** appuyez sur `f` dans le tableau de bord, ou définissez [`fastLane.enabled`](./cli-config#fast-lane-settings). Redémarrez la CLI pour appliquer le changement.
 
-### Activer ou désactiver Fast Lane
+Le panneau Fichiers indique le type de connexion utilisé, par exemple `Fast Lane · 24 ms` ou `Relay · 80 ms`.
 
-**Dans Spck Editor :** Ouvrez **Link Remote Server** (ou modifiez une connexion existante depuis le menu) et utilisez l’interrupteur **⚡ Fast Lane**. Il est activé par défaut pour les nouvelles connexions sur les comptes Supporter et Gold.
+**Si la Voie rapide ne parvient pas à se connecter**, l’éditeur repasse par le relais et vous en indique la raison. Causes fréquentes : une CLI obsolète (`npm i -g spck`), la Voie rapide désactivée dans la CLI, l’absence de WebRTC d’un côté, ou un réseau qui bloque le trafic pair-à-pair.
 
-**Dans la CLI :** Fast Lane est activé par défaut. Appuyez sur **`f`** dans le tableau de bord de la CLI pour l’activer ou le désactiver pour le projet en cours, ou définissez `fastLane.enabled` dans la [configuration du projet](./cli-config#fast-lane-settings). Les changements prennent effet après le redémarrage de la CLI. Désactivez-le sur les réseaux qui bloquent le trafic pair-à-pair.
+**Sécurité :** WebRTC chiffre le trafic (DTLS), et la preuve de connexion de la CLI est liée à cette session précise. Les requêtes restent signées, comme sur le relais.
 
-Le tableau de bord de la CLI affiche l’état actuel de Fast Lane (actif, disponible, désactivé ou indisponible sur cette plateforme), et le panneau Fichiers de Spck Editor indique le transport utilisé ainsi que le ping actuel, par exemple `Fast Lane · 24 ms` ou `Relay · 80 ms`.
+## <a name="connection-limits"></a>Formules et limites
 
-### Repli automatique
+| Formule | CLI simultanées | Temps quotidien | Voie rapide |
+| --- | :---: | :---: | :---: |
+| Gratuit | 1 | 30 minutes | — |
+| Supporter | 2 | Illimité | ✓ |
+| Or | 5 | Illimité | ✓ |
 
-Si une connexion directe ne peut pas être établie, Spck Editor bascule automatiquement sur le relay pour que vous puissiez continuer à travailler, et affiche un message en expliquant la raison. Causes fréquentes :
-
-- La CLI n’est pas à jour — mettez-la à jour avec `npm i -g spck`
-- Fast Lane est désactivé dans la configuration du projet de la CLI
-- WebRTC n’est pas disponible sur la machine exécutant la CLI, ni sur votre appareil
-- Le serveur relay ne prend pas encore en charge Fast Lane
-- Le réseau bloque le chemin pair-à-pair direct (par exemple, un pare-feu d’entreprise strict ou un NAT)
-
-### Sécurité
-
-Le trafic Fast Lane est chiffré de bout en bout par WebRTC (DTLS). De plus, la négociation d’authentification de la CLI est liée à la session DTLS précise : la CLI doit prouver qu’elle détient le secret de votre connexion sur ce canal exact avant tout échange de données du projet. Toutes les requêtes restent signées cryptographiquement, comme sur le relay. Voir [Sécurité de la CLI](./cli-config#security).
-
-## <a name="daily-workflow"></a>Flux de Travail Quotidien
-
-### Démarrer Votre Session
-
-```bash
-cd /path/to/project
-spck
-# Se connecter depuis l'application mobile (connexion automatique au serveur enregistré)
-# Commencer à coder
-```
-
-### Éditer des Fichiers
-
-1. Parcourir les fichiers dans l’application mobile
-2. Appuyer pour ouvrir et éditer
-3. Les fichiers se sauvegardent automatiquement sur votre ordinateur
-
-### Exécuter des Commandes Git
-
-**Option 1 - GUI de l’application mobile :**
-
-- Ouvrir le panneau Git
-- Voir les changements, préparer les fichiers
-- Commiter et pousser
-
-**Option 2 - Terminal :**
-
-```bash
-git status
-git add .
-git commit -m "Update feature"
-git push
-```
-
-### Sessions Terminal
-
-Appuyez sur l’icône terminal dans l’application mobile pour un accès shell complet avec vos permissions utilisateur.
-
-### Terminer Votre Session
-
-```bash
-# Garder la CLI active pour des reconnexions rapides (recommandé)
-# Ou arrêter avec Ctrl+C
-```
+- La limite quotidienne gratuite se réinitialise à 00:00 UTC.
+- Chaque CLI en cours d’exécution occupe un emplacement. Un seul éditeur à la fois peut se connecter à une CLI.
+- Les limites suivent le compte auquel la **CLI** est connectée, y compris quand vous vous connectez depuis Lite. Consultez [Formules](./plans#remote-projects).
+- Lancez `spck --account` pour voir votre formule.
 
 ## <a name="troubleshooting"></a>Dépannage
 
-### Répertoire Racine Non Trouvé
+<a name="daily-workflow"></a>
 
-```bash
-# Reconfigurer avec le bon chemin
-spck --setup
+| Problème | Solution |
+| --- | --- |
+| L’éditeur ne trouve pas la CLI | Vérifiez que les deux utilisent le **même relais**. Essayez ensuite `spck --logout`, puis `spck`. Vérifiez que votre pare-feu autorise le trafic WebSocket sur le port 443. |
+| « Fast Lane unavailable … using relay » | Vous êtes toujours connecté via le relais. Consultez [Voie rapide](#fast-lane) pour les causes possibles. |
+| Le QR code ne se scanne pas | Scannez-le depuis **Se connecter à la CLI** dans Spck Editor, ou agrandissez le terminal. Évitez les applications QR tierces : le code contient votre secret. |
+| Dossier racine introuvable | Lancez `spck --setup`, ou `spck --root /correct/path`. |
+| Les réglages semblent corrompus | Lancez `spck --logout`, puis `spck --setup`. |
+| Git ne fonctionne pas | Installez Git 2.20+ et vérifiez avec `git --version`. |
+| La recherche est lente | Installez ripgrep (`brew install ripgrep`, `sudo apt-get install ripgrep` ou `choco install ripgrep`). La CLI le trouve automatiquement. |
+| Permission refusée | Lancez la CLI avec l’utilisateur propriétaire des fichiers. N’utilisez pas `sudo`. |
+| « Maximum of X CLI connections reached » | Fermez une autre CLI en cours d’exécution, ou passez à une formule supérieure. Consultez les [limites](#connection-limits). |
+| « Daily free tier limit … reached » | Attendez la réinitialisation de 00:00 UTC, ou passez à Supporter ou Or. |
 
-# Ou spécifier directement
-spck --root /correct/path/to/project
-```
-
-### Configuration Corrompue
-
-```bash
-# Effacer les paramètres et recommencer
-spck --logout
-spck --setup
-```
-
-### Problèmes de Connexion
-
-1. Vérifier la connexion internet
-2. Vérifier que la CLI et Spck Editor utilisent le **même serveur relay** (affiché dans la sortie de la CLI après la connexion)
-3. Essayer de se déconnecter et se reconnecter :
-   ```bash
-   spck --logout
-   spck
-   ```
-4. Vérifier les paramètres du pare-feu — s’assurer que les connexions WebSocket (port 443) sont autorisées
-5. Si un message indique que Fast Lane est indisponible et que le relay est utilisé, la connexion fonctionne toujours via le relay. Consultez [Fast Lane](#fast-lane), section « Repli automatique », pour les causes et les solutions
-
-### Le Code QR Ne Se Scanne Pas
-
-- Scannez depuis Spck Editor : Projets → Nouveau projet → Lier un serveur distant, puis appuyez sur l’icône de QR code
-- Si le terminal est trop petit pour afficher le code, la CLI indique la taille nécessaire. Agrandissez la fenêtre ou saisissez les informations à la main dans la même boîte de dialogue
-- Évitez les scanners tiers, qui pourraient exposer votre clé secrète
-
-### Les Opérations Git Ne Fonctionnent Pas
-
-1. Vérifier que Git est installé :
-
-   ```bash
-   git --version  # Nécessite 2.20.0+
-   ```
-
-2. Installer si nécessaire :
-
-   ```bash
-   # macOS
-   brew install git
-
-   # Ubuntu/Debian
-   sudo apt-get install git
-
-   # Windows : Télécharger depuis git-scm.com
-   ```
-
-### Performance de Recherche Lente
-
-Installez ripgrep pour une recherche 100x plus rapide :
-
-```bash
-# macOS
-brew install ripgrep
-
-# Ubuntu/Debian
-sudo apt-get install ripgrep
-
-# Windows (Chocolatey)
-choco install ripgrep
-
-# La CLI détecte et utilise automatiquement ripgrep
-```
-
-### Permission Refusée
-
-```bash
-# Voir les permissions
-ls -la /path/to/file
-
-# Corriger si nécessaire
-chmod 644 /path/to/file
-
-# Ne pas utiliser sudo - la CLI doit s'exécuter en tant qu'utilisateur propriétaire des fichiers
-```
-
-## <a name="connection-limits"></a>Limites de Connexion
-
-Lite permet de modifier des projets sur votre ordinateur ou une VM publique via Spck CLI. Les projets distants nécessitent un **compte Spck et un abonnement Spck actif**, en plus de l’achat unique de Lite. L’abonnement contribue aux frais récurrents d’hébergement, d’exploitation et de maintenance des serveurs Spck. Les outils locaux d’édition et Git inclus restent accessibles sans abonnement.
-
-Le nombre maximum de connexions CLI simultanées et les limites d’utilisation quotidienne dépendent de votre type de compte :
-
-| Plan      | Connexions CLI | Limite Quotidienne | Fast Lane |
-| --------- | -------------- | ------------------ | --------- |
-| Free      | 1              | 30 minutes         | —         |
-| Supporter | 2              | Illimité           | ✓         |
-| Gold      | 5              | Illimité           | ✓         |
-
-L’utilisation du niveau gratuit se réinitialise quotidiennement à 00h00 UTC.
-
-Quand la limite de connexions est atteinte :
-
-```
-⚠️  Maximum of X CLI connections reached.
-Close other CLI instances and try again.
-```
-
-Quand la limite quotidienne gratuite est atteinte :
-
-```
-⚠️  Daily free tier limit of 30 minutes has been reached.
-Upgrade to continue using CLI.
-```
-
-Vérifier les connexions actives :
-
-```bash
-spck --account
-```
-
-> 💡 **Note** : Un seul appareil mobile peut se connecter à une instance CLI à la fois. Chaque instance CLI utilise un slot de connexion.
-
-## <a name="support"></a>Support
-
-- **Site web** : [https://spck.io](https://spck.io)
-- **Support** : Contact via l’application mobile Spck Editor
+<a name="support"></a>Toujours bloqué ? Écrivez à [support@spck.io](mailto:support@spck.io) ou utilisez **Signaler un problème** dans les préférences de Spck Editor.

@@ -1,24 +1,23 @@
-# <a name="custom-snippets"></a>Cuplikan Khusus
+# <a name="custom-snippets"></a>Snippet Kustom
 
-Fitur [Cuplikan Khusus](./editor-lite#custom-snippets) di Spck Editor memungkinkan Anda menentukan templat kode yang dapat digunakan kembali dan muncul di daftar pelengkapan otomatis. Halaman ini menyediakan paket pemula siap tempel untuk pola paling umum di berbagai framework populer — sehingga Anda tidak perlu menulis kode boilerplate sendiri.
+Paket snippet siap pakai untuk framework populer. Impor salah satunya, dan snippet-nya muncul di autocomplete saat Anda mengetik namanya.
 
-> **Ketersediaan:** Cuplikan Khusus adalah fitur premium. Fitur ini terbuka dengan [langganan Gold](https://spck.io/pricing) di Spck Editor versi penuh, atau melalui pembelian sekali bayar lewat [Spck Editor Lite](./editor-lite).
+Snippet Kustom memerlukan [Spck Editor Lite](./editor-lite) atau [paket Emas](./plans#feature-access). Untuk menulis snippet sendiri, lihat [Snippet Kustom di Lite](./editor-lite#custom-snippets).
 
-Setiap paket adalah konfigurasi JSON yang dikelompokkan berdasarkan mode bahasa (`javascript_ls` untuk framework frontend, `python_ls` untuk Python, `html_ls`/`css_ls` untuk fragmen templat dan gaya). Pilih framework, klik **Salin JSON**, lalu tempel ke editor konfigurasi cuplikan di Spck Editor.
+## <a name="how-to-use"></a>Impor paket
 
-## <a name="how-to-use"></a>Cara Menggunakan
+1. Pilih paket di bawah lalu ketuk **Salin JSON**.
+2. Di Spck Editor, buka **Preferensi → Editor → Snippets Kustom**.
+3. Ketuk ikon **Kode** di bagian atas untuk mengedit snippet sebagai JSON.
+4. Tempelkan, lalu ketuk **Memperbarui**.
 
-1. Pilih framework di bawah dan klik **Salin JSON**.
-2. Di Spck Editor, buka `Settings > Editor > Custom Snippets`.
-3. Ketuk ikon **Code** (di bagian atas daftar cuplikan) untuk mengedit konfigurasi sebagai JSON.
-4. Tempel JSON yang sudah disalin, lalu ketuk **Update** untuk menimpa konfigurasi cuplikan Anda.
-5. Cuplikan akan muncul di daftar pelengkapan otomatis editor Anda saat Anda mengetik nama pemicunya.
+**Memperbarui menggantikan semua snippet Anda saat ini.** Untuk menyimpannya, gabungkan JSON-nya sebelum menempelkan.
 
-![Mengimpor paket cuplikan khusus di Spck Editor](https://docs.spck.io/assets/gifs/custom-snippet-import.gif)
+![Mengimpor paket snippet di Spck Editor](https://docs.spck.io/assets/gifs/custom-snippet-import.gif)
 
-Semua cuplikan menggunakan placeholder tab-stop (`$1`, `$2`, `$0`) sehingga kursor berpindah antar posisi yang dapat diedit setelah penyisipan. Lihat [referensi Cuplikan Khusus](./editor-lite#custom-snippets) untuk sintaks placeholder.
+Setiap paket dikelompokkan menurut bahasa: `javascript_ls`, `python_ls`, `html_ls`, atau `css_ls`.
 
-## <a name="snippet-packs"></a>Paket Cuplikan
+## <a name="snippet-packs"></a>Paket Snippet
 
 <div class="snippet-tabs">
   <div class="snippet-tabs-nav">
@@ -33,7 +32,7 @@ Semua cuplikan menggunakan placeholder tab-stop (`$1`, `$2`, `$0`) sehingga kurs
   </div>
 
   <div class="snippet-tab-pane" data-pack="react">
-    <p>Hooks (useState, useEffect, useRef, useMemo, useCallback, useContext, useReducer), komponen fungsional dan arrow, custom hooks, forwardRef, dan pola Context Provider.</p>
+    <p>Hook (useState, useEffect, useRef, useMemo, useCallback, useContext, useReducer), komponen fungsi dan arrow, custom hook, forwardRef, dan pola Context Provider.</p>
     <p>Mode target: <code>javascript_ls</code> · <a href="/assets/snippets/react.json" download>Unduh react.json</a></p>
     <div class="snippet-copy-wrap">
       <button type="button" class="snippet-copy-btn" data-target="snippet-json-react">Salin JSON</button>
@@ -42,7 +41,7 @@ Semua cuplikan menggunakan placeholder tab-stop (`$1`, `$2`, `$0`) sehingga kurs
   </div>
 
   <div class="snippet-tab-pane" data-pack="nextjs">
-    <p>Kerangka App Router (page, layout, loading, error, not-found), route handler, server actions, generateMetadata/StaticParams, Link, Image, dynamic import, hook navigasi, dan middleware.</p>
+    <p>Kerangka App Router (page, layout, loading, error, not-found), route handler, server action, generateMetadata/StaticParams, Link, Image, dynamic import, hook navigasi, dan middleware.</p>
     <p>Mode target: <code>javascript_ls</code> · <a href="/assets/snippets/nextjs.json" download>Unduh nextjs.json</a></p>
     <div class="snippet-copy-wrap">
       <button type="button" class="snippet-copy-btn" data-target="snippet-json-nextjs">Salin JSON</button>
@@ -51,7 +50,7 @@ Semua cuplikan menggunakan placeholder tab-stop (`$1`, `$2`, `$0`) sehingga kurs
   </div>
 
   <div class="snippet-tab-pane" data-pack="vue">
-    <p>Primitif Composition API, hook siklus hidup, defineProps/Emits, store Pinia, dan fallback Options API (sisi script) ditambah kerangka SFC, v-for/v-if/v-model/v-bind/v-on, slot, transisi, dan router-link (sisi template).</p>
+    <p>Primitif Composition API, lifecycle hook, defineProps/Emits, store Pinia, dan cadangan Options API (sisi script), plus kerangka SFC, v-for/v-if/v-model/v-bind/v-on, slot, transisi, dan router-link (sisi template).</p>
     <p>Mode target: <code>javascript_ls</code> + <code>html_ls</code> · <a href="/assets/snippets/vue.json" download>Unduh vue.json</a></p>
     <div class="snippet-copy-wrap">
       <button type="button" class="snippet-copy-btn" data-target="snippet-json-vue">Salin JSON</button>
@@ -60,7 +59,7 @@ Semua cuplikan menggunakan placeholder tab-stop (`$1`, `$2`, `$0`) sehingga kurs
   </div>
 
   <div class="snippet-tab-pane" data-pack="svelte">
-    <p>Deklarasi reaktif, siklus hidup, semua jenis store, dan event dispatcher (sisi script) ditambah kerangka komponen, blok {#if}/{#each}/{#await}/{#key}, direktif bind:/on:/class:/use:, langganan store, dan slot (sisi template).</p>
+    <p>Deklarasi reaktif, lifecycle, semua jenis store, dan event dispatcher (sisi script), plus kerangka komponen, blok {#if}/{#each}/{#await}/{#key}, direktif bind:/on:/class:/use:, langganan store, dan slot (sisi template).</p>
     <p>Mode target: <code>javascript_ls</code> + <code>html_ls</code> · <a href="/assets/snippets/svelte.json" download>Unduh svelte.json</a></p>
     <div class="snippet-copy-wrap">
       <button type="button" class="snippet-copy-btn" data-target="snippet-json-svelte">Salin JSON</button>
@@ -69,7 +68,7 @@ Semua cuplikan menggunakan placeholder tab-stop (`$1`, `$2`, `$0`) sehingga kurs
   </div>
 
   <div class="snippet-tab-pane" data-pack="tailwind">
-    <p>Pengelompokan utilitas umum (tata letak flex/grid, kartu, tombol, input, badge, alert), varian responsif dan mode gelap, plus direktif @apply/@layer/@tailwind sisi CSS.</p>
+    <p>Kelompok utilitas umum (tata letak flex/grid, kartu, tombol, input, badge, alert), varian responsif dan mode gelap, plus direktif @apply/@layer/@tailwind di sisi CSS.</p>
     <p>Mode target: <code>html_ls</code> + <code>css_ls</code> · <a href="/assets/snippets/tailwind.json" download>Unduh tailwind.json</a></p>
     <div class="snippet-copy-wrap">
       <button type="button" class="snippet-copy-btn" data-target="snippet-json-tailwind">Salin JSON</button>
@@ -78,7 +77,7 @@ Semua cuplikan menggunakan placeholder tab-stop (`$1`, `$2`, `$0`) sehingga kurs
   </div>
 
   <div class="snippet-tab-pane" data-pack="express">
-    <p>Kerangka app, semua metode HTTP, route async dengan try/catch, middleware, middleware autentikasi, error handler, modul Router, CORS, file statis, dan helper parameter request.</p>
+    <p>Kerangka aplikasi, semua metode HTTP, route async dengan try/catch, middleware, middleware autentikasi, error handler, modul Router, CORS, file statis, dan helper parameter request.</p>
     <p>Mode target: <code>javascript_ls</code> · <a href="/assets/snippets/express.json" download>Unduh express.json</a></p>
     <div class="snippet-copy-wrap">
       <button type="button" class="snippet-copy-btn" data-target="snippet-json-express">Salin JSON</button>
@@ -87,7 +86,7 @@ Semua cuplikan menggunakan placeholder tab-stop (`$1`, `$2`, `$0`) sehingga kurs
   </div>
 
   <div class="snippet-tab-pane" data-pack="fastapi">
-    <p>Kerangka app, route GET/POST/PUT/DELETE, handler async, parameter path dan query, model Pydantic, Depends, HTTPException, APIRouter, BackgroundTasks, middleware CORS, upload file, dan handler lifespan.</p>
+    <p>Kerangka aplikasi, route GET/POST/PUT/DELETE, handler async, parameter path dan query, model Pydantic, Depends, HTTPException, APIRouter, BackgroundTasks, middleware CORS, unggah file, dan handler lifespan.</p>
     <p>Mode target: <code>python_ls</code> · <a href="/assets/snippets/fastapi.json" download>Unduh fastapi.json</a></p>
     <div class="snippet-copy-wrap">
       <button type="button" class="snippet-copy-btn" data-target="snippet-json-fastapi">Salin JSON</button>
@@ -96,7 +95,7 @@ Semua cuplikan menggunakan placeholder tab-stop (`$1`, `$2`, `$0`) sehingga kurs
   </div>
 
   <div class="snippet-tab-pane" data-pack="django">
-    <p>Model, view berbasis fungsi dan kelas, DRF APIView/ViewSet/Serializer, form, urlpatterns, registrasi admin, migrasi, manager kustom, signals, dan management command.</p>
+    <p>Model, view berbasis fungsi dan kelas, DRF APIView/ViewSet/Serializer, form, urlpatterns, registrasi admin, migrasi, manager kustom, signal, dan management command.</p>
     <p>Mode target: <code>python_ls</code> · <a href="/assets/snippets/django.json" download>Unduh django.json</a></p>
     <div class="snippet-copy-wrap">
       <button type="button" class="snippet-copy-btn" data-target="snippet-json-django">Salin JSON</button>
@@ -177,24 +176,12 @@ Semua cuplikan menggunakan placeholder tab-stop (`$1`, `$2`, `$0`) sehingga kurs
 })();
 </script>
 
-## <a name="customizing"></a>Menyesuaikan Cuplikan
+## <a name="customizing"></a>Sesuaikan dengan kebutuhan Anda
 
-Paket-paket ini adalah titik awal — kebanyakan developer menambahkan pola mereka sendiri seiring waktu. Anda dapat mengedit cuplikan apa pun langsung di dalam aplikasi:
+Edit snippet mana pun di aplikasi, atau edit dulu JSON yang Anda unduh. Setiap snippet terdiri dari `name` (yang Anda ketik) dan `snippet` (yang disisipkan).
 
-![Mengedit cuplikan khusus di Spck Editor](https://docs.spck.io/assets/gifs/custom-snippet-editing.gif)
+![Mengedit snippet kustom di Spck Editor](https://docs.spck.io/assets/gifs/custom-snippet-editing.gif)
 
-Tambahan yang bermanfaat untuk dipertimbangkan:
+Snippet yang layak ditambahkan: kerangka halaman atau komponen untuk proyek Anda, boilerplate pengujian, panggilan logging, dan panggilan API yang biasa Anda pakai beserta penanganan error-nya.
 
-- **Kerangka komponen** yang sesuai dengan struktur file proyek Anda (mis. cuplikan `page` yang mencakup import standar dan layout wrapper Anda).
-- **Boilerplate pengujian** — struktur `describe`/`it` framework pengujian Anda dengan import yang selalu Anda perlukan.
-- **Pemanggilan logging atau telemetri** dengan nama event khusus proyek Anda yang sudah terisi.
-- **Pemanggilan client API** — bungkus pola pemanggilan standar `fetch` / axios / SDK Anda dengan penanganan error.
-
-Format JSON ini sederhana — setiap cuplikan hanya berupa `name` (yang muncul di pelengkapan otomatis) dan body `snippet`. Edit JSON yang diunduh di editor teks apa pun sebelum menempelkannya ke konfigurasi cuplikan.
-
-## <a name="see-also"></a>Lihat Juga
-
-- [Referensi Cuplikan Khusus](./editor-lite#custom-snippets) — sintaks placeholder, cakupan, dan cara mengelola cuplikan di dalam aplikasi.
-- [Spck Editor Lite](./editor-lite) — versi pembelian sekali bayar yang menyertakan Cuplikan Khusus.
-- [Harga](https://spck.io/pricing) — detail langganan Gold untuk Spck Editor versi penuh.
-- [Memulai](./editor) — pemasangan dan ikhtisar fitur Spck Editor.
+<a name="see-also"></a>

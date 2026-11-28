@@ -1,326 +1,108 @@
-# <a name="getting-started"></a>入門
+# <a name="getting-started"></a>快速入門
 
-## <a name="getting-started-overview"></a>概覽
+<a name="getting-started-overview"></a>
 
-Spck Editor 是一款行動程式碼編輯解決方案，具有為開發者設計的多種變體。
+Spck Editor 是專為手機和平板打造的程式碼編輯器，內建 Git、專案預覽和 AI。
 
-### 版本
+## <a name="versions"></a>取得應用程式
 
-#### Spck Editor (免費版)
+| 應用程式 | 平台 | 說明 |
+| --- | --- | --- |
+| **Spck Editor** | [Android](https://play.google.com/store/apps/details?id=io.spck) · [iOS](https://apps.apple.com/us/app/spck-editor/id1507309511) · [瀏覽器](https://spck.io/editor) | 免費，可選擇訂閱支持者或金方案 |
+| **[Spck Editor Lite](./editor-lite)** | [Android](https://play.google.com/store/apps/details?id=io.spck.lite) · [iOS](https://apps.apple.com/us/app/spck-editor-lite/id6479564286) | 一次性購買，解鎖進階編輯與 Git 工具 |
+| **Spck for NodeJS** | [Android](https://play.google.com/store/apps/details?id=io.spck.editor.node) | 加入內含 Node.js 和 npm 的終端機 |
 
-- 基本的行動程式碼編輯功能
-- Android 與 iOS 使用原生 Git；瀏覽器透過 isomorphic-git 整合 Git
+若要將編輯器放到您自己的網站上，請參閱[嵌入編輯器](./editor-embed)。若要比較方案，並了解金幣和 AI 積分，請參閱[方案與金幣](./plans)。
 
-#### Spck Editor Lite
+## <a name="getting-started-terminology"></a>本文件使用的術語
 
-**價格**：一次性付款
-**功能**：
+| 術語 | 意思 |
+| --- | --- |
+| 額外的鍵盤 | 手機鍵盤上方的一列程式符號。長按按鍵可取得更多符號。 |
+| 軟鍵盤 | 包含方向鍵、Tab 和其他編輯按鍵的一列按鍵。 |
+| 操作介面 | 選取文字時出現在上方的複製 / 剪下 / 貼上列。 |
+| 觸控游標 | 螢幕上用來移動游標和選取範圍的控點。 |
+| ⌘ / ⌥ 鍵 | 軟鍵盤上的 Ctrl（Mac 上為 Command）和 Alt（Mac 上為 Option）。請在 **設定 → 觸控功能** 中開啟。 |
+| 檔案選單 | 側邊選單中的 **檔案** 分頁。 |
+| 平板電腦模式 | 適合大螢幕的桌面式版面，位於 **設定 → 觸控功能**。 |
 
-- 自訂程式碼片段
-- 預測鍵盤
-- 獨家霓虹主題
-- 增強 Git 整合
+## <a name="keyboard-shortcuts"></a>鍵盤快捷鍵
 
-#### Spck for NodeJS
+<a name="keyboard-shortcuts-overview"></a>
 
-**平台**：Android 獨家
-**主要功能**：支援 NodeJS 的整合終端機
+這些快捷鍵可搭配實體鍵盤使用，也可搭配軟鍵盤上的 ⌘ 和 ⌥ 鍵使用。完整清單請見 **設定 → 編輯器 → 鍵盤快捷鍵**。
 
-增強 Git 整合包含於有效的 Node 訂閱中，也可透過終端機終身購買永久解鎖。這兩種方式均需要登入。
+### <a name="keyboard-shortcuts-editor"></a>編輯
 
-#### 瀏覽器版本
+| 快捷鍵 | 動作 |
+| --- | --- |
+| ⌘ Z / ⌘ ⇧ Z | 復原 / 重做 |
+| ⌘ D | 複製目前這一行 |
+| ⌘ / | 註解或取消註解這一行 |
+| ⌥ F | 格式化程式碼 |
+| ⌘ F | 尋找 |
+| ⌘ G / ⌘ ⇧ G | 尋找下一個 / 上一個（使用選取的文字） |
+| ⌘ L | 跳至指定行 |
 
-- 可嵌入任何網站
-- 輕量級程式碼編輯介面
+### <a name="keyboard-shortcuts-quick-actions"></a>應用程式
 
-[嵌入編輯器](./editor-embed)
+| 快捷鍵 | 動作 |
+| --- | --- |
+| ⌘ O | 最近的文件 |
+| ⌘ M | 顯示或隱藏選單 |
+| ⌘ ⇧ C | Git 提交 |
+| ⌘ ⇧ P | 執行專案預覽 |
+| ⌘ ⌥ P | 顯示或隱藏專案預覽 |
+| ⌘ P | 預覽目前的檔案（Markdown、SVG） |
+| ⌘ ⇧ B | 開啟瀏覽器預覽（遠端專案） |
+| ⌘ K | 命令面板（支持者、金方案或 Lite） |
 
-### 主要特性
+<a name="screen-reader-support"></a>若只用鍵盤操作或使用螢幕閱讀器，請參閱[螢幕閱讀器支援](./screen-reader-support)。
 
-- 行動優先設計
-- [Git 支援與限制](./git-support)
-- 跨平台相容性
-- [螢幕閱讀器支援（實驗性）](./screen-reader-support)
+## <a name="touch-settings"></a>觸控設定
 
-### <a name="git-credentials"></a>Git 憑證與提取要求
+以下設定都在 **設定 → 觸控功能** 中：
 
-<a name="pull-request-management"></a>
+| 設定 | 作用 |
+| --- | --- |
+| <a name="touch-settings-extra"></a>額外的鍵盤 | 鍵盤上方的程式符號。 |
+| <a name="touch-settings-predictive"></a>預測鍵盤 | 以一鍵輸入的符號取代額外的鍵盤，並依您接下來最可能輸入的內容排序。Lite 中預設開啟。需要支持者方案、金方案或 Lite。[了解更多](./editor-lite#predictive-keyboard) |
+| <a name="touch-settings-touch"></a>軟鍵盤 | 方向鍵、Tab 等按鍵。按鍵可以自訂。 |
+| 顯示 ⌘ 鍵 / 顯示 ⌥ 鍵 | 在軟鍵盤加入 Ctrl 和 Alt，用於快捷鍵和多重游標。 |
+| <a name="touch-settings-action-bar"></a>操作介面 | 選取時出現的複製 / 剪下 / 貼上列。 |
+| <a name="touch-settings-cursors"></a>觸控游標 | 選取控點。只有在使用滑鼠或觸控板時才建議關閉。 |
+| 平板電腦模式 | 適合大螢幕的桌面式版面。 |
 
-請參閱 [Git 支援](./git-support)，了解[權杖設定](./git-support#git-credentials)、[提取要求管理](./git-support#pull-request-management)與[增強 Git 整合](./git-support#enhanced-git-integration)。
+## <a name="file-navigation"></a>在檔案之間切換
 
-### 推薦使用情境
+<a name="file-navigation-overview"></a>
 
-- 隨時隨地的程式碼編輯
-- 快速專案修改
-- 學習與原型設計
+- **檔案選單：** 瀏覽專案。點選定位圖示即可跳到已開啟的檔案。
+- **路徑列：** 從目前檔案所在的資料夾開始瀏覽。
+- **最近的文件（⌘ O）：** 依名稱搜尋檔案。
+- **搜索** 和 **源代碼控制** 選單：從搜尋結果或 Git 變更中開啟檔案。
 
-## <a name="getting-started-terminology"></a>術語
+### <a name="file-navigation-tabs"></a>檔案分頁
 
-| 術語           | 描述                                                                                                       |
-| -------------- | ---------------------------------------------------------------------------------------------------------- |
-| 導航選單       | 指行動裝置側邊選單上的第一個標籤，此選單在瀏覽器版本或平板模式下不可用                                     |
-| 檔案選單       | 指側邊選單或側邊欄上的 _File_ 標籤                                                                         |
-| 擴充鍵盤       | 行動裝置上有一個帶有常用編碼符號的擴充鍵盤，可快速插入                                                     |
-| 觸控鍵盤       | 通常指包含方向鍵、Tab 鍵等的一行按鍵                                                                       |
-| 觸控操作列     | 這是在行動／觸控裝置上選擇文字時彈出在游標上方的浮動選單                                                   |
-| 觸控游標       | 在行動／觸控裝置上選擇文字或游標處於活動狀態時出現在螢幕上的游標                                           |
-| 平板模式       | 指可在較大觸控裝置（如平板）上啟用的設定                                                                   |
-| ⌘ 鍵           | 觸控鍵盤上的此符號與 Windows 上的 Ctrl 鍵或 Mac 上的 Command 鍵相同                                        |
-| ⌥ 鍵           | 觸控鍵盤上的此符號與 Windows 上的 Alt 鍵或 Mac 上的 Option 鍵相同                                          |
+新開啟檔案的分頁在您編輯之前都是暫時的（**設定 → 外觀 → 文件選項卡模式**：*固定在編輯上*）。選擇 *始終固定* 可保留每個分頁。分頁可依名稱、副檔名或路徑排序。若要隱藏分頁，請關閉 **設定 → 外觀 → 文件選項卡**。
 
-&nbsp;
+## <a name="advanced-editing"></a>編輯技巧
 
-&nbsp;
+- **選取單字：** 點兩下該單字。
+- **用 `()`、`[]`、`{}`、`''` 或 `""` 包住選取內容：** 選取文字後，輸入開頭的字元。
+- **縮排區塊：** 選取區塊後按 Tab。
+- <a name="multiple-cursors"></a>**多重游標：** 開啟 ⌥ 鍵，按住 ⌥ 和 ⌘，再點選要放置游標的每個位置。也可以在命令面板中使用 **Add Cursor Above** / **Add Cursor Below**。
 
-# <a name="screen-reader-support"></a>螢幕閱讀器支援（實驗性）
+## <a name="zen-mode"></a>禪模式：在小螢幕上騰出更多空間
 
-螢幕閱讀器支援屬於**實驗性**功能。[螢幕閱讀器指南](./screen-reader-support)說明啟用方式、文件編輯、鍵盤導覽、限制及[意見回饋](./screen-reader-support#screen-reader-feedback)。
+關閉以下設定，讓程式碼有更多空間：
 
-&nbsp;
+1. **設定 → 編輯器 → 顯示行號**
+2. **設定 → 外觀 → 文件選項卡**（改用 ⌘ O 切換檔案）
+3. **設定 → 觸控功能 → 操作介面**（改用額外的鍵盤或 ⌘ C / ⌘ V）
 
-&nbsp;
+## <a name="enhanced-git-integration"></a>Git
 
-# <a name="keyboard-shortcuts"></a>鍵盤快捷鍵
+<a name="git-credentials"></a><a name="pull-request-management"></a><a name="merge-conflict-resolution"></a><a name="git-limitations"></a><a name="git-limitations-overview"></a><a name="git-limitations-memory"></a><a name="git-limitations-symlinks"></a><a name="git-limitations-cli"></a>
 
-## <a name="keyboard-shortcuts-overview"></a>概覽
-
-透過這些方便的鍵盤快捷鍵解鎖閃電般的效率！雖然不是完整目錄，但這些精華將大幅提升您的生產力，讓導航變得輕而易舉。
-
-### 主要亮點
-
-- **非詳盡列表**：精選最實用的快捷鍵
-- **目的**：透過快速、直觀的命令提升您的工作流程
-- **優勢**：節省時間，減少對滑鼠的依賴
-
-> 💡 **專業提示**：記住這些快捷鍵，看著您的生產力飆升！🌟
-
-您可以透過前往 `Settings > Editor > Keyboard Shortcuts` 查看完整的快捷鍵清單。
-
-> 進階使用者也可以直接從擴充鍵盤存取鍵盤快捷鍵，或使用快捷鍵 `⌘ K`
-
-> 透過啟用 `Settings > Touch > Show ⌘ Key` 和 `Settings > Touch > Show ⌥ Key` 啟用 Ctrl/Command 鍵（⌘）和 Alt/Options 鍵
-
-鍵盤焦點、選單啟用與無障礙文件編輯請參閱[螢幕閱讀器支援（實驗性）](./screen-reader-support)。
-
-## <a name="keyboard-shortcuts-editor"></a>編輯器
-
-| 快捷鍵 | 操作                                |
-| ------ | ----------------------------------- |
-| ⌘ A    | 全選                                |
-| ⌘ C    | 複製                                |
-| ⌘ V    | 貼上                                |
-| ⌘ X    | 剪下                                |
-| ⌘ Z    | 還原                                |
-| ⌘ ⇧ Z  | 重做                                |
-| ⌘ D    | 複製行                              |
-| ⌘ /    | 註解/取消註解行                     |
-| ⌥ F    | 格式化程式碼                        |
-| ⌘ F    | 尋找                                |
-| ⌘ G    | 尋找下一個（適用於選取的文字）      |
-| ⌘ ⇧ G  | 尋找上一個                          |
-| ⌘ L    | 跳至行                              |
-
-## <a name="keyboard-shortcuts-quick-actions"></a>快速操作
-
-| 快捷鍵 | 操作                                |
-| ------ | ----------------------------------- |
-| ⌘ ⇧ C  | Git 提交                            |
-| ⌘ O    | 開啟最近檔案                        |
-| ⌘ ⇧ P  | 啟動專案預覽                        |
-| ⌘ P    | 切換檔案預覽（SVG、Markdown）       |
-| ⌘ K    | **Supporter+**：開啟快捷鍵          |
-
-&nbsp;
-
-&nbsp;
-
-# <a name="touch-settings"></a>觸控設定
-
-## <a name="touch-settings-extra"></a>擴充鍵盤
-
-- 擴充鍵盤是為觸控裝置設計的符號鍵盤。
-- 透過長按按鍵可以存取其他按鍵/符號，從而開啟選項選單。
-- 您可以在 `Settings > Touch > Extra Keyboard` 選單中啟用或停用它。
-
-> 💡 **專業提示**：請參閱 _**進階編輯**_ 了解與擴充鍵盤相容的環繞文字提示。
-
-## <a name="touch-settings-touch"></a>觸控鍵盤
-
-- 觸控鍵由一行按鍵組成，包括方向鍵、Command 鍵和其他常用按鍵。
-- 此功能在觸控裝置上可用。
-- 您可以在 `Settings > Touch > Touch Keyboard` 部分切換開啟或關閉。
-
-> 💡 **專業提示**：您可以透過調整設定自訂此鍵盤上的個別按鍵。
-
-## <a name="touch-settings-action-bar"></a>觸控操作列
-
-- 選取文字時，會出現帶有複製、剪下和貼上選項的操作列。
-- 此功能可以在 `Settings > Touch > Touch Action Bar` 中啟用或停用。
-
-## <a name="touch-settings-cursors"></a>觸控游標
-
-- 選取文字或游標處於活動狀態時出現的螢幕游標。
-- 此功能可以在 `Settings > Touch > Touch Cursors` 中啟用或停用。
-
-> 💡 **專業提示**：除非您將滑鼠/指標裝置與行動裝置配對，否則不建議停用此功能。停用觸控游標可以改善編輯時的螢幕能見度，並在使用外部指標裝置時改善編輯體驗。
-
-## <a name="touch-settings-predictive"></a>預測鍵
-
-- 預測鍵是一個進階功能，取代了標準的擴充鍵盤。
-- 提供單次觸碰的符號輸入，而不必在一般擴充鍵盤中長按並選擇
-- 按鍵按檔案中特定位置出現符號的統計頻率排序。
-- 可以在 `Settings > Touch > Predictive Keyboard` 中開啟或關閉。
-
-> 💡 **專業提示**：預測鍵取代了一般擴充鍵盤，某些使用者可能更喜歡一般鍵盤。預測鍵是編輯器 **Lite** 版本中的預設選項，可以將其關閉以恢復一般擴充鍵盤。
-
-&nbsp;
-
-&nbsp;
-
-# <a name="file-navigation"></a>檔案導航
-
-## <a name="file-navigation-overview"></a>概覽
-
-- 在檔案之間導航有多種方法
-- 您可以使用側邊選單中的檔案瀏覽檔案
-- 您可以使用麵包屑從當前檔案目錄開始瀏覽檔案
-- 您可以開啟最近檔案 `Ctrl-O` 來快速搜尋檔案
-- 您可以使用檔案側邊選單中的「Locate」圖示快速定位當前檔案
-- 原始碼控制和搜尋側邊選單也提供了在檔案之間導航的獨特方式
-
-## <a name="file-navigation-tabs"></a>檔案標籤管理
-
-### 標籤行為
-
-- 檔案最初開啟時會自動取消固定
-- 進行編輯時標籤會被固定
-
-### 標籤排序選項
-
-檔案可以按以下方式排序：
-
-- 字母順序
-- 檔案副檔名
-- 檔案路徑
-
-### 替代導航管道
-
-- **原始碼控制選單**：透過版本控制上下文導航檔案
-- **搜尋選單**：根據搜尋條件尋找和存取檔案
-
-> 💡 **專業提示**：可以在 `Settings > Appearance > Show File Tabs` 中關閉檔案標籤檢視。請參閱 _禪模式_ 了解如何在較小裝置上最大化螢幕空間。
-
-&nbsp;
-
-&nbsp;
-
-# <a name="advanced-editing"></a>進階編輯
-
-## 高效使用預測鍵盤
-
-### 基本選取
-
-- 雙擊以選取單字或文字區塊
-
-### 環繞文字
-
-使用括號或引號對快速環繞選定的文字：
-
-- 圓括號：`( )`
-- 方括號：`[ ]`
-- 大括號：`{ }`
-- 單引號：`' '`
-- 雙引號：`" "`
-
-### 導航與編輯
-
-#### 文字搜尋
-
-- `⌘ G`：尋找下一個實例
-- `⌘ ⇧ G`：尋找上一個實例
-
-#### 縮排
-
-- 選取文字區塊
-- 按 Tab 縮排
-
-&nbsp;
-
-## <a name="multiple-cursors"></a>多游標
-
-### 快速設定
-
-- 使用 Alt/Option 鍵啟用多游標！✨
-- 導航到 `Settings > Touch > Show ⌥ Key` 來啟動
-
-### 使用方法
-
-1. 選取 ⌥ 和 ⌘ 鍵
-2. 點擊以將游標放置在您想要的確切位置
-3. 輕鬆同時編輯多行！💻
-
-> 💡 **專業提示**：多游標編輯 = 閃電般快速的程式碼轉換！⚡️
-> 也可以使用命令面板命令 `Add Cursor Above` 和 `Add Cursor Below` 新增多游標，這將在當前游標位置的正上方或正下方新增一個游標。
-
-&nbsp;
-
-&nbsp;
-
-# <a name="enhanced-git-integration"></a>Git 支援
-
-供應商憑證、提取要求管理、提交檢視和增強 Git 整合使用條件請參閱 [Git 指南](./git-support)。
-
-<a name="merge-conflict-resolution"></a>
-
-基本 Git 包含透過差異檢視器的 **Accept Current**、**Accept Incoming**、**Accept Both** 及 **Resolve** 進行的[衝突解決](./git-support#merge-conflict-resolution)。
-
-## <a name="git-limitations"></a>Git 限制
-
-<a name="git-limitations-overview"></a>
-<a name="git-limitations-memory"></a>
-<a name="git-limitations-symlinks"></a>
-<a name="git-limitations-cli"></a>
-
-Android 與 iOS 本機專案使用原生 libgit2，瀏覽器使用 isomorphic-git，遠端專案使用主機 Git 執行檔。儲存需求、記憶體、符號連結及遠端替代方案請參閱 [Git 限制](./git-support#git-limitations)。
-
-&nbsp;
-
-&nbsp;
-
-# <a name="zen-mode"></a>🌟 禪模式
-
-## 概覽
-
-禪模式是一種令人愉悅的、最大化空間的編輯器配置，旨在改變您在緊湊顯示螢幕上的編碼體驗。
-
-禪模式包括：
-
-- 在設定中關閉 `Show Line Numbers`
-- 關閉 `Show File Tab`
-- 關閉 `Touch Action Bar`
-
-### 主要功能
-
-#### 🧘‍♀️ 最大化螢幕空間
-
-- **告別行號！**
-  - 釋放寶貴的水平空間
-  - 防止文字感覺擁擠
-  - 擁抱簡潔、極簡的外觀
-
-#### 🎨 精簡介面
-
-- **操作列最小化**
-  - 告別雜亂的工具列
-  - 利用替代輸入方式：
-    - 擴充鍵盤的貼上/剪下按鈕
-    - 鍵盤快捷鍵（`Ctrl-C/Ctrl-V`）
-
-#### 📂 簡化導航
-
-- **消除檔案標籤**
-  - `Ctrl-O` 成為您的新導航好夥伴
-  - 更清潔的工作區
-  - 更快的上下文切換
-
-> 💡 **專業提示**：並非每個人的編碼風格都相同！我們建議嘗試禪模式，看看它是否與您的工作流程產生共鳴。您完美的編碼環境只需幾個切換即可達成！🌈✨
+請參閱 [Git 支援](./git-support)，了解[權杖](./git-support#git-credentials)、[提取請求](./git-support#pull-request-management)、[合併衝突](./git-support#merge-conflict-resolution)和[限制](./git-support#git-limitations)。

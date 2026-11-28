@@ -1,116 +1,86 @@
-# <a name="editor-lite"></a>Spck Editor Lite
+# <a name="editor-lite"></a>Spck Editor Lite 版本
 
-## <a name="overview"></a>概述
+<a name="overview"></a>
 
-Spck Editor Lite 是 Spck Editor 的一次性购买版本，无需订阅即可解锁高级编辑功能。它在 Android 和 iOS 上作为独立应用提供。
+Spck Editor Lite 是一款独立应用，提供 [Android](https://play.google.com/store/apps/details?id=io.spck.lite) 和 [iOS](https://apps.apple.com/us/app/spck-editor-lite/id6479564286) 版本。一次购买即可永久解锁高级编辑和 Git 工具，无需账户或订阅。
 
-Lite 包含免费版的所有功能，另外还有：
+它包含免费版应用的全部功能，另外还有：
 
-- **Predictive Keyboard** -- 附加键盘上的上下文感知符号建议
-- **自定义代码片段** -- 用户定义的带有制表位占位符的代码模板
-- **Neon 主题** -- 独家编辑器主题
-- **增强 Git 集成** — 拉取请求管理; 提交更改文件与差异
+- [预测键盘](#predictive-keyboard)：根据光标位置排序的一键输入符号
+- [自定义代码片段](#custom-snippets)：在自动补全中使用您自己的代码模板
+- **命令面板**（⌘ K）：查找并运行任何编辑器操作
+- [拉取请求和提交差异](#enhanced-git-integration)
+- [霓虹主题](#neon-theme)和动态 Flow 背景，仅 Lite 提供
+- iOS 上的 [iPhone Duo 支持](./iphone-duo)
 
-这些功能也可在 Spck Editor 完整版中通过激活 Gold 或 Supporter 订阅来使用。Lite 应用以一次性购买的方式提供相同的功能。
+## <a name="comparison"></a>Lite 与完整版对比
 
-键盘焦点、菜单激活和无障碍文档编辑请参阅[屏幕阅读器支持（实验性）](./screen-reader-support)。
+| | Lite | 完整版 |
+| --- | --- | --- |
+| 价格 | 一次性购买 | 免费，或按月订阅方案 |
+| 预测键盘、命令面板 | ✓ | 支持者或金方案 |
+| 自定义代码片段 | ✓ | 金方案 |
+| 拉取请求和提交差异 | ✓ | 支持者、金方案或 Node |
+| 霓虹主题、Flow 背景 | ✓ | — |
+| AI 聊天 | 仅限[本地代理](./cli-acp) | 使用积分的云端 AI，以及本地代理 |
+| Labs（社区项目）和金币 | — | ✓ |
+| [远程项目](#remote-projects) | 免费每天 30 分钟；CLI 的账户订阅方案后无限制 | 免费每天 30 分钟；订阅方案后无限制 |
+
+完整版的方案请参阅[方案与金币](./plans)。
 
 ## <a name="remote-projects"></a>远程项目
 
-Lite 支持通过 Spck CLI 编辑桌面电脑或公共虚拟机上的项目。远程项目需要 **Spck 账户和有效的 Spck 订阅**，不包含在 Lite 的一次性购买中。订阅有助于承担 Spck 服务器持续产生的托管、运行和维护费用。随 Lite 提供的本地编辑和 Git 工具仍可无需订阅使用。
+Lite 可以通过 [Spck CLI](./cli-start) 编辑您电脑或服务器上的项目。Lite 没有登录功能，因此限制取决于 **CLI 所登录的** Spck 账户。免费账户每天可用 30 分钟。如需无限时长和快速通道，该账户需要拥有在完整版 Spck Editor 应用中购买的支持者或金方案。请参阅[方案：Lite 中的远程项目](./plans#remote-projects)。
 
-[Spck CLI](./cli-start) · [Spck](https://spck.io/pricing)
+## <a name="predictive-keyboard"></a>预测键盘
 
-## <a name="predictive-keyboard"></a>Predictive Keyboard
+预测键盘不需要您在额外的键盘上长按按键，而是根据光标所在位置，直接显示您此刻最可能用到的符号。它依据每个符号在真实代码中同类位置出现的频率来学习。
 
-Predictive Keyboard 将标准附加键盘替换为一行上下文感知的符号键。无需长按按键从菜单中选择，最可能的符号会根据光标在文件中的位置直接显示。
+支持的语言：JavaScript、TypeScript、Python、HTML、CSS、JSON、Java、C++、Go、Markdown 和纯文本。
 
-### 工作原理
-
-预测通过按语言构建的统计频率表生成。当光标移动时，键盘会根据每个符号在实际代码中该类型位置出现的频率重新排列符号。支持的语言包括 JavaScript、TypeScript、Python、HTML、CSS、JSON、Java、C++、Go、Markdown 和纯文本。
-
-### 启用或禁用
-
-前往 `Settings > Touch > Predictive Keyboard` 切换该功能。在 Lite 中，Predictive Keyboard 默认启用。关闭后将恢复标准附加键盘。
-
-> Predictive Keyboard 仅在触摸设备上可用。使用物理键盘或在连接外部键盘的平板模式下不会显示。
+Lite 中默认开启。在 **设置 → 触控功能 → 预测键盘** 中关闭它，即可换回标准的“额外的键盘”。它只会和屏幕键盘一起出现，使用实体键盘时不会显示。
 
 ## <a name="custom-snippets"></a>自定义代码片段
 
-自定义代码片段允许您创建可重复使用的代码模板，在输入时显示在自动补全列表中。每个代码片段与特定语言关联，因此您的 JavaScript 代码片段不会出现在 Python 文件中。
+代码片段是一种模板，输入其名称时会出现在自动补全中。每个代码片段属于一种语言，因此 JavaScript 代码片段不会出现在 Python 文件中。
 
-### 创建代码片段
+**添加代码片段：**
 
-1. 打开 `Settings > Editor > Custom Snippets`
-2. 选择语言（例如 JavaScript、Python、HTML）
-3. 点击**添加代码片段**
-4. 输入**触发器** -- 您键入以调用代码片段的缩写
-5. 输入**内容** -- 将要插入的代码
+1. 打开 **设置 → 编辑器 → 自定 Snippets**。
+2. 选择语言，然后点按 **+**。
+3. 输入您要键入的 **触发词**，以及要插入的 **正文**。
 
-### 制表位和占位符
+**占位符** 让您可以用 Tab 在代码片段中逐个跳转：
 
-代码片段支持制表位，以便在插入后光标在可编辑位置之间跳转：
+| 语法 | 含义 |
+| --- | --- |
+| `$1`、`$2`、… | 制表位，按顺序跳转 |
+| `${1:text}` | 带有已选中默认文本的制表位 |
+| `$0` | 光标最终停留的位置 |
 
-- `$1`、`$2`、`$3` -- 按遍历顺序编号的制表位
-- `$0` -- 所有制表位之后的最终光标位置
-- `${1:defaultText}` -- 带有预选占位符文本的制表位，便于替换
+例如，触发词 `forloop` 搭配以下正文：
 
-示例 -- JavaScript `for` 循环代码片段：
-
-**触发器：** `forloop`
-
-**内容：**
 ```
 for (let ${1:i} = 0; ${1:i} < ${2:array}.length; ${1:i}++) {
   $0
 }
 ```
 
-输入 `forloop` 并从自动补全中选择后，将插入完整的循环。按 Tab 键在 `i`、`array` 和循环体之间跳转。
+您可以把代码片段导出到文件，再在另一台设备上导入。React、Vue、Django 等现成的代码片段包，请参阅[自定义代码片段](./custom-snippets)。
 
-### 导入和导出
+## <a name="neon-theme"></a>霓虹主题和 Flow 背景
 
-您可以将所有代码片段导出到文件，并在另一台设备上导入。这对于在手机之间共享代码片段集合或备份配置非常有用。
+霓虹（Neon）是一款带有明亮强调色的深色主题，也是 Lite 的默认主题。可在 **设置 → 外观 → 主题** 中更改。在 **设置 → 外观 → 背景** 中设置动态 Flow 背景。
 
-## <a name="neon-theme"></a>Neon 主题
+## <a name="enhanced-git-integration"></a>拉取请求和提交差异
 
-Lite 包含 **Neon** 编辑器主题，这是一款具有鲜艳强调色的深色主题。它在 Lite 中被设为默认主题，可随时在 `Settings > Appearance > Theme` 中更改。
+Lite 为本地项目提供增强 Git：
 
-## <a name="enhanced-git-integration"></a>增强 Git 集成
+- 在 GitHub、GitLab、Bitbucket Cloud 和 Azure DevOps 上创建、审阅、合并和关闭拉取请求。
+- 查看任意提交中更改的文件及其差异。
 
-### 拉取请求管理（Premium）
+您仍然需要 Git 提供商的令牌。设置方法请参阅 [Git 支持](./git-support#git-credentials)。在 Lite 中，**使用 AI 生成** 的草稿会通过 Spck CLI 使用[本地代理](./cli-acp)。
 
-Lite 无需订阅即可使用与完整版相同的 Premium 拉取请求工具。请参阅[拉取请求管理](./git-support#pull-request-management)，了解创建、浏览请求、审阅差异，以及按提供商规则合并或关闭请求的步骤。
+## <a name="iphone-duo"></a>iPhone Duo
 
-在 **Git menu → Git Credentials** 保存令牌。使用 **Git menu → Create PR** 新建请求，使用 **Branches menu → Pull Requests** 管理请求。可选的 AI 起草需要已配置的 AI 服务；Lite 不包含 AI 额度。
-
-### 提交更改文件与差异
-
-打开 Git 面板的 **History** 标签页，选择提交以查看新增、修改和删除的文件。选择文件可打开相对于提交第一个父提交的只读差异。首次提交与空树比较。查看器使用已提交的版本，因此未提交的编辑不会影响差异。二进制文件无法显示为文本差异。
-
-也可长按历史记录条目，或用鼠标右键单击，然后选择 **View Commit**。
-
-增强 Git 集成包含于：
-
-- **Spck Editor Lite：** 一次性购买后永久解锁，无需登录。
-- **Spck for NodeJS 终端终身购买：** 为购买所属账户永久解锁，需要登录。
-- **Supporter、Gold 或 Node 订阅：** 订阅有效期间解锁，需要登录。
-
-请参阅 [Git 支持](./git-support)，了解[令牌设置](./git-support#git-credentials)、[拉取请求管理](./git-support#pull-request-management)和[增强 Git 集成](./git-support#enhanced-git-integration)。
-
-## <a name="comparison"></a>功能对比
-
-| 功能 | 免费 | Lite（一次性购买） | 完整版（订阅） |
-| --- | :---: | :---: | :---: |
-| 代码编辑和语法高亮 | 是 | 是 | 是 |
-| Git 集成 | 是 | 是 | 是 |
-| 增强 Git 集成 | -- | 是 | Supporter / Gold / Node |
-| 附加键盘 | 是 | 是 | 是 |
-| 触摸键盘和光标 | 是 | 是 | 是 |
-| 项目预览 | 是 | 是 | 是 |
-| Predictive Keyboard | -- | 是 | Gold / Supporter |
-| 自定义代码片段 | -- | 是 | Gold |
-| Neon 主题 | -- | 是 | -- |
-| AI 助手 | -- | -- | 是 |
-| 云同步 | -- | -- | 是 |
-| Labs / 社区项目 | -- | -- | 是 |
+在 iPhone Duo 上，Lite 会随折叠、旋转和键盘自动调整，并增加一个操作栏。请参阅 [iPhone Duo 支持](./iphone-duo)。

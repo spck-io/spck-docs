@@ -1,113 +1,80 @@
 # <a name="git-support"></a>Dukungan Git
 
-Spck mendukung Git untuk proyek lokal di Android dan iOS, di peramban, serta proyek jarak jauh melalui Spck CLI. Panduan ini membahas kredensial penyedia, pull request, pemeriksaan commit, penyelesaian konflik, dan keterbatasan platform.
+Spck memiliki Git bawaan untuk proyek lokal di Android, iOS, dan browser, serta untuk proyek jarak jauh melalui [Spck CLI](./cli-start).
 
-Integrasi Git dasar, riwayat commit, dan penyelesaian konflik tersedia dalam versi gratis. [Integrasi Git Lanjutan](#enhanced-git-integration) menambahkan pengelolaan pull request dan diff berkas commit.
+| Fitur | Gratis | Git Lanjutan |
+| --- | :---: | :---: |
+| Clone, commit, push, pull, branch, riwayat | ✓ | ✓ |
+| [Menyelesaikan konflik merge](#merge-conflict-resolution) | ✓ | ✓ |
+| [Pull request](#pull-request-management): buat, tinjau, gabungkan, tutup | — | ✓ |
+| [Diff commit](#enhanced-git-integration): file yang berubah di commit mana pun | — | ✓ |
 
-## <a name="git-credentials"></a>Kredensial Git dan pull request
+<a name="enhanced-git-integration"></a>**Git Lanjutan** termasuk dalam Lite, serta dalam Pendukung, Emas, atau Node. Lihat [Paket](./plans#feature-access).
 
-Buka **Git menu → Git Credentials**, pilih penyedia, lalu simpan token aksesnya. Tautan pengaturan dan bantuan di bawah terbuka di tab baru agar Anda dapat kembali ke Spck dan menempelkan token.
+## <a name="git-credentials"></a>Tambahkan token penyedia Anda
 
-| Penyedia | Pengaturan token | Izin untuk Git dan pull request |
+Anda memerlukan personal access token untuk push dan untuk memakai pull request. Buat token melalui tautan di bawah, lalu tempelkan di **Menu Git → Git Kredensial**.
+
+| Penyedia | Buat token | Izin yang diberikan |
 | --- | --- | --- |
-| GitHub | <a href="https://github.com/settings/personal-access-tokens/new?contents=write&amp;pull_requests=write&amp;metadata=read&amp;name=Spck-Editor&amp;expires_in=90" target="_blank" rel="noopener noreferrer">Buat token GitHub</a> · <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank" rel="noopener noreferrer">Panduan pengaturan</a> | Pilih repositori. Tautan memilih **Contents: Read and write**, **Pull requests: Read and write**, dan **Metadata: Read** secara otomatis. |
-| GitLab | <a href="https://gitlab.com/-/user_settings/personal_access_tokens?name=Spck-Editor&amp;scopes=api" target="_blank" rel="noopener noreferrer">Buat token GitLab</a> · <a href="https://docs.gitlab.com/user/profile/personal_access_tokens/#prefill-personal-access-token-details" target="_blank" rel="noopener noreferrer">Panduan pengaturan</a> | Tautan memilih cakupan `api` untuk merge request. |
-| Bitbucket Cloud | <a href="https://id.atlassian.com/manage-profile/security/api-tokens" target="_blank" rel="noopener noreferrer">Buat token API</a> · <a href="https://support.atlassian.com/bitbucket-cloud/docs/create-an-api-token/" target="_blank" rel="noopener noreferrer">Panduan pengaturan</a> | Pilih **Create API token with scopes**, pilih **Bitbucket**, lalu tandai manual `read:repository:bitbucket`, `write:repository:bitbucket`, `read:pullrequest:bitbucket`, dan `write:pullrequest:bitbucket`. Autentikasi API memakai email akun Atlassian. |
-| Azure DevOps | <a href="https://learn.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate" target="_blank" rel="noopener noreferrer">Panduan membuat PAT</a> | Buka **User settings → Personal access tokens → New Token** di organisasi Anda, pilih organisasi, lalu tandai **Code (Read & write)** secara manual. |
+| GitHub | <a href="https://github.com/settings/personal-access-tokens/new?contents=write&amp;pull_requests=write&amp;metadata=read&amp;name=Spck-Editor&amp;expires_in=90" target="_blank" rel="noopener noreferrer">Buat token</a> · <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank" rel="noopener noreferrer">Panduan</a> | Pilih repositorinya. Tautan ini sudah memilih **Contents** dan **Pull requests** (baca dan tulis) serta **Metadata** (baca). |
+| GitLab | <a href="https://gitlab.com/-/user_settings/personal_access_tokens?name=Spck-Editor&amp;scopes=api" target="_blank" rel="noopener noreferrer">Buat token</a> · <a href="https://docs.gitlab.com/user/profile/personal_access_tokens/#prefill-personal-access-token-details" target="_blank" rel="noopener noreferrer">Panduan</a> | Tautan ini sudah memilih `api`. |
+| Bitbucket Cloud | <a href="https://id.atlassian.com/manage-profile/security/api-tokens" target="_blank" rel="noopener noreferrer">Buat token</a> · <a href="https://support.atlassian.com/bitbucket-cloud/docs/create-an-api-token/" target="_blank" rel="noopener noreferrer">Panduan</a> | Pilih **Create API token with scopes → Bitbucket**, lalu pilih `read:repository:bitbucket`, `write:repository:bitbucket`, `read:pullrequest:bitbucket`, dan `write:pullrequest:bitbucket`. Login dengan email Atlassian Anda. |
+| Azure DevOps | <a href="https://learn.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate" target="_blank" rel="noopener noreferrer">Panduan</a> | Di **User settings → Personal access tokens → New Token**, pilih organisasinya lalu pilih **Code (Read & write)**. |
 
-Untuk membuat pull request, lakukan commit dan push cabang sumber, lalu buka **Git menu → Create PR**. Pilih remote dan kredensial, tentukan cabang tujuan yang berbeda, lalu isi judul dan deskripsi. **Generate with AI** dapat menyusun pesan dari perubahan yang di-commit sejak leluhur bersama kedua cabang; lakukan fetch cabang tujuan terlebih dahulu. Tinjau draf sebelum memilih **Create PR**. GitLab membuat merge request.
+## <a name="pull-request-management"></a>Pull request
 
-Pembuatan dan pengelolaan pull request adalah **fitur Premium** dalam [Integrasi Git Lanjutan](#enhanced-git-integration). Lite menyertakannya dalam pembelian aplikasi sekali bayar. Pada aplikasi lengkap, masuk dengan langganan Supporter, Gold, atau Node aktif, atau akun pemilik pembelian terminal Spck for NodeJS seumur hidup.
+Berfungsi dengan GitHub.com, GitLab.com (merge request), Bitbucket Cloud, dan Azure DevOps. Memerlukan [Git Lanjutan](#enhanced-git-integration).
 
-## <a name="pull-request-management"></a>Pengelolaan pull request (Premium)
+**Membuat pull request:**
 
-Kelola pull request tanpa meninggalkan editor. Remote yang didukung adalah **GitHub.com, GitLab.com, Bitbucket Cloud, dan Azure DevOps**; GitLab menyebutnya merge request.
+1. Commit pekerjaan Anda di sebuah branch. Lakukan fetch branch tujuan.
+2. Buka **Menu Git → Buat Pull Request**, lalu pilih remote, kredensial, dan branch tujuan. Jika branch belum di-push, ketuk **Push**.
+3. Tulis judul dan deskripsi, atau ketuk **Buat dengan AI** untuk menyusun drafnya dari commit Anda.
+4. Ketuk **Buat Pull Request**.
 
-1. Buka proyek Git dan tambahkan token penyedia di **Git menu → Git Credentials** dengan izin di atas.
-2. Buka **Branches menu → Pull Requests**, lalu pilih remote dan kredensial untuk menampilkan permintaan terbuka.
-3. Pilih permintaan untuk melihat judul, deskripsi, penulis, cabang sumber dan tujuan, serta status.
-4. Pilih berkas yang berubah untuk memeriksa diff hanya baca sebelum menggabungkan.
-5. Gunakan **Merge** untuk menggabungkan permintaan yang memenuhi syarat atau **Close** untuk menutup tanpa menggabungkan. Peninjauan, pemeriksaan, izin token, dan aturan cabang tetap berlaku; draf serta permintaan berkonflik tidak dapat digabungkan dari dialog ini.
+**Meninjau dan menggabungkan:**
 
-Gunakan **Refresh** untuk memuat ulang daftar setelah perubahan di penyedia. Detail permintaan juga menautkan ke penyedia untuk peninjauan, pemeriksaan, dan tindakan lainnya.
+1. Buka **Menu Branches → Pull Request**, lalu pilih remote dan kredensial.
+2. Pilih permintaan untuk melihat detailnya. Ketuk file yang berubah untuk melihat diff-nya.
+3. Ketuk **Gabungkan** atau **Tutup**. Aturan penyedia Anda tetap berlaku: tinjauan wajib, pemeriksaan, dan perlindungan branch. Draf dan permintaan yang berkonflik tidak dapat digabungkan dari sini.
 
-Mulai permintaan dengan **Git menu → Create PR** seperti di atas. Jika cabang sumber perlu di-push, dialog menawarkan **Push** sebelum pembuatan. Draf AI opsional menggunakan layanan AI yang dikonfigurasi beserta batas penggunaannya; hal ini terpisah dari akses pull request yang disertakan dalam Lite.
+Ketuk **Segarkan** untuk memuat ulang. Untuk tinjauan dan pemeriksaan, ikuti tautan ke penyedia.
 
-Jika pembuatan gagal karena izin token, gunakan tautan penyedia untuk membuat atau memperbarui token, simpan di **Git Credentials**, lalu coba lagi. Draf PR Anda tetap tersimpan.
+Jika ada yang gagal karena izin, perbarui token Anda (lihat [di atas](#git-credentials)) lalu coba lagi. Draf Anda tetap tersimpan.
 
-## <a name="enhanced-git-integration"></a>Integrasi Git Lanjutan
+> **Buat dengan AI** memakai [kredit AI](./plans#ai) Anda, atau Emas jika kredit Anda habis. Di Lite, fitur ini memakai [agen lokal](./cli-acp).
 
-Integrasi Git Lanjutan menambahkan dua alat untuk meninjau dan membagikan perubahan:
+## <a name="commit-diffs"></a>Diff commit
 
-- **Pengelolaan pull request:** membuat permintaan, menelusuri permintaan terbuka, memeriksa berkas dan diff, serta menggabungkan atau menutup permintaan. Lihat [Pengelolaan pull request](#pull-request-management) untuk pengaturan dan langkahnya.
-- **Pemeriksaan commit:** menelusuri berkas yang berubah dalam commit dan diff-nya tanpa mengubah berkas kerja.
+Buka **Git → Riwayat** lalu pilih sebuah commit (atau tekan lama lalu pilih **Tampilkan Commit**). Anda akan melihat file yang ditambahkan, diubah, dan dihapus. Ketuk sebuah file untuk membandingkannya dengan induk commit tersebut. Ini tidak mengubah file kerja Anda. File biner tidak dapat ditampilkan sebagai diff.
 
-Buka tab **History** di panel Git dan pilih commit untuk melihat berkas yang ditambahkan, diubah, dan dihapus. Pilih berkas untuk membuka diff hanya baca terhadap induk pertama commit. Pada commit pertama, perbandingan menggunakan pohon kosong. Penampil memakai versi yang telah di-commit; perubahan yang belum di-commit tidak memengaruhi diff. Berkas biner tidak dapat ditampilkan sebagai diff teks.
+## <a name="merge-conflict-resolution"></a>Menyelesaikan konflik merge
 
-Anda juga dapat menekan lama entri riwayat, atau mengklik kanan, lalu memilih **View Commit**.
+1. Buka file yang berkonflik dari daftar perubahan Git.
+2. Untuk setiap konflik, ketuk **Terima: Saat ini**, **Masuk**, atau **Keduanya**, atau edit file secara manual.
+3. Setelah tidak ada penanda konflik yang tersisa, ketuk **Tandai Terselesaikan** untuk melakukan stage pada file tersebut.
+4. Commit hasil merge.
 
-Integrasi Git Lanjutan disertakan dengan:
+Di layar sentuh, tekan lama file dan entri Git untuk tindakan lainnya.
 
-- **Spck Editor Lite:** terbuka permanen lewat pembelian sekali bayar, tanpa perlu masuk.
-- **Pembelian terminal Spck for NodeJS seumur hidup:** terbuka permanen untuk akun pemilik; harus masuk.
-- **Langganan Supporter, Gold, atau Node:** terbuka selama langganan aktif; harus masuk.
+## <a name="git-limitations"></a>Keterbatasan
 
-Integrasi Git dasar dan penelusuran riwayat tetap tersedia dalam versi gratis. Lihat [harga](https://spck.io/pricing) untuk detail paket.
+<a name="git-limitations-overview"></a>
 
-## <a name="merge-conflict-resolution"></a>Menyelesaikan konflik penggabungan
-
-Penampil diff juga membantu menyelesaikan konflik di berkas kerja. Fitur ini bagian dari integrasi Git dasar dan tidak memerlukan Premium.
-
-1. Buka berkas berkonflik dari daftar perubahan Git.
-2. Untuk setiap konflik, pilih **Accept Current**, **Accept Incoming**, atau **Accept Both**. Anda juga dapat menyunting berkas untuk menggabungkan perubahan secara manual.
-3. Tinjau hasilnya. Setelah semua penanda konflik dihapus, pilih **Resolve** di penampil untuk memasukkan berkas yang diselesaikan ke staging.
-4. Selesaikan berkas lainnya, lalu commit penggabungan.
-
-Pada perangkat sentuh, tekan lama berkas atau entri Git untuk membuka menu konteks. Huruf status Git melengkapi warna nama berkas agar perubahan lebih mudah dikenali.
-
-## <a name="git-limitations"></a>Keterbatasan Git
-
-### <a name="git-limitations-overview"></a>Ikhtisar
-
-Implementasi Git bergantung pada lokasi penyimpanan proyek dan versi Spck yang digunakan:
-
-| Lingkungan | Implementasi Git | Batasan utama |
+| Lokasi proyek Anda | Mesin Git | Batasan |
 | --- | --- | --- |
-| Aplikasi Android dan iOS, termasuk Lite serta Spck for NodeJS | **libgit2** yang dikompilasi secara native untuk proyek lokal | Memerlukan proyek di penyimpanan perangkat; sumber daya dan batasan sistem berkas perangkat tetap berlaku. |
-| Peramban dan editor sematan | [isomorphic-git](https://isomorphic-git.org/) dalam JavaScript | Batas memori, penyimpanan, dan jaringan peramban. |
-| Proyek jarak jauh melalui Spck CLI | **Biner Git** komputer host | Menggunakan sumber daya, sistem berkas, kredensial, dan Git yang terpasang di host. |
+| Aplikasi Android atau iOS (termasuk Lite dan NodeJS) | libgit2 native | Proyek harus berada di penyimpanan perangkat. Repo yang sangat besar dapat kehabisan memori atau ruang disk. |
+| Browser atau editor tersemat | [isomorphic-git](https://isomorphic-git.org/) | Dibatasi oleh memori dan penyimpanan browser. Repo besar mungkin gagal di-clone. |
+| Proyek jarak jauh (Spck CLI) | Git yang terpasang di komputer tersebut | Tidak ada batasan dari Spck. Memakai Git, disk, dan pengaturan komputer tersebut. |
 
-Versi seluler saat ini memakai Git native, bukan mesin Git peramban. Jika muncul **Native Git requires a device folder**, pindahkan proyek ke penyimpanan perangkat. Proyek yang hanya tersimpan di basis data peramban editor tidak dapat menggunakan klien Git native seluler.
+- <a name="git-limitations-memory"></a>**"Native Git requires a device folder":** proyek berada di penyimpanan internal aplikasi. Pindahkan ke penyimpanan perangkat.
+- **Repo besar:** gunakan shallow clone, atau bekerja melalui Spck CLI.
+- <a name="git-limitations-symlinks"></a>**Symlink:** proyek lokal menyimpan symlink dalam bentuk emulasi, yang tidak dipahami sebagian alat build. Gunakan proyek jarak jauh jika Anda memerlukan symlink sungguhan.
+- **Pull request** langsung dikirim ke API penyedia Anda dengan token yang Anda simpan.
 
-Pengelolaan pull request memanggil API penyedia langsung dengan token yang disimpan di **Git Credentials**. Cookie login peramban tidak digunakan dan respons API tidak disimpan dalam cache, sehingga penyegaran mengambil status permintaan dan cabang terbaru. Lihat [Kredensial Git dan pull request](#git-credentials) untuk izin serta [Pengelolaan pull request](#pull-request-management) untuk penyedia dan tindakan yang didukung.
+## <a name="git-limitations-cli"></a>Gunakan Spck CLI untuk repo besar
 
-### <a name="git-limitations-memory"></a>Batasan memori
+Untuk repo besar, symlink sungguhan, atau perintah Git yang tidak tersedia di editor, buka proyek melalui [Spck CLI](./cli-start). Git lalu berjalan di komputer tersebut dengan memori, disk, dan alatnya, dan Anda tetap memakainya dari ponsel. Akun Spck gratis mendapat 30 menit sehari; lihat [Paket](./plans#feature-access).
 
-- Git native Android dan iOS menjalankan operasi di luar mesin Git JavaScript. Batas memori mesin peramban bukan batas tetap Git seluler.
-- Git native tetap membutuhkan memori dan ruang disk tersedia. Repositori atau berkas pack besar dapat melampaui sumber daya perangkat sehingga operasi gagal atau aplikasi dihentikan sistem.
-- Git peramban tetap dibatasi anggaran memori JavaScript dan penyimpanan peramban. Berkas pack besar dapat membutuhkan banyak memori sehingga kloning atau fetch gagal.
-
-> 💡 **Kiat:** Untuk repositori besar, gunakan klona dangkal jika memungkinkan atau kerjakan bagian repositori yang lebih kecil.
-
-### <a name="git-limitations-symlinks"></a>Kompatibilitas symlink
-
-- Penyimpanan peramban dan lapisan sistem berkas perangkat editor menggunakan **symlink emulasi** untuk repositori yang berisi tautan simbolis.
-- Beralih ke libgit2 di aplikasi seluler tidak menghilangkan batasan sistem berkas atau menjamin symlink sistem operasi yang sebenarnya.
-- Tautan emulasi dapat berperilaku berbeda pada alat build, pengelola paket, atau skrip yang mengharapkan symlink asli dan menyelesaikan target saat dijalankan.
-- Untuk proyek yang membutuhkan symlink asli, gunakan proyek jarak jauh pada host dengan dukungan sistem berkas dan izin yang sesuai.
-
-### <a name="git-limitations-cli"></a>Menggunakan CLI sebagai alternatif
-
-Untuk repositori besar atau alur kerja yang memerlukan sistem berkas dan alat Git host, gunakan **proyek jarak jauh melalui Spck CLI**. Operasi Git berjalan dengan **biner Git host** sementara Anda menyunting melalui Spck:
-
-- Operasi memakai memori dan disk host, bukan sumber daya perangkat seluler atau peramban.
-- Symlink mengikuti dukungan sistem berkas dan izin sistem operasi host.
-- Gunakan alat Git host untuk perintah yang tidak tersedia pada kontrol Git editor.
-
-Lihat [Memulai Spck CLI](./cli-start) untuk menghubungkan host. Proyek jarak jauh memerlukan akun Spck dan mengikuti batas akses paket; lihat [Proyek Jarak Jauh](./editor-lite#remote-projects) untuk syarat langganan Lite. Kloning ke penyimpanan perangkat tetap menggunakan klien Git native aplikasi seluler.
-
-## <a name="git-related-guides"></a>Panduan terkait
-
-- [Dukungan Pembaca Layar (Eksperimental)](./screen-reader-support): navigasi aksesibel, kontrol versi, dan masukan.
-- [Spck Editor Lite](./editor-lite#enhanced-git-integration): alat Git dalam pembelian sekali bayar.
-- [Memulai Spck CLI](./cli-start): hubungkan proyek jarak jauh untuk memakai alat Git host.
+<a name="git-related-guides"></a>

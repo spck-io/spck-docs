@@ -1,14 +1,13 @@
 # Embedding the Editor
 
-Embed Spck Editor in an iframe to create editable examples, tutorials, or tools that work with code. The `SpckEditor` wrapper communicates with the iframe through `postMessage` and `MessageChannel`; your page does not need access to the iframe's DOM.
+Put Spck Editor in an iframe for editable examples, tutorials, or code tools. The `SpckEditor` wrapper talks to the iframe with `postMessage`, so your page doesn't need access to its DOM.
 
-The wrapper source, generated scripts, and TypeScript declarations are in [spckio/spck-embed](https://github.com/spckio/spck-embed). This guide describes the updated editor and wrapper APIs. Use matching builds: older releases such as `spck-embed@0.2.0` contain event, promise, and declaration bugs addressed in the current source.
+- Source and TypeScript types: [spckio/spck-embed](https://github.com/spckio/spck-embed). Use the current wrapper with the current editor; older releases such as `spck-embed@0.2.0` have event and promise bugs.
+- The embedded editor doesn't turn on [screen reader mode](./screen-reader-support#screen-reader-limitations) automatically.
 
-See [Screen Reader Support (Experimental)](./screen-reader-support#screen-reader-limitations) for accessibility features and current limitations. The embedded editor does not automatically activate the mobile screen reader editing mode.
+## <a name="quick-start"></a>Quick Start
 
-## Quick Start
-
-This complete page creates an editor, sets its text, and displays subsequent edits. Serve it from a web origin, then open it in a browser.
+This page creates an editor, sets its text, and shows each edit. Serve it from a web server (not `file://`).
 
 ```html
 <!doctype html>
@@ -61,13 +60,14 @@ This complete page creates an editor, sets its text, and displays subsequent edi
 </html>
 ```
 
-Register handlers before connecting if you need events from the initial configuration. Await `connect()` before issuing requests, and await `send()` when another operation depends on its results. Both methods use promises; callback-style overloads are not supported.
+- Register handlers with `on()` before `connect()` to catch startup events.
+- Await `connect()` before other calls, and await `send()` when the next step depends on it. Both return promises; callbacks aren't supported.
 
-## Loading the Wrapper
+## <a name="loading-the-wrapper"></a>Loading the Wrapper
 
-For a plain HTML page, load the hosted script as shown above. It defines the global `SpckEditor` constructor.
+**Plain HTML:** load the hosted script as above. It defines a global `SpckEditor`.
 
-For a bundled application, install a checkout of the wrapper repository:
+**Bundlers:** install the wrapper from a checkout of its repository:
 
 ```sh
 git clone https://github.com/spckio/spck-embed.git
@@ -83,9 +83,9 @@ const editor = new SpckEditor('#editor');
 await editor.connect();
 ```
 
-CommonJS bundlers can use `const { SpckEditor } = require('spck-embed')`. The package also includes TypeScript declarations. A selector must resolve to an existing iframe element; an iframe element can be passed directly instead.
+CommonJS works too: `const { SpckEditor } = require('spck-embed')`. Pass a selector for an existing iframe, or the iframe element itself.
 
-## Iframe URL Options
+## <a name="iframe-url-options"></a>Iframe URL Options
 
 | Parameter | Behavior |
 | --- | --- |
@@ -109,7 +109,7 @@ Supported URL themes are `chrome`, `xcode`, `ayu-light`, `dracula`, `monokai`, `
 
 Use `files=0&preview=0` to explicitly hide both features. URL options are read when the iframe loads; configure editor text and appearance with `send()` after connecting.
 
-## Connection and Custom Origins
+## <a name="connection-and-custom-origins"></a>Connection and Custom Origins
 
 `new SpckEditor(iframeOrSelector, origin?)` defaults to the editor origin `https://embed.spck.io`. When hosting the editor yourself, pass the iframe's origin, including its scheme and port, without a URL path:
 
@@ -126,7 +126,7 @@ The iframe must serve an embedded editor build. The second constructor argument 
 
 `connect()` defaults to 20 attempts, 500 milliseconds apart. It resolves with `{ tries }` after the editor is initialized and the initial configuration is applied. It rejects if connection attempts fail or initialization fails. If you navigate or replace the iframe, create a wrapper for the new iframe and connect again.
 
-## Projects and Files
+## <a name="projects-and-files"></a>Projects and Files
 
 All properties in `send()` are optional. Its promise resolves with `{ success: true }` after the requested operations complete, or rejects with an `Error` when processing fails. A message can create a project, write files, open tabs, and configure the editor together.
 
@@ -139,7 +139,7 @@ All properties in `send()` are optional. Its promise resolves with `{ success: t
 | `clearProjects` | `boolean` or `string[]` | `true` clears this parent origin's projects; an array deletes only the named projects. |
 | `editor` | `object` | Updates the active editor buffer and settings. See [Editor Settings](#editor-settings). |
 
-### Create a Web Project
+### <a name="create-a-web-project"></a>Create a Web Project
 
 With `files=1&preview=1` in the iframe URL, this example supplies an HTML entry page, CSS, and JavaScript. Use the editor's Run control to preview the project.
 
@@ -160,7 +160,7 @@ await editor.send({
 
 The HTML string above belongs in a JavaScript module or external script file. If placing it inside an HTML `<script>` element, escape the embedded closing tag as `<\/script>` so the browser does not end the outer script early.
 
-### Update Files Without Replacing the Project
+### <a name="update-files-without-replacing-the-project"></a>Update Files Without Replacing the Project
 
 ```javascript
 await editor.send({
@@ -176,7 +176,7 @@ await editor.send({ open: 'index.js' });
 
 When `project` is omitted, file writes use the active project and do not replace it. If there is no active project for this parent origin, the editor creates `main` for file/open requests. Supplying a project name with no files and without `appendFiles: true` still replaces that project, so use `appendFiles: true` to reopen a project you want to retain.
 
-### Load a File from a URL
+### <a name="load-a-file-from-a-url"></a>Load a File from a URL
 
 ```javascript
 await editor.send({
@@ -188,7 +188,7 @@ await editor.send({
 
 The editor iframe fetches the URL. The response must permit access from the editor's origin through CORS when it is cross-origin. If both `url` and `text` are provided, the fetched contents take precedence.
 
-### Storage and Paths
+### <a name="storage-and-paths"></a>Storage and Paths
 
 Projects are stored in the editor's browser filesystem under a root for each parent origin, including its scheme and port. Different origins do not overwrite each other's same-named projects. Embeds on the same parent origin share this storage, so use distinct project names for independent examples. Browser storage settings determine whether data persists across visits.
 
@@ -196,7 +196,7 @@ Projects are stored in the editor's browser filesystem under a root for each par
 
 The updated implementation uses new per-origin roots. Projects created by older builds in the shared root are not automatically migrated.
 
-### Clear Projects
+### <a name="clear-projects"></a>Clear Projects
 
 ```javascript
 // Delete only these projects for the current parent origin.
@@ -208,7 +208,7 @@ await editor.send({ clearProjects: true });
 
 These operations delete stored project files. Neither form deletes another parent origin's projects.
 
-## Editor Settings
+## <a name="editor-settings"></a>Editor Settings
 
 ```javascript
 await editor.send({
@@ -236,7 +236,7 @@ await editor.send({
 
 Settings apply after file creation and opening. If a message includes both `open` and `editor.text`, the text replacement affects the newly opened buffer. Read it explicitly with `getText()` if your host UI needs the result of a programmatic text update.
 
-## Read Editor State
+## <a name="read-editor-state"></a>Read Editor State
 
 | Method | Resolved value |
 | --- | --- |
@@ -258,7 +258,7 @@ console.log({ text, position, path });
 
 The generic `get()` also accepts `text`, `mode`, `theme`, `tabSize`, and `position`. Unsupported property names reject with an error.
 
-## Subscribe to Events
+## <a name="subscribe-to-events"></a>Subscribe to Events
 
 Pass only the handlers you need to `on()`. Each new handler replaces the previous handler for the same event; handlers for other events stay registered.
 
@@ -299,7 +299,7 @@ editor.on({
 
 `textChange` reports interactive edits, not a file-save acknowledgement. A handler runs synchronously on the host when its message arrives; debounce expensive host-side work such as sending edits to your server.
 
-## Initial Configuration
+## <a name="initial-configuration"></a>Initial Configuration
 
 Use `config_url` to load a JSON message automatically when the iframe starts, instead of sending the initial project from your host JavaScript. A plain iframe works without the wrapper or a `connect()` call. The JSON accepts the same properties as `send()`:
 
@@ -330,7 +330,7 @@ await editor.connect();
 
 The JSON URL must be readable by the editor iframe, including any required CORS permission. Its `project` takes precedence over the iframe's `project` query parameter. If neither supplies a name, the initial project is `main`. Initial configuration defaults to preserving existing files (`appendFiles: true`); set `appendFiles: false` explicitly for a fresh project on load. By contrast, a later `send({ project: ... })` defaults to replacement.
 
-## Troubleshooting
+## <a name="troubleshooting"></a>Troubleshooting
 
 - **Connection fails:** check that the iframe loaded an embed build, that the constructor origin exactly matches its origin, and that the browser supports `MessageChannel`. Allow more attempts if loading takes longer than the default retry window.
 - **Awaiting `send()` hangs or event arguments are missing:** use the updated iframe and wrapper together. Older builds do not acknowledge configuration requests and send incompatible event payloads.

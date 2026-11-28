@@ -1,33 +1,28 @@
 # <a name="screen-reader-support"></a>Screen Reader Support (Experimental)
 
-Screen reader support is **experimental** and covers core editor workflows. Compatibility can vary with the device, operating system, and screen reader; some controls and advanced editing workflows may still need improvement.
+Screen reader support is **experimental**. It covers the main editing workflows, and results vary by device, operating system, and screen reader.
 
-## <a name="screen-reader-activation"></a>Enabling screen reader editing
+## <a name="screen-reader-activation"></a>Turn it on
 
-Enable your screen reader in your device's accessibility settings. On mobile builds that report the screen reader state, Spck automatically switches the active document to an accessible text field. There is no separate editor setting to turn this mode on.
+Turn on your device's screen reader (TalkBack or VoiceOver). In the Android and iOS apps, Spck notices and switches the open file to an accessible text field. There's no setting in Spck to change.
 
-The text field exposes the document contents and filename for reading, selecting, and editing text. Changes use the editor's normal autosave behavior, selection stays in sync with the document, and undo and redo remain available. Switching files updates the contents and filename; read-only documents remain read-only. Turning off the screen reader restores the usual editor on supported builds.
+In that mode you can read, select, and edit text as usual. Autosave, undo, and redo still work, and read-only files stay read-only. Turn off the screen reader to get the normal editor back.
 
-## <a name="screen-reader-navigation"></a>Navigation and controls
+## <a name="screen-reader-navigation"></a>What works
 
-Supported workflows include:
+- Buttons, tabs, file tabs, search, and Git actions have labels in your app language.
+- File and project rows can be opened with the screen reader or a keyboard. Folders announce whether they're expanded.
+- Git status letters are read along with file names, so you don't need the colors.
+- Settings announce their labels and states. Forms announce errors.
+- Dialogs keep focus inside while open and return it when closed.
 
-- Labels for icon buttons, navigation tabs, file tabs, search controls, and source control actions, using the selected interface language.
-- File and project rows that can be activated with a screen reader or keyboard. Folder rows expose their expanded state; with a physical keyboard, use the right and left arrow keys to expand and collapse folders.
-- File tabs that expose the active file, and Git status letters that supplement filename colors.
-- Settings controls with associated labels and states, and form fields that expose validation errors.
-- Named dialogs that keep keyboard focus inside while open and return it to the triggering control when closed. Action menus move focus to their contents and return it when dismissed with Escape.
+**With a physical keyboard:** **Tab** moves between controls, **Enter** or **Space** activates, **Escape** closes menus, and **←** / **→** collapse and expand folders.
 
-With a physical keyboard, use **Tab** to move through focusable controls, **Enter** or **Space** to activate buttons, and **Escape** to dismiss action menus. You can also use your screen reader's usual navigation and activation gestures.
+## <a name="screen-reader-limitations"></a>Limitations
 
-## <a name="screen-reader-limitations"></a>Current limitations
+- The accessible text field only turns on in the Android and iOS apps. The browser and embedded editor don't switch automatically.
+- Advanced editing features and some other screens may not work well with every screen reader.
 
-- Accessible document editing depends on the mobile app reporting that a screen reader is enabled. The browser and embedded editor do not automatically activate this mode.
-- Support currently covers the core workflows above. Advanced editor interactions and other app features may not work equally well with every screen reader.
-- Screen reader behavior can vary across app versions, operating systems, and devices. Please report controls that cannot be reached or activated, unexpected focus changes, and issues reading or editing documents.
+## <a name="screen-reader-feedback"></a>Send feedback
 
-See [Keyboard Shortcuts](./editor#keyboard-shortcuts) for editing commands and [Git Support and Limitations](./git-support#git-limitations) for the differences between mobile, browser, and remote Git.
-
-## <a name="screen-reader-feedback"></a>Feedback
-
-Please [submit feedback to support@spck.io](mailto:support@spck.io) if a control is unnamed, focus is lost, or reading or editing does not work as expected. Include your Spck app version, device and operating system, screen reader name, and the steps to reproduce the issue.
+If a control has no label, focus gets lost, or reading or editing doesn't work, email [support@spck.io](mailto:support@spck.io). Include your app version, device, OS version, screen reader, and the steps to reproduce it.

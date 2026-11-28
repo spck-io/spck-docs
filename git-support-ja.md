@@ -1,113 +1,80 @@
 # <a name="git-support"></a>Git 対応
 
-Spck は Android・iOS のローカルプロジェクト、ブラウザー、Spck CLI 経由のリモートプロジェクトで Git に対応しています。このガイドでは、プロバイダーの認証情報、プルリクエスト、コミットの確認、競合解決、各環境の制限を説明します。
+Spck には Git が組み込まれており、Android、iOS、ブラウザーのローカルプロジェクトと、[Spck CLI](./cli-start) 経由のリモートプロジェクトで使えます。
 
-基本的な Git 連携、コミット履歴、マージ競合の解決は無料版で利用できます。[拡張 Git 連携](#enhanced-git-integration)ではプルリクエスト管理とコミット内のファイル差分が追加されます。
+| 機能 | 無料 | 拡張 Git 連携 |
+| --- | :---: | :---: |
+| クローン、コミット、プッシュ、プル、ブランチ、履歴 | ✓ | ✓ |
+| [マージの競合を解決](#merge-conflict-resolution) | ✓ | ✓ |
+| [プルリクエスト](#pull-request-management)：作成、レビュー、マージ、クローズ | — | ✓ |
+| [コミットの差分](#enhanced-git-integration)：任意のコミットで変更されたファイル | — | ✓ |
 
-## <a name="git-credentials"></a>Git 認証情報とプルリクエスト
+<a name="enhanced-git-integration"></a>**拡張 Git 連携** は、Lite と、サポーター、ゴールド、Node に含まれます。[プラン](./plans#feature-access)をご覧ください。
 
-**Git menu → Git Credentials** を開き、プロバイダーを選択してアクセストークンを保存します。以下の作成・ヘルプリンクは新しいタブで開くため、Spck に戻ってトークンを貼り付けられます。
+## <a name="git-credentials"></a>プロバイダーのトークンを追加する
 
-| プロバイダー | トークンの設定 | Git とプルリクエストの権限 |
+プッシュやプルリクエストには、個人用アクセストークンが必要です。下のリンクからトークンを作成し、**Git メニュー → 資格情報** に貼り付けます。
+
+| プロバイダー | トークンを作成 | 付与する権限 |
 | --- | --- | --- |
-| GitHub | <a href="https://github.com/settings/personal-access-tokens/new?contents=write&amp;pull_requests=write&amp;metadata=read&amp;name=Spck-Editor&amp;expires_in=90" target="_blank" rel="noopener noreferrer">GitHub トークンを作成</a> · <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank" rel="noopener noreferrer">設定ガイド</a> | リポジトリを選択します。作成リンクでは **Contents: Read and write**、**Pull requests: Read and write**、**Metadata: Read** が事前選択されます。 |
-| GitLab | <a href="https://gitlab.com/-/user_settings/personal_access_tokens?name=Spck-Editor&amp;scopes=api" target="_blank" rel="noopener noreferrer">GitLab トークンを作成</a> · <a href="https://docs.gitlab.com/user/profile/personal_access_tokens/#prefill-personal-access-token-details" target="_blank" rel="noopener noreferrer">設定ガイド</a> | 作成リンクではマージリクエスト用の `api` スコープが事前選択されます。 |
-| Bitbucket Cloud | <a href="https://id.atlassian.com/manage-profile/security/api-tokens" target="_blank" rel="noopener noreferrer">API トークンを作成</a> · <a href="https://support.atlassian.com/bitbucket-cloud/docs/create-an-api-token/" target="_blank" rel="noopener noreferrer">設定ガイド</a> | **Create API token with scopes**、**Bitbucket** を選択し、`read:repository:bitbucket`、`write:repository:bitbucket`、`read:pullrequest:bitbucket`、`write:pullrequest:bitbucket` を手動で指定します。API 認証には Atlassian アカウントのメールアドレスを使用します。 |
-| Azure DevOps | <a href="https://learn.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate" target="_blank" rel="noopener noreferrer">PAT 作成ガイド</a> | 組織の **User settings → Personal access tokens → New Token** を開き、組織を選び、**Code (Read & write)** を手動で指定します。 |
+| GitHub | <a href="https://github.com/settings/personal-access-tokens/new?contents=write&amp;pull_requests=write&amp;metadata=read&amp;name=Spck-Editor&amp;expires_in=90" target="_blank" rel="noopener noreferrer">トークンを作成</a> · <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank" rel="noopener noreferrer">ガイド</a> | リポジトリを選びます。リンクから開くと、**Contents** と **Pull requests**（読み取りと書き込み）、**Metadata**（読み取り）があらかじめ選択されています。 |
+| GitLab | <a href="https://gitlab.com/-/user_settings/personal_access_tokens?name=Spck-Editor&amp;scopes=api" target="_blank" rel="noopener noreferrer">トークンを作成</a> · <a href="https://docs.gitlab.com/user/profile/personal_access_tokens/#prefill-personal-access-token-details" target="_blank" rel="noopener noreferrer">ガイド</a> | リンクから開くと、`api` があらかじめ選択されています。 |
+| Bitbucket Cloud | <a href="https://id.atlassian.com/manage-profile/security/api-tokens" target="_blank" rel="noopener noreferrer">トークンを作成</a> · <a href="https://support.atlassian.com/bitbucket-cloud/docs/create-an-api-token/" target="_blank" rel="noopener noreferrer">ガイド</a> | **Create API token with scopes → Bitbucket** を選び、`read:repository:bitbucket`、`write:repository:bitbucket`、`read:pullrequest:bitbucket`、`write:pullrequest:bitbucket` を選択します。サインインには Atlassian のメールアドレスを使います。 |
+| Azure DevOps | <a href="https://learn.microsoft.com/en-us/azure/devops/organizations/accounts/use-personal-access-tokens-to-authenticate" target="_blank" rel="noopener noreferrer">ガイド</a> | **User settings → Personal access tokens → New Token** で組織を選び、**Code (Read & write)** を選択します。 |
 
-プルリクエストを作成するには、ソースブランチをコミットしてプッシュし、**Git menu → Create PR** を開きます。リモートと認証情報を選び、異なるターゲットブランチ、タイトル、説明を指定します。**Generate with AI** はブランチの共通祖先からのコミット済み変更をもとに下書きを作成できます。先にターゲットブランチをフェッチしてください。下書きを確認してから **Create PR** を選択します。GitLab ではマージリクエストが作成されます。
+## <a name="pull-request-management"></a>プルリクエスト
 
-プルリクエストの作成・管理は[拡張 Git 連携](#enhanced-git-integration)に含まれる **Premium 機能**です。Lite ではアプリの買い切り購入に含まれます。フル版では有効な Supporter・Gold・Node サブスクリプション、または Spck for NodeJS ターミナルの永久利用権を持つアカウントでログインしてください。
+GitHub.com、GitLab.com（マージリクエスト）、Bitbucket Cloud、Azure DevOps で使えます。[拡張 Git 連携](#enhanced-git-integration)が必要です。
 
-## <a name="pull-request-management"></a>プルリクエスト管理（Premium）
+**作成する：**
 
-エディター内でプルリクエストを管理できます。対応するリモートは **GitHub.com、GitLab.com、Bitbucket Cloud、Azure DevOps** です。GitLab ではマージリクエストと呼びます。
+1. ブランチで作業をコミットします。ターゲットブランチをフェッチしておきます。
+2. **Git メニュー → プルリクエストを作成** を開き、リモート、資格情報、ターゲットブランチを選びます。ブランチをまだプッシュしていない場合は、**プッシュ** をタップします。
+3. タイトルと説明を書くか、**AIで生成** をタップしてコミットから下書きを作成します。
+4. **プルリクエストを作成** をタップします。
 
-1. Git プロジェクトを開き、上記の権限を持つプロバイダーのトークンを **Git menu → Git Credentials** に追加します。
-2. **Branches menu → Pull Requests** を開き、リモートと認証情報を選んで未完了のリクエストを表示します。
-3. リクエストを選択すると、タイトル、説明、作成者、ソース・ターゲットブランチ、状態を確認できます。
-4. 変更されたファイルを選び、読み取り専用の差分を確認してからマージを判断します。
-5. マージ可能なリクエストは **Merge**、マージせず閉じる場合は **Close** を選択します。必須レビュー、チェック、トークン権限、ブランチルールは引き続き適用されます。下書きや競合のあるリクエストはこのダイアログからマージできません。
+**レビューしてマージする：**
 
-プロバイダー側で変更があった場合は **Refresh** で一覧を更新します。リクエスト詳細には、レビューやチェックなどを行うためのプロバイダーへのリンクもあります。
+1. **ブランチメニュー → プルリクエスト** を開き、リモートと資格情報を選びます。
+2. リクエストを選ぶと、詳細が表示されます。変更されたファイルをタップすると、その差分が表示されます。
+3. **マージ** または **リクエストをクローズ** をタップします。必須のレビュー、チェック、ブランチ保護など、プロバイダーのルールは引き続き適用されます。下書きや競合のあるリクエストは、ここではマージできません。
 
-新規作成は上記の **Git menu → Create PR** を使用します。ソースブランチのプッシュが必要な場合は、作成前に **Push** が表示されます。任意の AI 下書き機能は設定済みの AI サービスとその利用制限を使用し、Lite に含まれるプルリクエスト利用権とは別です。
+**更新** をタップすると再読み込みします。レビューやチェックは、リンクからプロバイダーのサイトで確認してください。
 
-トークン権限が原因で作成に失敗した場合は、プロバイダーのリンクからトークンを作成・更新し、**Git Credentials** に保存して再試行してください。PR の下書きは保持されます。
+権限が原因で失敗した場合は、トークンを更新して（[上記](#git-credentials)を参照）もう一度お試しください。下書きは保持されます。
 
-## <a name="enhanced-git-integration"></a>拡張 Git 連携
+> **AIで生成** は [AI クレジット](./plans#ai)を使い、クレジットがなくなるとゴールドを使います。Lite では[ローカルエージェント](./cli-acp)を使います。
 
-拡張 Git 連携では、変更の確認と共有のための次の機能が追加されます。
+## <a name="commit-diffs"></a>コミットの差分
 
-- **プルリクエスト管理：** 作成、未完了リクエストの閲覧、変更ファイルと差分の確認、マージ、クローズができます。設定と手順は[プルリクエスト管理](#pull-request-management)をご覧ください。
-- **コミットの確認：** 作業中のファイルを変更せずに、コミット内の変更ファイルと差分を確認できます。
+**Git → 履歴** を開いてコミットを選びます（または、コミットを長押しして **表示コミット (Commit)** を選びます）。追加、変更、削除されたファイルが表示されます。ファイルをタップすると、コミットの親と比較できます。作業中のファイルは変更されません。バイナリファイルは差分として表示できません。
 
-Git パネルの **History** を開き、コミットを選択すると追加・変更・削除されたファイルが表示されます。ファイルを選ぶと最初の親コミットに対する読み取り専用差分が開きます。最初のコミットは空のツリーと比較します。コミット済みの内容を使用するため、未コミットの編集は差分に影響しません。バイナリファイルはテキスト差分として表示できません。
+## <a name="merge-conflict-resolution"></a>マージの競合を解決する
 
-履歴項目を長押し、または右クリックして **View Commit** を選択することもできます。
+1. Git の変更一覧から、競合しているファイルを開きます。
+2. 競合ごとに、**取り込む** の **現在**、**入力側**、**両方** のいずれかをタップするか、ファイルを手で編集します。
+3. 競合マーカーがなくなったら、**解決済みとする (Resolve)** をタップしてファイルをステージします。
+4. マージをコミットします。
 
-拡張 Git 連携は次に含まれます。
+タッチスクリーンでは、ファイルや Git の項目を長押しすると、ほかの操作を選べます。
 
-- **Spck Editor Lite：** アプリの買い切り購入で永久に利用でき、ログインは不要です。
-- **Spck for NodeJS ターミナルの永久利用購入：** 購入したアカウントで永久に利用でき、ログインが必要です。
-- **Supporter・Gold・Node サブスクリプション：** 契約期間中に利用でき、ログインが必要です。
+## <a name="git-limitations"></a>制限
 
-基本的な Git 連携とコミット履歴は無料版でも引き続き利用できます。プランの詳細は[料金](https://spck.io/pricing)をご覧ください。
+<a name="git-limitations-overview"></a>
 
-## <a name="merge-conflict-resolution"></a>マージ競合を解決する
-
-差分ビューアーでは作業ファイルの競合も解決できます。基本的な Git 連携の一部で、Premium は不要です。
-
-1. Git の変更一覧から競合中のファイルを開きます。
-2. 各競合で **Accept Current**、**Accept Incoming**、**Accept Both** を選択します。ファイルを編集して手動で変更を組み合わせることもできます。
-3. 結果を確認し、競合マーカーをすべて削除したら、差分ビューアーの **Resolve** を選択して解決済みファイルをステージします。
-4. 残りのファイルを解決してからマージをコミットします。
-
-タッチ端末では、ファイルや Git 項目を長押しするとコンテキストメニューが開きます。Git の状態文字はファイル名の色を補い、変更を判別しやすくします。
-
-## <a name="git-limitations"></a>Git の制限
-
-### <a name="git-limitations-overview"></a>概要
-
-Git の実装は、プロジェクトの保存場所と使用する Spck のバージョンによって異なります。
-
-| 環境 | Git の実装 | 主な制約 |
+| プロジェクトの場所 | Git エンジン | 制限 |
 | --- | --- | --- |
-| Android・iOS アプリ（Lite、Spck for NodeJS を含む） | ローカルプロジェクト用にネイティブコンパイルされた **libgit2** | 端末ストレージ上のプロジェクトが必要です。端末のリソースとファイルシステムの制約は引き続き適用されます。 |
-| ブラウザー・埋め込みエディター | JavaScript の [isomorphic-git](https://isomorphic-git.org/) | ブラウザーのメモリ、ストレージ、ネットワークの制約が適用されます。 |
-| Spck CLI 経由のリモートプロジェクト | ホストの **Git バイナリ** | ホストのリソース、ファイルシステム、認証情報、インストール済み Git を使用します。 |
+| Android または iOS アプリ（Lite と NodeJS を含む） | ネイティブの libgit2 | プロジェクトは端末のストレージにある必要があります。非常に大きなリポジトリでは、メモリやディスクが足りなくなることがあります。 |
+| ブラウザーまたは埋め込みエディター | [isomorphic-git](https://isomorphic-git.org/) | ブラウザーのメモリとストレージによって制限されます。大きなリポジトリはクローンに失敗することがあります。 |
+| リモートプロジェクト（Spck CLI） | そのコンピューターにインストールされている Git | Spck による制限はありません。そのコンピューターの Git、ディスク、設定を使います。 |
 
-現在のモバイル版は、ブラウザーの Git エンジンではなくネイティブ Git を使用します。ローカル操作で **Native Git requires a device folder** と表示されたら、プロジェクトを端末ストレージに移動してください。エディターのブラウザーデータベース内にしかないプロジェクトは、モバイルのネイティブ Git クライアントを使用できません。
+- <a name="git-limitations-memory"></a>**「Native Git requires a device folder」：** プロジェクトがアプリの内部ストレージにあります。端末のストレージに移動してください。
+- **大きなリポジトリ：** シャロークローンを使うか、Spck CLI 経由で作業してください。
+- <a name="git-limitations-symlinks"></a>**シンボリックリンク：** ローカルプロジェクトではシンボリックリンクを擬似的な形式で保存するため、一部のビルドツールは認識できません。本物のシンボリックリンクが必要な場合は、リモートプロジェクトを使ってください。
+- **プルリクエスト** は、保存したトークンを使ってプロバイダーの API に直接送信されます。
 
-プルリクエスト管理は **Git Credentials** に保存したトークンでプロバイダー API を直接呼び出します。ブラウザーのログイン Cookie は使わず、API 応答もキャッシュしないため、更新時に最新のリクエスト状態とブランチ情報を取得できます。権限は [Git 認証情報とプルリクエスト](#git-credentials)、対応プロバイダーと操作は[プルリクエスト管理](#pull-request-management)をご覧ください。
+## <a name="git-limitations-cli"></a>大きなリポジトリには Spck CLI を使う
 
-### <a name="git-limitations-memory"></a>メモリの制約
+大きなリポジトリ、本物のシンボリックリンク、エディターにない Git コマンドが必要な場合は、[Spck CLI](./cli-start) 経由でプロジェクトを開きます。Git はそのコンピューター上で、そのメモリ、ディスク、ツールを使って動作し、操作はこれまでどおりスマートフォンから行えます。無料の Spck アカウントでは 1日30分使えます。[プラン](./plans#feature-access)をご覧ください。
 
-- Android・iOS のネイティブ Git は JavaScript の Git エンジン外で処理します。ブラウザーエンジンのメモリ制約は、モバイル Git の固定上限ではありません。
-- ネイティブ Git も空きメモリとディスク容量を必要とします。大きなリポジトリや pack ファイルは端末のリソースを超え、操作の失敗や OS によるアプリ終了の原因になる場合があります。
-- ブラウザーの Git は JavaScript メモリとストレージの制限を受けます。大きな pack ファイルの処理では大量のメモリが必要になり、クローンやフェッチに失敗する場合があります。
-
-> 💡 **ヒント：** 大きなリポジトリでは、可能なら浅いクローンを使用するか、リポジトリの小さな部分を扱ってください。
-
-### <a name="git-limitations-symlinks"></a>シンボリックリンクの互換性
-
-- ブラウザーストレージとエディターの端末ファイルシステム層では、シンボリックリンクを含むリポジトリに**エミュレートされたリンク**を使用します。
-- モバイル Git が libgit2 に変わっても、ファイルシステムの制限はなくならず、OS の実際のシンボリックリンクも保証されません。
-- 実際のリンクと実行時のリンク先解決を前提とするビルドツール、パッケージマネージャー、スクリプトでは、エミュレートされたリンクの動作が異なる場合があります。
-- 実際のシンボリックリンクが必要なら、対応するファイルシステムと権限を持つホストのリモートプロジェクトを使用してください。
-
-### <a name="git-limitations-cli"></a>代替手段として CLI を使う
-
-大きなリポジトリやホストのファイルシステム・Git ツールが必要な作業では、**Spck CLI 経由のリモートプロジェクト**を使用してください。Spck で編集しながら、**ホストの Git バイナリ**で Git 操作を実行できます。
-
-- リポジトリ操作にはモバイル端末やブラウザーではなくホストのメモリとディスクを使用します。
-- シンボリックリンクはホスト OS のファイルシステム対応と権限に従います。
-- エディターの Git コントロールにないコマンドは、ホストの Git ツールで実行してください。
-
-ホストの接続は [Spck CLI のはじめ方](./cli-start)をご覧ください。リモートプロジェクトには Spck アカウントが必要で、プランのアクセス制限が適用されます。Lite のサブスクリプション要件は[リモートプロジェクト](./editor-lite#remote-projects)をご覧ください。端末ストレージへのクローンには引き続きモバイルアプリのネイティブ Git クライアントを使用します。
-
-## <a name="git-related-guides"></a>関連ガイド
-
-- [スクリーンリーダー対応（試験的）](./screen-reader-support)：アクセシブルな移動、ソース管理コントロール、フィードバック。
-- [Spck Editor Lite](./editor-lite#enhanced-git-integration)：買い切り購入に含まれる Git ツール。
-- [Spck CLI のはじめ方](./cli-start)：リモートプロジェクトを接続し、ホストの Git ツールを使用する。
+<a name="git-related-guides"></a>

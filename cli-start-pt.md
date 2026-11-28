@@ -1,121 +1,63 @@
 # <a name="getting-started"></a>Primeiros passos com o Spck CLI
 
-## <a name="overview"></a>Visão geral
+<a name="overview"></a>
 
-Spck CLI saiu da versão beta. Conecte seu computador ao Spck Editor no celular ou tablet para editar arquivos, usar Git e terminais e visualizar servidores locais. As conexões usam um relay criptografado ou uma conexão direta [Fast Lane](./cli#fast-lane) (Supporter e Gold).
+O Spck CLI conecta o Spck Editor no seu celular ou tablet a uma pasta no seu computador ou servidor. Você edita os arquivos reais e usa Git, terminais, pré-visualização de servidores locais e agentes de IA locais pelo celular. O tráfego passa por um relay criptografado, ou vai direto pela [Via Rápida](./cli#fast-lane) nos planos Torcedor e Ouro.
+
+![Editando um projeto remoto no Spck Editor](https://docs.spck.io/assets/gifs/remote-cli-preview.gif)
+
+<a name="demo"></a>[Assista ao vídeo de apresentação](https://youtu.be/EtfEhd5EmKM)
 
 ## <a name="requirements"></a>Requisitos
 
-O Lite permite editar projetos no seu computador ou em uma VM pública pelo Spck CLI. Projetos remotos exigem uma **conta Spck e uma assinatura Spck ativa**, separadas da compra única do Lite. A assinatura ajuda a cobrir os custos contínuos de hospedagem, operação e manutenção dos servidores Spck. As ferramentas locais de edição e Git incluídas continuam disponíveis sem assinatura.
+| Requisito | Detalhes |
+| --- | --- |
+| Node.js | 22.22.2+, 24.15.0+ ou 26.0.0+ |
+| Spck Editor | [Android](https://play.google.com/store/apps/details?id=io.spck) ou [iOS](https://apps.apple.com/us/app/spck-editor/id1507309511) |
+| Conta Spck | Contas grátis têm 30 minutos por dia. Torcedor e Ouro são ilimitados. O Lite usa o plano da conta em que a CLI está conectada ([detalhes](./plans#remote-projects)). |
+| Git 2.20+ (opcional) | Para usar Git em projetos remotos |
+| [ripgrep](https://github.com/BurntSushi/ripgrep) (opcional) | Deixa a pesquisa no projeto muito mais rápida |
 
-### Obrigatórios
+## <a name="installation"></a>Instalar
 
-- **Node.js**: **22.22.2+ (22.x), 24.15.0+ (24.x), ou 26.0.0+** (`^22.22.2 || ^24.15.0 || >=26.0.0`).
-- **Conta do Spck Editor**: Conta gratuita (30 min/dia) ou assinatura Premium (ilimitada)
-- **Aplicativo móvel Spck Editor**: [Android](https://play.google.com/store/apps/details?id=io.spck) ou [iOS](https://apps.apple.com/us/app/spck-editor/id1507309511)
-
-### Opcionais (Recomendados)
-
-- **Git**: 2.20.0+ para [integração Git](./git-support#git-limitations-cli) em projetos remotos
-- **ripgrep**: 15.0.0+ para busca de arquivos significativamente mais rápida (melhoria de 100x)
-
-## <a name="installation"></a>Instalação
-
-### Opção 1: Executar com npx (Sem instalação)
+Execute sem instalar:
 
 ```bash
 npx spck@latest
 ```
 
-Solicita a versão mais recente da CLI, ideal para a configuração inicial ou uso ocasional. `npx spck` pode reutilizar uma versão instalada.
-
-### Opção 2: Instalação global
+Ou instale globalmente e depois execute `spck`:
 
 ```bash
 npm install -g spck
-spck
 ```
 
-Instale uma vez e execute `spck` no dia a dia. Atualize com `npm install -g spck@latest`. Conexões remotas continuam exigindo internet.
+Atualize uma instalação global com `npm install -g spck@latest`.
 
-## <a name="demo"></a>Demonstração
+## <a name="first-time-setup"></a>Primeira execução
 
-[Assista ao vídeo do Spck CLI](https://youtu.be/EtfEhd5EmKM), incluindo o novo recurso Fast Lane.
+Execute `spck` na pasta do seu projeto. O assistente de configuração:
 
-Uma breve demonstração conectando o Spck CLI ao app móvel e editando arquivos locais remotamente:
+1. **Faz o seu login.** Pressione Enter para abrir o navegador e entrar na sua conta Spck. Se o navegador não conseguir acessar este computador, escaneie o QR code de login ou abra o link exibido em outro dispositivo.
+2. **Define o projeto.** Escolha a pasta raiz que o editor pode acessar (padrão: a pasta atual) e um nome de exibição.
+3. **Protege os segredos.** Se a pasta tiver um `.gitignore`, o assistente oferece adicionar `.spck-editor/`. Escolha **Y**: essa pasta aponta para os segredos da sua conexão.
 
-![Remote Project features in Spck Editor](https://docs.spck.io/assets/gifs/remote-cli-preview.gif)
+Seu login fica salvo em `~/.spck-editor/.credentials.json`. Execute `spck --setup` para mudar essas configurações depois.
 
-## <a name="first-time-setup"></a>Configuração inicial
+## <a name="connecting"></a>Conectar pelo Spck Editor
 
-Ao executar o CLI pela primeira vez, um assistente de configuração interativo orienta você através de:
+1. No Spck Editor, abra **Projetos → Conectar à CLI**.
+2. Toque no ícone de QR e escaneie o código no terminal. Você também pode escaneá-lo com o app Câmera do celular.
+3. Se a CLI pedir um [PIN](./cli-config#connection-pin), digite-o.
 
-### 1. Autenticação
+Não consegue escanear? Na mesma caixa de diálogo, informe o **ID do Cliente** e o **Segredo** mostrados no terminal e toque em **Conectar**.
 
-```bash
-spck
-# Pressione ENTER para abrir o navegador
-# Faça login com sua conta do Spck Editor
-# Autorize o CLI
-# Retorne ao terminal
-```
-
-As credenciais são armazenadas em `~/.spck-editor/.credentials.json` e persistem entre sessões.
-
-Se o navegador não alcançar localhost, o login usa o relay. Use o QR de login ou o link exibido pela CLI para entrar por outro dispositivo. Esse código é diferente do QR de conexão ao projeto.
-
-### 2. Configuração do projeto
-
-O assistente configurará:
-
-- **Diretório raiz**: Diretório base para acesso a arquivos (padrão: diretório atual)
-- **Nome do projeto**: Nome de exibição no aplicativo móvel (padrão: nome do diretório)
-
-### 3. Integração com Git (Opcional)
-
-Se um arquivo `.gitignore` for detectado, o CLI oferece adicionar `.spck-editor/` para evitar o commit acidental de segredos:
-
-```
-Add .spck-editor/ to .gitignore? (Y/n)
-```
-
-**Recomendação**: Escolha `Y` para proteger as credenciais de conexão.
-
-### Executar a configuração novamente
-
-Para reconfigurar a qualquer momento:
-
-```bash
-spck --setup
-```
-
-## <a name="connecting"></a>Conectando ao Spck Editor
-
-Em projetos novos, a CLI exibe o QR de conexão até o primeiro editor se conectar com sucesso. As próximas execuções abrem o painel diretamente; pressione **`c`** para mostrar o QR e os dados novamente, ou **`l`** para os logs. Aumente o terminal se o QR não couber.
-
-### Método 1: Código QR (Recomendado)
-
-1. Abra o Spck Editor → **Projetos** → **Novo Projeto** → **Vincular Servidor Remoto**
-2. Toque no ícone de código QR
-3. Escaneie o código QR exibido no terminal. O aplicativo se conecta automaticamente.
-
-> 💡 **Nota**: Você também pode escanear o código com o app Câmera do dispositivo, que abre o link no Spck Editor se o aplicativo estiver instalado.
-
-### Método 2: Entrada manual
-
-Se você não conseguir escanear o código QR:
-
-1. Abra o Spck Editor → **Projetos** → **Novo Projeto** → **Vincular Servidor Remoto**
-2. Insira o **ID do Cliente** e o **Segredo** exibidos no terminal
-3. Selecione o servidor de retransmissão exibido no terminal
-4. Toque em **Conectar**
-
-Se **Require PIN to connect** estiver ativo, digite o PIN escolhido no painel da CLI. O app não salva esse PIN. Veja [PIN de conexão](./cli-config#connection-pin).
+O QR code aparece até que um editor se conecte pela primeira vez. Depois disso, `spck` abre o [painel](./cli#dashboard); pressione `c` para mostrar o código de novo. Se o código não couber, aumente o terminal.
 
 ## <a name="next-steps"></a>Próximos passos
 
-1. **Entender o sistema de relay**: Saiba como o CLI roteia o tráfego e como escolher um servidor — consulte a [Referência CLI](./cli)
-2. **Configurar seu ambiente**: Ajuste as configurações de terminal, segurança e sistema de arquivos — consulte [Configuração](./cli-config)
-3. **Explorar recursos avançados**: Comandos CLI, agentes de codificação com IA, múltiplos projetos — consulte [Uso Avançado](./cli-advanced)
-4. **Transferir arquivos entre dispositivos**: Copie projetos entre seu celular e desktop sem fio — consulte [Transferência de Arquivos](./cli-file-transfer)
-5. **Manter sessões ativas**: Compartilhe sessões entre dispositivos com tmux — consulte [Usando o Tmux](./tmux)
+- [Referência CLI](./cli): comandos, teclas do painel, relays, Via Rápida, limites, solução de problemas
+- [Configuração](./cli-config): terminal, arquivos, segurança e PIN
+- [Agentes de IA (ACP)](./cli-acp): controle o Claude Code, o Codex ou o Gemini CLI pelo celular
+- [Transferência de Arquivos](./cli-file-transfer): copie arquivos entre o celular e o computador
+- [Usando o tmux](./tmux): mantenha as sessões rodando depois de desconectar

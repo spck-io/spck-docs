@@ -1,129 +1,86 @@
 # <a name="editor-lite"></a>Spck Editor Lite
 
-## <a name="overview"></a>Overview
+<a name="overview"></a>
 
-Spck Editor Lite is a one-time purchase version of Spck Editor that unlocks premium editing features without a subscription. It is available as a separate app on both Android and iOS.
+Spck Editor Lite is a separate app for [Android](https://play.google.com/store/apps/details?id=io.spck.lite) and [iOS](https://apps.apple.com/us/app/spck-editor-lite/id6479564286). One purchase unlocks premium editing and Git tools for good, with no account or subscription.
 
-Lite includes everything in the free version, plus:
+It includes everything in the free app, plus:
 
-- **Predictive Keyboard** -- context-aware symbol suggestions on the extra keyboard
-- **Custom Snippets** -- user-defined code templates with tab-stop placeholders
-- **Command Palette** -- find and run editor actions without searching menus
-- **Neon Theme** -- an exclusive editor theme
-- **Flow Background** -- an exclusive animated background
-- **Enhanced Git Integration** -- pull request management, changed-file lists, and read-only commit diffs
+- [Predictive Keyboard](#predictive-keyboard): one-tap symbols ranked for where your cursor is
+- [Custom Snippets](#custom-snippets): your own code templates in autocomplete
+- **Command Palette** (⌘ K): find and run any editor action
+- [Pull requests and commit diffs](#enhanced-git-integration)
+- [Neon theme](#neon-theme) and the animated Flow background, only in Lite
+- [iPhone Duo support](./iphone-duo) on iOS
 
-Lite keeps these tools unlocked for local projects with a single app purchase, with no Spck account or recurring subscription required. Provider credentials are still needed to access Git remotes and pull requests. Predictive Keyboard, Command Palette, and Enhanced Git Integration are also available with Supporter or Gold in the full app; Custom Snippets requires Gold. Neon and Flow are exclusive to Lite.
+## <a name="comparison"></a>Lite vs. the full app
 
-For accessible document editing and keyboard navigation, see [Screen Reader Support (Experimental)](./screen-reader-support).
+| | Lite | Full app |
+| --- | --- | --- |
+| Price | One-time purchase | Free, or a monthly plan |
+| Predictive Keyboard, Command Palette | ✓ | Supporter or Gold |
+| Custom Snippets | ✓ | Gold |
+| Pull requests and commit diffs | ✓ | Supporter, Gold, or Node |
+| Neon theme, Flow background | ✓ | — |
+| AI Chat | [Local agents](./cli-acp) only | Cloud AI with credits, and local agents |
+| Labs (community projects) and Gold coins | — | ✓ |
+| [Remote projects](#remote-projects) | Free 30 min/day, or unlimited with a plan on the CLI's account | Free 30 min/day, or unlimited with a plan |
 
-## <a name="iphone-duo"></a>iPhone Duo Support
+See [Plans and Gold](./plans) for the full app's plans.
 
-On iPhone Duo, Lite adapts to folding, rotation, and the on-screen keyboard, with a dedicated action bar for common tools. See [iPhone Duo Support in Lite](./iphone-duo) for controls and layout details.
+## <a name="remote-projects"></a>Remote projects
 
-## <a name="remote-projects"></a>Remote Projects
-
-Lite also supports **Remote Projects**: edit projects located on your desktop or a public VM through Spck CLI. **Remote Projects require a Spck account and an active Spck subscription**, separate from the one-time Lite app purchase.
-
-Remote connections use Spck's servers, which have ongoing hosting, operation, and maintenance costs. Your subscription helps cover these costs and supports running and maintaining the service.
-
-Run Spck CLI on the computer or VM containing your project, sign in with your subscribed Spck account, and connect from Lite. See [Getting Started with Spck CLI](./cli-start) for setup and [pricing](https://spck.io/pricing) for subscription options. Cloning a Git repository to edit locally is different from editing files on a remote machine; Lite's included local editing and Git tools keep their one-time-purchase access.
+Lite can edit projects on your computer or a server through [Spck CLI](./cli-start). Lite has no sign-in, so limits come from the Spck account **the CLI is signed in to**. A free account gets 30 minutes a day. For unlimited time and Fast Lane, that account needs Supporter or Gold, bought in the full Spck Editor app. See [Plans: remote projects in Lite](./plans#remote-projects).
 
 ## <a name="predictive-keyboard"></a>Predictive Keyboard
 
-The Predictive Keyboard replaces the standard Extra Keyboard with a row of context-aware symbol keys. Instead of press-holding a key to pick from a menu, the most likely symbols are displayed directly based on where the cursor is in the file.
+Instead of pressing and holding keys on the Extra Keyboard, the Predictive Keyboard shows the symbols you're most likely to need right now, based on where the cursor is. It learns from how often each symbol appears in that position in real code.
 
-### How It Works
+Supported languages: JavaScript, TypeScript, Python, HTML, CSS, JSON, Java, C++, Go, Markdown, and plain text.
 
-Predictions are generated from statistical frequency tables built per language. When the cursor moves, the keyboard re-ranks symbols by how often each one appears at that type of position in real-world code. Supported languages include JavaScript, TypeScript, Python, HTML, CSS, JSON, Java, C++, Go, Markdown, and plain text.
-
-### Enabling or Disabling
-
-Go to `Settings > Touch > Predictive Keyboard` to toggle the feature. In Lite, the Predictive Keyboard is enabled by default. Turning it off restores the standard Extra Keyboard.
-
-> The Predictive Keyboard is only available on touch devices. It does not appear when using a physical keyboard or in tablet mode with an external keyboard attached.
+It's on by default in Lite. Turn it off in **Settings → Touch → Predictive Keyboard** to get the standard Extra Keyboard back. It only appears with the on-screen keyboard, not with a physical keyboard.
 
 ## <a name="custom-snippets"></a>Custom Snippets
 
-Custom Snippets let you create reusable code templates that appear in the autocomplete list as you type. Each snippet is scoped to a specific language so your JavaScript snippets do not clutter Python files.
+Snippets are templates that show up in autocomplete when you type their name. Each one belongs to a language, so JavaScript snippets don't appear in Python files.
 
-### Creating a Snippet
+**Add one:**
 
-1. Open `Settings > Editor > Custom Snippets`
-2. Select the language (e.g. JavaScript, Python, HTML)
-3. Tap **Add Snippet**
-4. Enter a **trigger** -- the abbreviation you type to invoke the snippet
-5. Enter the **body** -- the code that gets inserted
+1. Open **Settings → Editor → Custom Snippets**.
+2. Pick the language and tap **+**.
+3. Enter the **trigger** you'll type and the **body** to insert.
 
-### Tab Stops and Placeholders
+**Placeholders** let you jump through the snippet with Tab:
 
-Snippets support tab stops so the cursor jumps between editable positions after insertion:
+| Syntax | Meaning |
+| --- | --- |
+| `$1`, `$2`, … | Tab stops, in order |
+| `${1:text}` | Tab stop with selected default text |
+| `$0` | Where the cursor ends up |
 
-- `$1`, `$2`, `$3` -- numbered tab stops in order of traversal
-- `$0` -- final cursor position after all tab stops
-- `${1:defaultText}` -- a tab stop with placeholder text that is pre-selected for easy replacement
+For example, the trigger `forloop` with this body:
 
-Example -- a JavaScript `for` loop snippet:
-
-**Trigger:** `forloop`
-
-**Body:**
 ```
 for (let ${1:i} = 0; ${1:i} < ${2:array}.length; ${1:i}++) {
   $0
 }
 ```
 
-Typing `forloop` and selecting it from autocomplete inserts the full loop. Press Tab to jump between `i`, `array`, and the loop body.
+You can export your snippets to a file and import them on another device. For ready-made packs for React, Vue, Django, and more, see [Custom Snippets](./custom-snippets).
 
-### Import and Export
+## <a name="neon-theme"></a>Neon theme and Flow background
 
-You can export all snippets to a file and import them on another device. This is useful for sharing snippet collections between phones or backing up your configuration.
+Neon is a dark theme with bright accents, and the default in Lite. Change it in **Settings → Appearance → Theme**. Set the animated Flow background in **Settings → Appearance → Background**.
 
-## <a name="neon-theme"></a>Neon Theme
+## <a name="enhanced-git-integration"></a>Pull requests and commit diffs
 
-Lite includes the **Neon** editor theme, a dark theme with vibrant accent colors. It is set as the default theme in Lite and can be changed at any time in `Settings > Appearance > Theme`.
+Lite includes Enhanced Git for local projects:
 
-## <a name="enhanced-git-integration"></a>Enhanced Git Integration
+- Create, review, merge, and close pull requests on GitHub, GitLab, Bitbucket Cloud, and Azure DevOps.
+- See the files changed in any commit, and their diffs.
 
-### Pull Request Management
+You still need a token from your Git provider. See [Git Support](./git-support#git-credentials) for setup. In Lite, **Generate with AI** drafts use a [local agent](./cli-acp) through Spck CLI.
 
-Lite includes the same Premium pull request tools as the full app, with no subscription required:
+## <a name="iphone-duo"></a>iPhone Duo
 
-- **Create pull requests** for GitHub.com, GitLab.com, Bitbucket Cloud, and Azure DevOps repositories.
-- **Browse open requests** and check their descriptions, source and target branches, and status.
-- **Review changed files** in read-only diffs before deciding whether to merge.
-- **Merge or close requests** from the editor, subject to your provider's permissions, reviews, checks, and branch rules.
-
-Save your provider token in **Git menu → Git Credentials**. Use **Git menu → Create PR** for a new request or **Branches menu → Pull Requests** to manage existing ones. See [Pull request management](./git-support#pull-request-management) for setup and steps. Optional AI drafting requires a configured AI service and is not an AI credit allowance included with Lite.
-
-### Commit File Changes and Diffs
-
-Open **Git > History** and select a commit to see its added, modified, and deleted files. Select a file to view its changes against the commit's first parent in the read-only diff viewer.
-
-Long-press a history entry, or right-click with a mouse, and choose **View Commit** for another way to open it. Reviewing a commit does not change your working files.
-
-Enhanced Git Integration is permanently included with the Lite app purchase, with no login or subscription required. It is also available with an active Supporter, Gold, or Node subscription, or permanently with the Spck for NodeJS terminal lifetime purchase. These options in the full app require login. See [Enhanced Git Integration](./git-support#enhanced-git-integration) for details.
-
-## <a name="comparison"></a>Feature Comparison
-
-| Feature | Free | Lite (One-Time) | Full (Subscription) |
-| --- | :---: | :---: | :---: |
-| Code editing and syntax highlighting | Yes | Yes | Yes |
-| Git integration | Yes | Yes | Yes |
-| Enhanced Git Integration | -- | Yes | Supporter / Gold / Node |
-| Pull request management | -- | Yes | Supporter / Gold / Node |
-| Commit file changes and diffs | -- | Yes | Supporter / Gold / Node |
-| Merge conflict resolution | Yes | Yes | Yes |
-| Extra Keyboard | Yes | Yes | Yes |
-| Touch Keyboard and Cursors | Yes | Yes | Yes |
-| Project preview | Yes | Yes | Yes |
-| Remote Projects (desktop or public VM) | 30 min/day with account | Separate Spck account and subscription | Included within plan limits |
-| Predictive Keyboard | -- | Yes | Gold / Supporter |
-| Command Palette | -- | Yes | Gold / Supporter |
-| Custom Snippets | -- | Yes | Gold |
-| Neon Theme | -- | Yes | -- |
-| Animated Flow Background | -- | Yes | -- |
-| AI Assistant | -- | -- | Yes |
-| Cloud sync | -- | -- | Yes |
-| Labs / Community projects | -- | -- | Yes |
+On iPhone Duo, Lite adapts to folding, rotation, and the keyboard, and adds an action bar. See [iPhone Duo Support](./iphone-duo).

@@ -1,14 +1,12 @@
 # <a name="cli-configuration"></a>CLI Configuration
 
-## <a name="configuration"></a>Configuration
+<a name="configuration"></a>
 
-### Configuration File Location
+Each project's settings live in `.spck-editor/config/spck-cli.config.json`. That `config` folder is a link to `~/.spck-editor/projects/<project-id>/`, so secrets stay outside your project.
 
-Configuration is stored in `.spck-editor/config/spck-cli.config.json` in your project directory.
+Most switches can also be flipped from the [dashboard](./cli#dashboard) without editing the file.
 
-**Important**: `.spck-editor/config` is a **symlink** to `~/.spck-editor/projects/{project_id}/`, keeping secrets outside your project directory.
-
-### Default Configuration
+## <a name="default-config"></a>Default config
 
 ```json
 {
@@ -18,7 +16,7 @@ Configuration is stored in `.spck-editor/config/spck-cli.config.json` in your pr
   "terminal": {
     "enabled": true,
     "compactPrompt": true,
-    "maxBufferedLines": 10000,
+    "maxBufferedLines": 5000,
     "maxTerminals": 10
   },
   "security": {
@@ -37,206 +35,83 @@ Configuration is stored in `.spck-editor/config/spck-cli.config.json` in your pr
       "**/build/**"
     ]
   },
-  "browserProxy": {
-    "enabled": true
-  },
-  "acp": {
-    "enabled": true
-  },
-  "fastLane": {
-    "enabled": true
-  }
+  "browserProxy": { "enabled": true },
+  "acp": { "enabled": true }
 }
 ```
 
-### Browser Proxy Settings
+Options left out of the file use their defaults.
 
-- **`browserProxy.enabled`** (boolean): Enable/disable the browser proxy feature
-  - Default: `true`
-  - Set to `false` to prevent the mobile app from opening a browser proxy session through the CLI
+## <a name="options"></a>Options
 
-### <a name="acp-settings"></a>ACP (Local AI Agent) Settings
+### <a name="terminal"></a>Terminal
 
-- **`acp.enabled`** (boolean): Enable/disable ACP (local AI coding agent) integration
-  - Default: `true`
-  - Controls whether Spck Editor can drive a locally installed AI coding agent (Claude Code, Codex, Gemini CLI) on this host through the [Agent Client Protocol](https://agentclientprotocol.com/)
-  - When `false`, `acp.capabilities` answers with `{ available: false, agents: [] }`, the editor's local-agent transport switcher hides, and the cloud (SSE) path is used instead
-  - The agent has indirect shell and filesystem access, so disable this per-project if you don't want that surface area
-  - **Backward-compatible**: configs created before this option was added are loaded with `acp: { enabled: true }` populated automatically and re-saved
+| Option | Default | Description |
+| --- | --- | --- |
+| `terminal.enabled` | `true` | Allow terminals. Key: `t`. |
+| <a name="compact-prompt"></a>`terminal.compactPrompt` | `true` | Short prompt in Bash, Zsh, Fish, and PowerShell: `folder $`, or `folder #` as root. Your shell config files are not changed. Applies to new terminals. Key: `p`. |
+| `terminal.maxBufferedLines` | `5000` | Scrollback kept per terminal. |
+| `terminal.maxTerminals` | `10` | Terminals open at once. |
 
-> 💡 **See also**: [AI Coding Agents on Mobile (ACP)](./cli-acp) for the full walkthrough of supported agents (Claude Code, Codex, Gemini CLI), authentication, and **billing** — including the separate rate-limit bucket Anthropic applies to Claude Code when it's driven by a third-party tool like Spck Editor.
+### <a name="files"></a>Files
 
-### <a name="fast-lane-settings"></a>Fast Lane Settings
+| Option | Default | Description |
+| --- | --- | --- |
+| `filesystem.maxFileSize` | `"10MB"` | Largest file the editor can read or write, such as `"50MB"`. |
+| `filesystem.watchIgnorePatterns` | Build and dependency folders | Paths not watched for changes. Add more to reduce CPU use. |
+| `filesystem.followLinksOutsideRoot` | `false` | Allow symlinks and junctions that lead outside the root folder. |
 
-- **`fastLane.enabled`** (boolean): Allow editors to connect directly to this CLI over WebRTC ([Fast Lane](./cli#fast-lane), Supporter and Gold accounts)
-  - Default: `true` (configs without a `fastLane` entry are treated as enabled)
-  - Set to `false` on networks where peer-to-peer traffic is not allowed; editors will connect through the relay instead
-  - Can also be toggled from the CLI dashboard with the **`f`** key
-  - Requires a CLI restart to take effect
+### <a name="features"></a>Features
 
-### Terminal Settings
+| Option | Default | Description |
+| --- | --- | --- |
+| `browserProxy.enabled` | `true` | Let the editor preview servers running on this computer. Key: `b`. |
+| <a name="acp-settings"></a>`acp.enabled` | `true` | Let the editor run a local [AI agent](./cli-acp) on this computer. The agent can run commands and edit files. Key: `a`. |
+| `languageServer.enabled` | `true` | Remote TypeScript and Python language servers. Key: `s`, or `--no-language-server`. Restart to apply. |
+| <a name="fast-lane-settings"></a>`fastLane.enabled` | `true` | Allow direct [Fast Lane](./cli#fast-lane) connections. Turn off on networks that block peer-to-peer traffic. Key: `f`. Restart to apply. |
 
-- **`terminal.enabled`** (boolean): Enable/disable terminal access
-  - Default: `true`
-  - Set to `false` to reduce risk of unauthorized access to your terminal
+### <a name="security-options"></a>Security
 
-<a name="compact-prompt"></a>
+| Option | Default | Description |
+| --- | --- | --- |
+| <a name="connection-pin"></a>`security.requirePin` | `false` | Ask for a PIN when an editor connects. Key: `i`. |
+| `security.userAuthenticationEnabled` | `false` | Also verify the editor's Spck account. Not supported by Lite. Key: `u`. See [below](#user-authentication). |
 
-- **`terminal.compactPrompt`** (boolean): Show a shorter shell prompt without the computer name
-  - Default: `true`, including when omitted in older project configs
-  - Bash, Zsh and Fish show the current folder followed by `$`, or `#` when running as root; home is shown as `~`
-  - Shell startup files, aliases, environment setup, prompt hooks and continuation prompts still load normally; user configuration files are never modified
-  - Other shells keep their normal prompt
-  - Toggle **Compact shell prompt** with **`p`** in the dashboard; changes are saved to this project's config and apply to new terminal sessions
-  - Set to `false` to use your usual shell prompt
+## <a name="pin"></a>Connection PIN
 
-- **`terminal.maxBufferedLines`** (number): Maximum scrollback buffer
-  - Default: `10000`
-  - Affects memory usage (~1MB per 10k lines)
+Press `i` in the dashboard, then enter and confirm a 4–6 digit PIN. Editors then show a keypad before they can reach files, Git, terminals, preview, or agents.
 
-- **`terminal.maxTerminals`** (number): Maximum concurrent terminal sessions
-  - Default: `10`
-  - Each terminal uses ~5-10MB memory
-
-### Filesystem Settings
-
-- **`filesystem.maxFileSize`** (string): Maximum file size for read/write
-  - Default: `"10MB"`
-  - Accepts: `"5MB"`, `"50MB"`, etc.
-
-- **`filesystem.watchIgnorePatterns`** (string[]): Patterns to exclude from file watching
-  - Default: Ignores build outputs and dependencies
-  - Improves performance by avoiding thousands of generated files
-
-### Security Settings
-
-<a name="connection-pin"></a>
-
-- **`security.requirePin`** (boolean): Require a 4–6 digit PIN when an editor connects
-  - Default: `false`
-  - Press **`i` — Require PIN to connect** in the CLI dashboard. Choose a PIN and confirm it locally before the setting turns on
-  - The editor shows a masked numeric keypad before gaining access to files, Git, terminals, browser preview, or AI agents
-  - The PIN is never saved on the phone or included in the connection QR code. The project config stores a salted verifier in `security.pin`, not the PIN itself
-  - Five incorrect attempts trigger a 60-second cooldown shared across devices and reconnects
-  - Applies to new connections, including reconnections. Existing connected editors stay connected until they reconnect
-  - Toggle the dashboard option off to disable protection. Enabling it again lets you choose a new PIN
-
-- **`security.userAuthenticationEnabled`** (boolean): Enable Firebase user authentication
-  - Default: `false`
-  - When `false`: Lower latency, compatible with Lite, still protected by secret signing
-  - When `true`: Extra security layer, user identity verification, adds 2-20s initial latency
-  - **All requests are always cryptographically signed regardless of this setting**
+- The PIN isn't saved on the phone or put in the QR code. The config stores only a salted hash.
+- Five wrong tries lock entry for 60 seconds, across all devices.
+- It applies to new connections and reconnects. Editors already connected stay connected.
+- Press `i` again to turn it off. Turning it back on asks for a new PIN.
 
 ## <a name="security"></a>Security
 
-### Encrypted Connections
+- **Encrypted:** relay traffic uses TLS (WSS/HTTPS). [Fast Lane](./cli#fast-lane) uses WebRTC encryption (DTLS).
+- **Signed:** every request is signed with a secret generated on your computer. The secret is never sent over the internet. Don't scan the QR code with third-party apps.
 
-All communication uses:
+**Good practice:**
 
-- **WSS (WebSocket Secure)**: TLS/SSL encryption
-- **HTTPS**: Encrypted initial handshake
+1. Keep `.spck-editor/` in `.gitignore`. Setup offers to add it.
+2. Serve only the folder you need: `spck --root /path/to/project`, not your home folder.
+3. Turn off what you don't use: `terminal`, `browserProxy`, or `acp`.
+4. On shared machines, run `spck --logout` when you're done.
 
-### Fast Lane Encryption
+## <a name="user-authentication"></a>User verification
 
-When [Fast Lane](./cli#fast-lane) is active, data travels over a direct WebRTC connection encrypted with DTLS. The CLI's authentication proof is bound to that DTLS session, so a connection cannot be hijacked or replayed on a different channel.
+Requests are always signed. User verification adds a second check: the editor must prove it's signed in to your Spck account.
 
-### Request Signing
+| | Off (default) | On |
+| --- | --- | --- |
+| Protection | Signed requests | Signed requests + account check |
+| First connection | Fast | 2–20 seconds slower |
+| Spck Editor Lite | Works | **Can't connect** |
+| Needs internet for token refresh | No | Yes |
 
-Every request is cryptographically signed:
-
-- Secret key generated locally, never transmitted over the internet
-- Recommend against using 3rd party QR scanners which may expose your secret key
-
-### Best Practices
-
-1. **Protect credentials**:
-
-   ```bash
-   # Add to .gitignore (automatic during setup)
-   echo ".spck-editor/" >> .gitignore
-   ```
-
-2. **Logout on shared machines**:
-
-   ```bash
-   spck --logout
-   ```
-
-3. **Limit exposed directories**:
-
-   ```bash
-   # Instead of entire home directory
-   spck --root /path/to/specific/project
-   ```
-
-4. **Disable terminal if not needed**:
-
-   ```json
-   {
-     "terminal": {
-       "enabled": false
-     }
-   }
-   ```
-
-5. **Disable browser proxy if not needed**:
-   ```json
-   {
-     "browserProxy": {
-       "enabled": false
-     }
-   }
-   ```
-
-6. **Disable ACP (local AI agent) if not needed**:
-   ```json
-   {
-     "acp": {
-       "enabled": false
-     }
-   }
-   ```
-
-## <a name="user-authentication"></a>User Authentication
-
-Spck CLI supports optional Firebase user authentication as a second security layer on top of the always-active request signing.
-
-**Lite Remote Projects still require a Spck account and an active Spck subscription.** This applies when editing projects on a desktop or public VM, regardless of the `userAuthenticationEnabled` setting below. That setting controls additional CLI-side identity verification, not access to Spck's remote service. Subscriptions help cover the ongoing cost of running and maintaining the servers. See [Lite Remote Projects](./editor-lite#remote-projects).
-
-### How It Works
-
-When enabled, the CLI requires you to sign in with your Spck Editor account. Connections are authenticated using Firebase ID tokens that expire every hour and are automatically refreshed using secure refresh tokens stored in `~/.spck-editor/.credentials.json`.
-
-### Enabling User Authentication
+Turn it on if the CLI runs on an internet-facing server and you don't use Lite:
 
 ```json
-{
-  "security": {
-    "userAuthenticationEnabled": true
-  }
-}
+{ "security": { "userAuthenticationEnabled": true } }
 ```
 
-### Trade-offs
-
-|                      | Disabled (default)     | Enabled                             |
-| -------------------- | ---------------------- | ----------------------------------- |
-| **Protection**       | Secret signing key     | + Firebase identity verification    |
-| **Initial latency**  | No auth overhead       | Adds 2–20s on first connect         |
-| **Spck Editor Lite** | ✅ Supported           | ❌ Not supported                    |
-| **Offline use**      | Works without internet | Requires internet for token refresh |
-
-### When to Enable
-
-**Keep disabled (default) when:**
-
-- Using **Spck Editor Lite** — additional CLI-side Firebase identity verification is not supported in Lite; setting this to `true` will prevent Lite users from connecting
-- Working on a local network or trusted environment where the secret signing key is sufficient
-- Minimizing connection latency is a priority
-
-**Enable when:**
-
-- The CLI is exposed on a server accessible over the internet
-- You want user identity verification as an additional access control layer beyond the signing key
-
-> **Spck Editor Lite does not support the additional CLI-side Firebase identity check.** Keep `userAuthenticationEnabled` set to `false` when using Lite. A Spck account and active Spck subscription are still required for Remote Projects.

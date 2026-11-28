@@ -1,8 +1,11 @@
 # <a name="tmux"></a>Tmux mit Spck CLI verwenden
 
-Tmux (Terminal-Multiplexer) ermöglicht es, Terminal-Sitzungen unabhängig von dem Fenster oder der SSH-Verbindung weiterlaufen zu lassen, die sie gestartet hat. Für Spck-CLI-Nutzer bedeutet das: Sitzungen bleiben nach einer Verbindungsunterbrechung erhalten, eine laufende Agent-Sitzung lässt sich zwischen Desktop und Mobilgerät teilen, und die CLI läuft dauerhaft auf einem Remote-Server weiter — auch wenn die SSH-Verbindung getrennt wird.
+Tmux hält Terminalsitzungen am Laufen, auch wenn Sie das Fenster schließen oder Ihre SSH-Verbindung abbricht. Nutzen Sie es, um:
 
-## <a name="installation"></a>Installation
+- [eine Sitzung zwischen Computer und Smartphone zu teilen](#use-case-1-sharing-agent-sessions-across-desktop-and-mobile), etwa einen laufenden KI-Agenten.
+- [die CLI auf einem entfernten Server weiterlaufen zu lassen](#use-case-2-persistent-cli-on-a-remote-server), wenn SSH die Verbindung trennt.
+
+## <a name="installation"></a>Installieren
 
 <div class="ptabs">
   <div class="ptabs-nav">
@@ -20,36 +23,20 @@ brew install tmux
 </div>
     <div class="ptabs-pane" data-tab="linux">
 
-**Ubuntu / Debian**
-
 ```bash
-sudo apt-get install tmux
-```
-
-**Fedora / RHEL**
-
-```bash
-sudo dnf install tmux
-```
-
-**Arch Linux**
-
-```bash
-sudo pacman -S tmux
+sudo apt-get install tmux   # Ubuntu / Debian
+sudo dnf install tmux       # Fedora / RHEL
+sudo pacman -S tmux         # Arch
 ```
 
 </div>
     <div class="ptabs-pane" data-tab="windows">
 
-Tmux läuft nativ unter Linux. Unter Windows verwende das [Windows-Subsystem für Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/install) und installiere tmux dann innerhalb von WSL.
-
-**Schritt 1 — WSL installieren (PowerShell als Administrator):**
+Tmux braucht Linux. Installieren Sie [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) über PowerShell als Administrator und installieren Sie tmux dann darin:
 
 ```powershell
 wsl --install
 ```
-
-**Schritt 2 — Ein WSL-Terminal öffnen und tmux installieren:**
 
 ```bash
 sudo apt-get install tmux
@@ -59,55 +46,28 @@ sudo apt-get install tmux
   </div>
 </div>
 
-## <a name="use-case-1-sharing-agent-sessions-across-desktop-and-mobile"></a>Anwendungsfall 1: Agent-Sitzungen zwischen Desktop und Mobilgerät teilen
+## <a name="use-case-1-sharing-agent-sessions-across-desktop-and-mobile"></a>Eine Sitzung zwischen Computer und Smartphone teilen
 
-Der wirkungsvollste tmux-Workflow mit Spck CLI besteht darin, einen KI-Coding-Agenten auf dem Desktop zu starten und ihn nahtlos vom Mobilgerät aus weiterzuführen — oder umgekehrt. Beide Clients sehen exakt den gleichen Terminal-Zustand einschließlich des vollständigen Scrollback-Verlaufs.
+1. Starten Sie auf Ihrem Computer eine benannte Sitzung und führen Sie Ihr Werkzeug darin aus:
 
-> 💡 **Tipp**: Wenn Sie einen ACP-kompatiblen Agenten (Claude Code, Codex, Gemini CLI) verwenden, können Sie ihn aus dem KI-Chat von Spck Editor steuern, ohne überhaupt ein Terminal zu teilen. Siehe [KI-Coding-Agenten auf dem Handy (ACP)](./cli-acp) — tmux ist weiterhin nützlich für Shell-basierte Agenten oder wenn Sie die rohe Ausgabe des Agenten geräteübergreifend live verfolgen möchten.
+   ```bash
+   tmux new -s code
+   claude
+   ```
 
-### Sitzung auf dem Desktop starten
+2. Verbinden Sie auf Ihrem Smartphone Spck Editor mit der CLI, öffnen Sie ein Terminal und hängen Sie sich an die Sitzung an:
 
-Eine benannte tmux-Sitzung erstellen:
+   ```bash
+   tmux attach -t code
+   ```
 
-```bash
-tmux new -s code
-```
+Beide Bildschirme zeigen dieselbe Live-Sitzung, einschließlich Scrollback. Führen Sie `tmux attach -t code` auf Ihrem Computer aus, um dort weiterzumachen.
 
-Den KI-Agenten innerhalb der Sitzung starten:
+> Um mit Claude Code, Codex oder Gemini CLI zu chatten, statt nur das Terminal zu verfolgen, verwenden Sie [ACP](./cli-acp).
 
-```bash
-claude
-```
+## <a name="use-case-2-persistent-cli-on-a-remote-server"></a>Die CLI auf einem Server weiterlaufen lassen
 
-Der Agent läuft innerhalb von tmux. Mit **Strg+B** und anschließend **D** kann die Sitzung jederzeit getrennt werden — die Sitzung und alles, was darin läuft, läuft im Hintergrund weiter.
-
-### Vom Mobilgerät verbinden
-
-1. Spck Editor öffnen und mit dem CLI-Server verbinden
-2. Ein Terminal aus dem Spck Editor-Terminal-Panel öffnen
-3. Die laufende tmux-Sitzung verbinden:
-
-```bash
-tmux attach -t code
-```
-
-Das Terminal sieht genauso aus wie auf dem Desktop — einschließlich des laufenden Agenten, seiner Ausgabe und des vollständigen Scrollback-Verlaufs. Mehrere Clients können gleichzeitig verbunden sein und die Live-Ausgabe sehen.
-
-### Zurück zum Desktop wechseln
-
-Jederzeit von einem beliebigen Terminal aus neu verbinden:
-
-```bash
-tmux attach -t code
-```
-
-## <a name="use-case-2-persistent-cli-on-a-remote-server"></a>Anwendungsfall 2: Dauerhaft laufende CLI auf einem Remote-Server
-
-Wenn Spck CLI auf einem Remote-Server über SSH betrieben wird, stoppt die CLI sobald die SSH-Sitzung endet — egal ob der Laptop zugeklappt wird, die WLAN-Verbindung abbricht oder die Verbindung durch einen Timeout unterbrochen wird. Tmux hält den Prozess auf dem Server am Laufen, unabhängig vom Verbindungsstatus.
-
-### Einrichtung auf dem Remote-Server
-
-Per SSH auf den Server verbinden und eine benannte tmux-Sitzung starten, bevor die CLI gestartet wird:
+Über SSH stoppt die CLI, sobald die Verbindung endet. Starten Sie sie stattdessen in tmux:
 
 ```bash
 ssh user@your-server.com
@@ -115,83 +75,57 @@ tmux new -s spck
 spck
 ```
 
-Die CLI läuft jetzt innerhalb von tmux auf dem Server. Die SSH-Verbindung kann geschlossen werden — oder vollständig unterbrochen sein — und die CLI läuft weiter.
+Drücken Sie **Ctrl+B** und dann **D**, um sich von der Sitzung zu trennen (Detach). Jetzt können Sie SSH schließen; die CLI läuft weiter, und Spck Editor kann sich weiterhin verbinden.
 
-### Nach einer Verbindungsunterbrechung neu verbinden
+Um später zurückzukehren:
 
 ```bash
 ssh user@your-server.com
 tmux attach -t spck
 ```
 
-Die CLI macht genau da weiter, wo sie aufgehört hat. Mobilclients können sich über den Relay-Server normal neu verbinden.
+## <a name="linux-service"></a>Alternative: als Linux-Dienst ausführen
 
-### Laufende Sitzungen auflisten
+Damit die CLI beim Systemstart startet und nach einem Absturz neu startet, führen Sie sie als systemd-Dienst aus. Der [Claude Skill](./claude-skill) kann das für Sie einrichten, oder Sie erledigen es von Hand:
 
-```bash
-tmux ls
-```
+1. Installieren Sie die CLI global (`npm install -g spck`) und führen Sie `spck` dann einmal im Projektordner aus, damit sie sich anmeldet und Ihre Einstellungen speichert.
+2. Erstellen Sie `/etc/systemd/system/spck-cli.service`. Verwenden Sie Ihren Benutzernamen, Ihren Projektpfad und die Ausgabe von `which spck`:
 
-## <a name="linux-service"></a>Alternative: Linux-Dienst
+   ```ini
+   [Unit]
+   Description=Spck CLI
+   After=network-online.target
+   Wants=network-online.target
 
-Für ein vollständig automatisiertes Setup, das die CLI beim Systemstart ohne manuelle tmux-Verwaltung startet, kann Spck CLI als systemd-Dienst betrieben werden.
+   [Service]
+   Type=simple
+   User=your-username
+   WorkingDirectory=/path/to/your/project
+   ExecStart=/usr/local/bin/spck
+   Restart=on-failure
+   RestartSec=5
 
-### Dienstdatei erstellen
+   [Install]
+   WantedBy=multi-user.target
+   ```
 
-```bash
-sudo nano /etc/systemd/system/spck-cli.service
-```
+3. Starten Sie den Dienst und prüfen Sie, ob er läuft:
 
-```ini
-[Unit]
-Description=Spck CLI Server
-After=network.target
+   ```bash
+   sudo systemctl daemon-reload
+   sudo systemctl enable --now spck-cli
+   sudo systemctl status spck-cli
+   journalctl -u spck-cli -f    # live logs
+   ```
 
-[Service]
-Type=simple
-User=your-username
-WorkingDirectory=/path/to/your/project
-ExecStart=/usr/bin/npx spck
-Restart=on-failure
-RestartSec=5
-
-[Install]
-WantedBy=multi-user.target
-```
-
-`your-username` und `/path/to/your/project` durch die tatsächlichen Werte ersetzen. Falls `spck` global installiert wurde (`npm install -g spck`), `ExecStart` durch die Ausgabe von `which spck` ersetzen.
-
-### Aktivieren und starten
-
-```bash
-sudo systemctl daemon-reload
-sudo systemctl enable spck-cli
-sudo systemctl start spck-cli
-```
-
-### Status und Protokolle prüfen
-
-```bash
-# Status anzeigen
-sudo systemctl status spck-cli
-
-# Live-Protokoll verfolgen
-journalctl -u spck-cli -f
-```
-
-Der Dienst startet automatisch bei jedem Neustart und startet sich selbst neu, wenn der Prozess abstürzt.
-
-## <a name="essential-tmux-commands"></a>Wichtige Tmux-Befehle
+## <a name="essential-tmux-commands"></a>Tmux-Befehle
 
 | Befehl | Aktion |
 | --- | --- |
-| `tmux new -s name` | Neue benannte Sitzung erstellen |
-| `tmux attach -t name` | An eine bestehende Sitzung anhängen |
-| `tmux ls` | Alle Sitzungen auflisten |
+| `tmux new -s name` | Eine benannte Sitzung starten |
+| `tmux attach -t name` | An eine Sitzung anhängen |
+| `tmux ls` | Sitzungen auflisten |
 | `tmux kill-session -t name` | Eine Sitzung beenden |
-| Ctrl+B, D | Von Sitzung trennen (läuft weiter) |
-| Ctrl+B, C | Neues Fenster erstellen |
-| Ctrl+B, N | Zum nächsten Fenster wechseln |
-| Ctrl+B, P | Zum vorherigen Fenster wechseln |
-| Ctrl+B, [ | Scrollmodus aktivieren (Pfeiltasten / BildAuf / BildAb) |
-| Q | Scrollmodus beenden |
+| Ctrl+B, D | Trennen (die Sitzung läuft weiter) |
+| Ctrl+B, C / N / P | Neues / nächstes / vorheriges Fenster |
+| Ctrl+B, [ | Scrollmodus (Q zum Beenden) |

@@ -1,6 +1,9 @@
-# <a name="tmux"></a>Использование Tmux со Spck CLI
+# <a name="tmux"></a>Использование tmux со Spck CLI
 
-Tmux (терминальный мультиплексор) позволяет сессиям терминала работать независимо от окна или SSH-соединения, которое их запустило. Для пользователей Spck CLI это означает возможность сохранять сессии при переподключениях, передавать запущенную сессию агента между десктопом и мобильным устройством, а также постоянно держать CLI запущенной на удалённом сервере даже после разрыва SSH-соединения.
+Tmux сохраняет терминальные сеансы работающими после закрытия окна или обрыва SSH-соединения. С его помощью можно:
+
+- [Работать в одном сеансе с компьютера и с телефона](#use-case-1-sharing-agent-sessions-across-desktop-and-mobile), например с запущенным ИИ-агентом.
+- [Держать CLI запущенным на удалённом сервере](#use-case-2-persistent-cli-on-a-remote-server) после отключения SSH.
 
 ## <a name="installation"></a>Установка
 
@@ -20,36 +23,20 @@ brew install tmux
 </div>
     <div class="ptabs-pane" data-tab="linux">
 
-**Ubuntu / Debian**
-
 ```bash
-sudo apt-get install tmux
-```
-
-**Fedora / RHEL**
-
-```bash
-sudo dnf install tmux
-```
-
-**Arch Linux**
-
-```bash
-sudo pacman -S tmux
+sudo apt-get install tmux   # Ubuntu / Debian
+sudo dnf install tmux       # Fedora / RHEL
+sudo pacman -S tmux         # Arch
 ```
 
 </div>
     <div class="ptabs-pane" data-tab="windows">
 
-Tmux работает нативно на Linux. В Windows используйте [Подсистему Windows для Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/install), а затем установите tmux внутри WSL.
-
-**Шаг 1 — Установите WSL (PowerShell с правами администратора):**
+Tmux требует Linux. Установите [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) из PowerShell от имени администратора, затем установите tmux внутри него:
 
 ```powershell
 wsl --install
 ```
-
-**Шаг 2 — Откройте терминал WSL и установите tmux:**
 
 ```bash
 sudo apt-get install tmux
@@ -59,55 +46,28 @@ sudo apt-get install tmux
   </div>
 </div>
 
-## <a name="use-case-1-sharing-agent-sessions-across-desktop-and-mobile"></a>Сценарий 1: Общий доступ к сессиям агента между десктопом и мобильным устройством
+## <a name="use-case-1-sharing-agent-sessions-across-desktop-and-mobile"></a>Один сеанс на компьютере и телефоне
 
-Самый мощный рабочий процесс tmux со Spck CLI — запустить агента ИИ для написания кода на десктопе и продолжить работу с мобильного устройства, или наоборот. Оба клиента видят абсолютно одинаковое состояние терминала, включая полную историю прокрутки.
+1. На компьютере создайте именованный сеанс и запустите в нём нужный инструмент:
 
-> 💡 **Совет**: Если вы используете ACP-совместимого агента (Claude Code, Codex, Gemini CLI), вы можете управлять им из ИИ-чата Spck Editor вообще без общего терминала. См. [ИИ-агенты для кода на мобильных устройствах (ACP)](./cli-acp) — tmux по-прежнему полезен для shell-агентов или когда вы хотите следить за сырым выводом агента в реальном времени между устройствами.
+   ```bash
+   tmux new -s code
+   claude
+   ```
 
-### Запуск сессии на десктопе
+2. На телефоне подключите Spck Editor к CLI, откройте терминал и подключитесь к сеансу:
 
-Создайте именованную сессию tmux:
+   ```bash
+   tmux attach -t code
+   ```
 
-```bash
-tmux new -s code
-```
+Оба экрана показывают один и тот же живой сеанс вместе с историей прокрутки. Чтобы вернуться к нему на компьютере, выполните `tmux attach -t code`.
 
-Запустите агента ИИ внутри сессии:
+> Чтобы общаться с Claude Code, Codex или Gemini CLI в чате, а не следить за их терминалом, используйте [ACP](./cli-acp).
 
-```bash
-claude
-```
+## <a name="use-case-2-persistent-cli-on-a-remote-server"></a>CLI, который продолжает работать на сервере
 
-Агент работает внутри tmux. Отсоединитесь в любой момент, нажав **Ctrl+B**, затем **D** — сессия и всё, что в ней выполняется, продолжит работу в фоне.
-
-### Подключение с мобильного устройства
-
-1. Откройте Spck Editor и подключитесь к серверу CLI
-2. Откройте терминал из панели терминала Spck Editor
-3. Присоединитесь к запущенной сессии tmux:
-
-```bash
-tmux attach -t code
-```
-
-Вы увидите ровно тот же терминал, что и на десктопе — включая запущенного агента, его вывод и полную историю прокрутки. Несколько клиентов могут подключаться одновременно и видеть вывод в реальном времени.
-
-### Возврат на десктоп
-
-Переподключитесь с любого терминала в любое время:
-
-```bash
-tmux attach -t code
-```
-
-## <a name="use-case-2-persistent-cli-on-a-remote-server"></a>Сценарий 2: Постоянная работа CLI на удалённом сервере
-
-Если вы запускаете Spck CLI на удалённом сервере через SSH, CLI останавливается в момент завершения SSH-сессии — при закрытии ноутбука, потере Wi-Fi или истечении таймаута соединения. Tmux удерживает процесс запущенным на сервере вне зависимости от состояния соединения.
-
-### Настройка на удалённом сервере
-
-Подключитесь к серверу по SSH и запустите именованную сессию tmux перед запуском CLI:
+При работе через SSH CLI останавливается, когда соединение закрывается. Поэтому запускайте его внутри tmux:
 
 ```bash
 ssh user@your-server.com
@@ -115,83 +75,57 @@ tmux new -s spck
 spck
 ```
 
-CLI теперь работает внутри tmux на сервере. Закройте SSH-соединение или полностью потеряйте его — CLI продолжит работу.
+Нажмите **Ctrl+B**, затем **D**, чтобы отключиться от сеанса. Теперь SSH можно закрыть: CLI продолжит работать, и Spck Editor по-прежнему сможет к нему подключиться.
 
-### Переподключение после разрыва соединения
+Чтобы вернуться к нему позже:
 
 ```bash
 ssh user@your-server.com
 tmux attach -t spck
 ```
 
-CLI возобновляет работу ровно с того места, где остановилась. Мобильные клиенты могут переподключаться через relay-сервер в обычном режиме.
+## <a name="linux-service"></a>Альтернатива: запуск как службы Linux
 
-### Список активных сессий
+Чтобы CLI запускался при загрузке и перезапускался после сбоя, запустите его как службу systemd. Это может настроить за вас [навык Claude](./claude-skill), или сделайте вручную:
 
-```bash
-tmux ls
-```
+1. Установите CLI глобально (`npm install -g spck`), затем один раз запустите `spck` в папке проекта, чтобы выполнить вход и сохранить настройки.
+2. Создайте `/etc/systemd/system/spck-cli.service`. Подставьте своё имя пользователя, путь к проекту и вывод команды `which spck`:
 
-## <a name="linux-service"></a>Альтернатива: Linux-служба
+   ```ini
+   [Unit]
+   Description=Spck CLI
+   After=network-online.target
+   Wants=network-online.target
 
-Для полностью автоматизированной настройки, при которой CLI запускается при загрузке без ручного управления tmux, запустите Spck CLI как службу systemd.
+   [Service]
+   Type=simple
+   User=your-username
+   WorkingDirectory=/path/to/your/project
+   ExecStart=/usr/local/bin/spck
+   Restart=on-failure
+   RestartSec=5
 
-### Создание файла службы
+   [Install]
+   WantedBy=multi-user.target
+   ```
 
-```bash
-sudo nano /etc/systemd/system/spck-cli.service
-```
+3. Запустите службу и проверьте, что она работает:
 
-```ini
-[Unit]
-Description=Spck CLI Server
-After=network.target
+   ```bash
+   sudo systemctl daemon-reload
+   sudo systemctl enable --now spck-cli
+   sudo systemctl status spck-cli
+   journalctl -u spck-cli -f    # live logs
+   ```
 
-[Service]
-Type=simple
-User=your-username
-WorkingDirectory=/path/to/your/project
-ExecStart=/usr/bin/npx spck
-Restart=on-failure
-RestartSec=5
-
-[Install]
-WantedBy=multi-user.target
-```
-
-Замените `your-username` и `/path/to/your/project` на реальные значения. Если `spck` установлен глобально (`npm install -g spck`), замените `ExecStart` на вывод команды `which spck`.
-
-### Включение и запуск
-
-```bash
-sudo systemctl daemon-reload
-sudo systemctl enable spck-cli
-sudo systemctl start spck-cli
-```
-
-### Проверка статуса и журналов
-
-```bash
-# Просмотр статуса
-sudo systemctl status spck-cli
-
-# Слежение за журналом в реальном времени
-journalctl -u spck-cli -f
-```
-
-Служба запускается автоматически при каждой перезагрузке и перезапускается при сбое процесса.
-
-## <a name="essential-tmux-commands"></a>Основные команды Tmux
+## <a name="essential-tmux-commands"></a>Команды tmux
 
 | Команда | Действие |
 | --- | --- |
-| `tmux new -s name` | Создать новую именованную сессию |
-| `tmux attach -t name` | Присоединиться к существующей сессии |
-| `tmux ls` | Вывести список всех сессий |
-| `tmux kill-session -t name` | Завершить сессию |
-| Ctrl+B, D | Отсоединиться от сессии (продолжает работу) |
-| Ctrl+B, C | Создать новое окно |
-| Ctrl+B, N | Перейти к следующему окну |
-| Ctrl+B, P | Перейти к предыдущему окну |
-| Ctrl+B, [ | Войти в режим прокрутки (стрелки / PgUp / PgDn) |
-| Q | Выйти из режима прокрутки |
+| `tmux new -s name` | Создать именованный сеанс |
+| `tmux attach -t name` | Подключиться к сеансу |
+| `tmux ls` | Список сеансов |
+| `tmux kill-session -t name` | Завершить сеанс |
+| Ctrl+B, D | Отключиться (сеанс продолжает работать) |
+| Ctrl+B, C / N / P | Новое / следующее / предыдущее окно |
+| Ctrl+B, [ | Режим прокрутки (Q для выхода) |

@@ -1,33 +1,28 @@
 # <a name="screen-reader-support"></a>Suporte a leitores de tela (experimental)
 
-O suporte a leitores de tela é **experimental** e abrange os fluxos principais do editor. A compatibilidade pode variar conforme o dispositivo, o sistema operacional e o leitor; alguns controles e recursos avançados ainda podem precisar de melhorias.
+O suporte a leitores de tela é **experimental**. Ele cobre os principais fluxos de edição, e os resultados variam conforme o dispositivo, o sistema operacional e o leitor de tela.
 
-## <a name="screen-reader-activation"></a>Ativar a edição com leitor de tela
+## <a name="screen-reader-activation"></a>Ativar
 
-Ative o leitor de tela nas configurações de acessibilidade do dispositivo. Nas versões móveis que informam seu estado, o Spck apresenta automaticamente o documento ativo em um campo de texto acessível. Não há uma configuração separada no editor para ativar esse modo.
+Ative o leitor de tela do seu dispositivo (TalkBack ou VoiceOver). Nos apps para Android e iOS, o Spck percebe e troca o arquivo aberto por um campo de texto acessível. Não há nenhuma configuração a mudar no Spck.
 
-O campo disponibiliza o conteúdo e o nome do arquivo para leitura, seleção e edição. As alterações usam o salvamento automático normal; a seleção permanece sincronizada e desfazer e refazer continuam disponíveis. Ao trocar de arquivo, o conteúdo e o nome são atualizados; documentos somente leitura permanecem assim. Desativar o leitor restaura o editor habitual nas versões compatíveis.
+Nesse modo, você pode ler, selecionar e editar texto normalmente. O salvamento automático, desfazer e refazer continuam funcionando, e arquivos somente leitura continuam somente leitura. Desative o leitor de tela para voltar ao editor normal.
 
-## <a name="screen-reader-navigation"></a>Navegação e controles
+## <a name="screen-reader-navigation"></a>O que funciona
 
-Os fluxos compatíveis incluem:
+- Botões, abas, abas de arquivo, pesquisa e ações do Git têm rótulos no idioma do app.
+- As linhas de arquivos e projetos podem ser abertas com o leitor de tela ou com um teclado. As pastas anunciam se estão expandidas.
+- As letras de status do Git são lidas junto com os nomes dos arquivos, então você não depende das cores.
+- As configurações anunciam seus rótulos e estados. Os formulários anunciam erros.
+- As caixas de diálogo mantêm o foco dentro delas enquanto estão abertas e o devolvem ao fechar.
 
-- Rótulos no idioma da interface para botões com ícones, abas de navegação e arquivos, controles de pesquisa e ações de controle de versão.
-- Linhas de arquivos e projetos que podem ser ativadas pelo leitor ou teclado. As pastas informam seu estado expandido; no teclado físico, use as setas direita e esquerda para expandir e recolher.
-- Abas que indicam o arquivo ativo e letras de status Git que complementam as cores dos nomes de arquivos.
-- Configurações associadas a seus rótulos e estados e campos de formulário que disponibilizam erros de validação.
-- Diálogos nomeados que mantêm o foco do teclado dentro enquanto estão abertos e o devolvem ao controle de origem ao fechar. Os menus de ações recebem o foco ao abrir e o devolvem ao fechar com Escape.
+**Com um teclado físico:** **Tab** passa de um controle para outro, **Enter** ou **Espaço** ativa, **Esc** fecha menus, e **←** / **→** recolhem e expandem pastas.
 
-No teclado físico, use **Tab** para percorrer os controles, **Enter** ou **Espaço** para ativar botões e **Escape** para fechar menus de ações. Você também pode usar os gestos habituais de navegação e ativação do leitor de tela.
+## <a name="screen-reader-limitations"></a>Limitações
 
-## <a name="screen-reader-limitations"></a>Limitações atuais
+- O campo de texto acessível só é ativado nos apps para Android e iOS. O navegador e o editor incorporado não trocam automaticamente.
+- Recursos avançados de edição e algumas outras telas podem não funcionar bem com todos os leitores de tela.
 
-- A edição acessível depende de o aplicativo móvel informar que o leitor está ativado. O navegador e o editor incorporado não ativam esse modo automaticamente.
-- O suporte cobre atualmente os fluxos principais acima. Interações avançadas e outros recursos podem funcionar de maneira diferente conforme o leitor.
-- O comportamento pode variar entre versões do aplicativo, sistemas e dispositivos. Relate controles inacessíveis ou impossíveis de ativar, mudanças inesperadas de foco e problemas de leitura ou edição.
+## <a name="screen-reader-feedback"></a>Enviar feedback
 
-Consulte [Atalhos de teclado](./editor#keyboard-shortcuts) para comandos de edição e [Suporte e limitações do Git](./git-support#git-limitations) para as diferenças entre Git móvel, no navegador e remoto.
-
-## <a name="screen-reader-feedback"></a>Feedback
-
-[Envie feedback para support@spck.io](mailto:support@spck.io) se um controle estiver sem nome, o foco for perdido ou a leitura ou edição não funcionar como esperado. Inclua a versão do Spck, o dispositivo e sistema operacional, o leitor de tela e os passos para reproduzir o problema.
+Se um controle não tiver rótulo, o foco se perder ou a leitura ou a edição não funcionar, envie um e-mail para [support@spck.io](mailto:support@spck.io). Inclua a versão do app, o dispositivo, a versão do sistema, o leitor de tela e os passos para reproduzir o problema.

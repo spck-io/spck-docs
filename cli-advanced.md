@@ -1,221 +1,68 @@
 # <a name="cli-advanced-usage"></a>CLI Advanced Usage
 
-## <a name="cli-commands"></a>CLI Commands
+<a name="cli-commands"></a>For all commands and dashboard keys, see the [CLI Reference](./cli#commands).
 
-### Basic Commands
+## <a name="advanced-usage"></a>Multiple projects
 
-```bash
-# Start the CLI
-spck
-
-# Run setup wizard
-spck --setup
-
-# Show account information
-spck --account
-
-# Logout and clear credentials
-spck --logout
-
-# Show help
-spck --help
-
-# Show version
-spck --version
-```
-
-### Advanced Options
+Run one CLI per project, each in its own terminal. Each keeps its own config and connection, and each uses one of your plan's [CLI slots](./cli#connection-limits).
 
 ```bash
-# Use custom configuration file
-spck --config /path/to/config.json
-spck -c /path/to/config.json
-
-# Override root directory
-spck --root /path/to/project
-spck -r /path/to/project
-
-# Override relay server (e.g., use a specific region)
-spck --server cli-eu-1.spck.io
-spck -s cli-na-1.spck.io
+cd ~/projects/app && spck     # terminal 1
+cd ~/projects/api && spck     # terminal 2
 ```
 
-### Dashboard
+Both appear in Spck Editor's **Projects** panel. This is also how you [copy files between folders](./cli-file-transfer).
 
-In an interactive terminal, the CLI opens a full-screen dashboard. New projects show the QR code until the first successful editor connection; later launches open the main view. It shows connected editors, ping, Relay/Fast Lane status, and available tools. Piped and service runs print plain logs instead.
+## <a name="custom-config"></a>Custom config files
 
-| View | Keys |
-|------|------|
-| Main | `l` logs, `c` connection QR code, `m` manage terminals, `q` `q` quit |
-| Settings (main view) | `t` terminal, `b` browser proxy, `a` AI agents, `s` language server, `u` user verification, `f` Fast Lane, `w` keep computer awake, `p` compact shell prompt, `i` require PIN to connect |
-| Logs | `↑` `↓` / `j` `k` scroll, `PgUp` `PgDn` page, `←` `→` pan long lines, `g` `G` first / last line, `Esc` back |
-| Terminals | `↑` `↓` / `j` `k` select, `x` `x` kill (or remove an exited terminal), `Esc` back |
-| QR code | `c` / `Esc` back |
-
-`Ctrl+L` redraws the screen and `Ctrl+C` quits from any view. Pressing `Ctrl+C` again while the CLI is disconnecting exits immediately.
-
-## <a name="ai-coding-agents"></a>AI Coding Agents (ACP)
-
-The Spck CLI bridges Spck Editor's AI Chat to a locally installed AI coding agent — **Claude Code**, **Codex**, or **Gemini CLI** — over the [Agent Client Protocol (ACP)](https://agentclientprotocol.com/). The model runs on your machine with your own subscription, edits real files on disk, and forwards permission prompts to your phone.
-
-![Local AI mode in Spck Editor's AI Chat driving Claude Code from a phone](https://docs.spck.io/assets/gifs/acp-ai.gif)
-
-→ **[AI Coding Agents on Mobile (ACP)](./cli-acp)** — the full guide: supported agents, installation, billing & rate limits (including Anthropic's separate third-party Claude Code quota), configuration, FAQ, and troubleshooting.
-
-> 💡 **Tip**: Use **tmux** to keep AI agent sessions running even after you disconnect. Start a tmux session on your desktop (`tmux new -s code`), launch the agent, then reattach from the Spck CLI terminal on your phone (`tmux attach -t code`). Works for both raw shell agents and ACP-mode agents. See [Using Tmux](./tmux) for a full guide including persistent remote server setup.
-
-## <a name="advanced-usage"></a>Advanced Usage
-
-### Multiple Projects
-
-Run separate CLI instances for different projects simultaneously:
+Keep separate configs for different setups and pick one with `-c`:
 
 ```bash
-# Terminal 1: Project A
-cd /path/to/projectA
-spck
-
-# Terminal 2: Project B
-cd /path/to/projectB
-spck
+spck -c ~/configs/dev.json
+spck -c ~/configs/server.json
 ```
 
-Each project maintains its own configuration and connection.
-
-> 💡 **Tip**: You can also use multiple CLI instances to transfer files between your desktop and phone. See [File Transfer Between Mobile and Desktop](./cli-file-transfer) for a step-by-step guide.
-
-### Custom Configuration Files
-
-Create specialized configs for different scenarios:
-
-```bash
-# Development config
-spck --config ~/configs/dev-config.json
-
-# Production config (read-only, no terminal)
-spck --config ~/configs/prod-config.json
-```
-
-### Environment-Specific Setup
-
-**Local Development:**
+For example, on an internet-facing server you might turn off terminals and turn on [user verification](./cli-config#user-authentication):
 
 ```json
 {
-  "security": {
-    "userAuthenticationEnabled": false
-  },
-  "terminal": {
-    "enabled": true
-  }
+  "security": { "userAuthenticationEnabled": true },
+  "terminal": { "enabled": false }
 }
 ```
 
-**Production Server:**
+## <a name="high-cpu"></a>Reduce CPU use
 
-```json
-{
-  "security": {
-    "userAuthenticationEnabled": true
-  },
-  "terminal": {
-    "enabled": false
-  }
-}
-```
-
-### High CPU Usage
-
-Reduce file watching by adding more ignore patterns:
+If the CLI uses a lot of CPU, it's usually watching too many files. Add generated folders to `watchIgnorePatterns`:
 
 ```json
 {
   "filesystem": {
     "watchIgnorePatterns": [
-      "**/.git/**",
-      "**/.spck-editor/**",
-      "**/node_modules/**",
-      "**/dist/**",
-      "**/build/**",
-      "**/.next/**",
-      "**/coverage/**",
-      "**/.cache/**"
+      "**/.git/**", "**/.spck-editor/**", "**/node_modules/**",
+      "**/dist/**", "**/build/**", "**/.next/**", "**/coverage/**", "**/.cache/**"
     ]
   }
 }
 ```
 
-Limit concurrent terminals:
+You can also lower `terminal.maxTerminals`.
 
-```json
-{
-  "terminal": {
-    "maxTerminals": 5
-  }
-}
-```
+## <a name="mobile-prompt"></a>Short shell prompt
 
-## <a name="mobile-prompt"></a>Reducing the Shell Prompt for Mobile
+Long prompts wrap on a phone screen. The CLI already uses a [compact prompt](./cli-config#compact-prompt) (`folder $`) in Bash, Zsh, Fish, and PowerShell. For other shells, or a prompt of your own, set it yourself:
 
-Spck CLI now enables a compact prompt by default for Bash, Zsh and Fish: `folder $`, or `folder #` for root, with `~` for home. Press **`p`** in the dashboard or set **`terminal.compactPrompt`** to toggle it for new terminals. Your shell configuration files are not changed. See [Compact prompt](./cli-config#compact-prompt).
+| Shell | Add this | Apply with |
+| --- | --- | --- |
+| Bash (`~/.bashrc`) | `export PS1='\$ '` | `source ~/.bashrc` |
+| Zsh (`~/.zshrc`) | `PROMPT='$ '` | `source ~/.zshrc` |
+| PowerShell (`$PROFILE`) | `function prompt { "$ " }` | `. $PROFILE` |
+| Command Prompt | `PROMPT $$` | Current session only. To keep it, add a `PROMPT` environment variable with the value `$$`. |
 
-For other shells, or if you disable the built-in compact prompt and want your own format, use the manual examples below.
+If you set your own prompt, turn off the built-in one with `p` in the dashboard.
 
-### Bash
+## <a name="ai-coding-agents"></a>AI agents and long sessions
 
-Add the following to `~/.bashrc`:
-
-```bash
-export PS1='\$ '
-```
-
-Apply without restarting the shell:
-
-```bash
-source ~/.bashrc
-```
-
-### Zsh
-
-Add the following to `~/.zshrc`:
-
-```zsh
-PROMPT='$ '
-```
-
-Apply without restarting the shell:
-
-```zsh
-source ~/.zshrc
-```
-
-### PowerShell (Windows)
-
-Create your profile file if it doesn't exist yet, then open it:
-
-```powershell
-New-Item -Path $PROFILE -Type File -Force
-notepad $PROFILE
-```
-
-Add the following to the profile:
-
-```powershell
-function prompt { "$ " }
-```
-
-Apply without restarting the shell:
-
-```powershell
-. $PROFILE
-```
-
-### Command Prompt (Windows)
-
-Set a minimal prompt for the current session:
-
-```cmd
-PROMPT $$
-```
-
-To make this permanent, add `PROMPT` as a **User** or **System** environment variable with the value `$$` via **Control Panel → System → Advanced System Settings → Environment Variables**.
+- [AI Coding Agents (ACP)](./cli-acp): run Claude Code, Codex, or Gemini CLI from Spck Editor's AI Chat.
+- [Using Tmux](./tmux): keep the CLI and agents running after you disconnect.
+- [Claude Skill: Linux Service](./claude-skill): start the CLI automatically on boot.

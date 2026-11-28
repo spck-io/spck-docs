@@ -1,14 +1,12 @@
 # <a name="cli-configuration"></a>Konfigurasi CLI
 
-## <a name="configuration"></a>Konfigurasi
+<a name="configuration"></a>
 
-### Lokasi File Konfigurasi
+Pengaturan setiap proyek disimpan di `.spck-editor/config/spck-cli.config.json`. Folder `config` itu adalah tautan ke `~/.spck-editor/projects/<project-id>/`, sehingga rahasia tetap berada di luar proyek Anda.
 
-Konfigurasi disimpan di `.spck-editor/config/spck-cli.config.json` di direktori proyek Anda.
+Sebagian besar sakelar juga dapat diubah dari [dasbor](./cli#dashboard) tanpa mengedit file.
 
-**Penting**: `.spck-editor/config` adalah **symlink** ke `~/.spck-editor/projects/{project_id}/`, yang menjaga rahasia di luar direktori proyek Anda.
-
-### Konfigurasi Default
+## <a name="default-config"></a>Konfigurasi default
 
 ```json
 {
@@ -18,7 +16,7 @@ Konfigurasi disimpan di `.spck-editor/config/spck-cli.config.json` di direktori 
   "terminal": {
     "enabled": true,
     "compactPrompt": true,
-    "maxBufferedLines": 10000,
+    "maxBufferedLines": 5000,
     "maxTerminals": 10
   },
   "security": {
@@ -37,193 +35,83 @@ Konfigurasi disimpan di `.spck-editor/config/spck-cli.config.json` di direktori 
       "**/build/**"
     ]
   },
-  "browserProxy": {
-    "enabled": true
-  },
-  "acp": {
-    "enabled": true
-  },
-  "fastLane": {
-    "enabled": true
-  }
+  "browserProxy": { "enabled": true },
+  "acp": { "enabled": true }
 }
 ```
 
-### Pengaturan Browser Proxy
+Opsi yang tidak ada di file memakai nilai default-nya.
 
-- **`browserProxy.enabled`** (boolean): Aktifkan/nonaktifkan fitur browser proxy
-  - Default: `true`
-  - Setel ke `false` untuk mencegah aplikasi mobile membuka sesi browser proxy melalui CLI
+## <a name="options"></a>Opsi
 
-### Pengaturan ACP (Agen AI Lokal)
+### <a name="terminal"></a>Terminal
 
-- **`acp.enabled`** (boolean): Aktifkan/nonaktifkan integrasi ACP (agen pengkodean AI lokal)
-  - Default: `true`
-  - Mengontrol apakah Spck Editor dapat menggerakkan agen pengkodean AI yang terpasang secara lokal (Claude Code, Codex, Gemini CLI) di host ini melalui [Agent Client Protocol](https://agentclientprotocol.com/)
-  - Saat `false`, `acp.capabilities` merespons dengan `{ available: false, agents: [] }`, pemilih transport agen lokal di editor disembunyikan, dan jalur cloud (SSE) digunakan sebagai gantinya
-  - Agen memiliki akses tidak langsung ke shell dan sistem berkas, jadi nonaktifkan opsi ini per proyek jika Anda tidak menginginkan permukaan tersebut
-  - **Kompatibel ke belakang**: konfigurasi yang dibuat sebelum opsi ini ditambahkan dimuat dengan `acp: { enabled: true }` yang diisi otomatis dan disimpan ulang
+| Opsi | Default | Deskripsi |
+| --- | --- | --- |
+| `terminal.enabled` | `true` | Mengizinkan terminal. Tombol: `t`. |
+| <a name="compact-prompt"></a>`terminal.compactPrompt` | `true` | Prompt pendek di Bash, Zsh, Fish, dan PowerShell: `folder $`, atau `folder #` sebagai root. File konfigurasi shell Anda tidak diubah. Berlaku untuk terminal baru. Tombol: `p`. |
+| `terminal.maxBufferedLines` | `5000` | Riwayat gulir yang disimpan per terminal. |
+| `terminal.maxTerminals` | `10` | Jumlah terminal yang terbuka sekaligus. |
 
-> 💡 **Lihat Juga**: [Agen AI Coding di Mobile (ACP)](./cli-acp) untuk panduan lengkap tentang agen yang didukung (Claude Code, Codex, Gemini CLI), autentikasi, dan **penagihan** — termasuk bucket rate-limit terpisah yang diterapkan Anthropic pada Claude Code ketika dijalankan oleh alat pihak ketiga seperti Spck Editor.
+### <a name="files"></a>File
 
-### <a name="fast-lane-settings"></a>Pengaturan Fast Lane
+| Opsi | Default | Deskripsi |
+| --- | --- | --- |
+| `filesystem.maxFileSize` | `"10MB"` | Ukuran file terbesar yang dapat dibaca atau ditulis editor, misalnya `"50MB"`. |
+| `filesystem.watchIgnorePatterns` | Folder build dan dependensi | Path yang tidak dipantau perubahannya. Tambahkan lebih banyak untuk mengurangi pemakaian CPU. |
+| `filesystem.followLinksOutsideRoot` | `false` | Mengizinkan symlink dan junction yang mengarah ke luar folder root. |
 
-- **`fastLane.enabled`** (boolean): Izinkan editor terhubung langsung ke CLI ini melalui WebRTC ([Fast Lane](./cli#fast-lane), akun Supporter dan Gold)
-  - Default: `true` (konfigurasi tanpa entri `fastLane` dianggap aktif)
-  - Setel ke `false` di jaringan yang tidak mengizinkan lalu lintas peer-to-peer; editor akan terhubung melalui relay
-  - Dapat juga diaktifkan atau dinonaktifkan dari dasbor CLI dengan tombol **`f`**
-  - Memerlukan restart CLI agar berlaku
+### <a name="features"></a>Fitur
 
-### Pengaturan Terminal
+| Opsi | Default | Deskripsi |
+| --- | --- | --- |
+| `browserProxy.enabled` | `true` | Mengizinkan editor mempratinjau server yang berjalan di komputer ini. Tombol: `b`. |
+| <a name="acp-settings"></a>`acp.enabled` | `true` | Mengizinkan editor menjalankan [agen AI](./cli-acp) lokal di komputer ini. Agen dapat menjalankan perintah dan mengedit file. Tombol: `a`. |
+| `languageServer.enabled` | `true` | Server bahasa TypeScript dan Python jarak jauh. Tombol: `s`, atau `--no-language-server`. Mulai ulang untuk menerapkan. |
+| <a name="fast-lane-settings"></a>`fastLane.enabled` | `true` | Mengizinkan koneksi langsung [Jalur Cepat](./cli#fast-lane). Matikan di jaringan yang memblokir lalu lintas peer-to-peer. Tombol: `f`. Mulai ulang untuk menerapkan. |
 
-- **`terminal.enabled`** (boolean): Aktifkan/nonaktifkan akses terminal
-  - Default: `true`
-  - Setel ke `false` untuk mengurangi risiko akses tidak sah ke terminal Anda
+### <a name="security-options"></a>Keamanan
 
-<a name="compact-prompt"></a>
+| Opsi | Default | Deskripsi |
+| --- | --- | --- |
+| <a name="connection-pin"></a>`security.requirePin` | `false` | Meminta PIN saat editor terhubung. Tombol: `i`. |
+| `security.userAuthenticationEnabled` | `false` | Juga memverifikasi akun Spck milik editor. Tidak didukung oleh Lite. Tombol: `u`. Lihat [di bawah](#user-authentication). |
 
-- **`terminal.compactPrompt`** (boolean): Prompt ringkas Bash, Zsh, dan Fish (`folder $`, atau `folder #` untuk root; `~` untuk home). Default: `true`, termasuk konfigurasi lama tanpa kunci ini. Tekan **`p`** di dasbor; perubahan berlaku untuk terminal baru. Atur `false` untuk prompt biasa. File konfigurasi shell tidak diubah.
+## <a name="pin"></a>PIN koneksi
 
-- **`terminal.maxBufferedLines`** (number): Buffer scrollback maksimum
-  - Default: `10000`
-  - Memengaruhi penggunaan memori (~1MB per 10k baris)
+Tekan `i` di dasbor, lalu masukkan dan konfirmasi PIN 4–6 digit. Editor kemudian menampilkan papan angka sebelum dapat mengakses file, Git, terminal, pratinjau, atau agen.
 
-- **`terminal.maxTerminals`** (number): Jumlah sesi terminal bersamaan maksimum
-  - Default: `10`
-  - Setiap terminal menggunakan ~5-10MB memori
-
-### Pengaturan Filesystem
-
-- **`filesystem.maxFileSize`** (string): Ukuran file maksimum untuk baca/tulis
-  - Default: `"10MB"`
-  - Menerima: `"5MB"`, `"50MB"`, dll.
-
-- **`filesystem.watchIgnorePatterns`** (string[]): Pola yang dikecualikan dari pemantauan file
-  - Default: Mengabaikan output build dan dependensi
-  - Meningkatkan performa dengan menghindari ribuan file yang dihasilkan
-
-### Pengaturan Keamanan
-
-<a name="connection-pin"></a>
-
-- **`security.requirePin`** (boolean): Wajibkan PIN koneksi 4–6 digit. Default: `false`. Tekan **`i`** di dasbor, pilih dan konfirmasi PIN. Aplikasi memintanya sebelum akses diberikan dan tidak pernah menyimpannya. QR tidak berisi PIN; `security.pin` menyimpan verifikator dengan salt. Lima kesalahan memicu jeda 60 detik yang dibagi lintas perangkat dan koneksi ulang. Berlaku untuk koneksi baru dan koneksi ulang; koneksi aktif tetap terbuka. Matikan untuk menonaktifkan; aktifkan lagi untuk memilih PIN baru.
-
-- **`security.userAuthenticationEnabled`** (boolean): Aktifkan autentikasi pengguna Firebase
-  - Default: `false`
-  - Saat `false`: Latensi lebih rendah, kompatibel dengan Lite, tetap dilindungi oleh penandatanganan rahasia
-  - Saat `true`: Lapisan keamanan ekstra, verifikasi identitas pengguna, menambahkan latensi awal 2-20 detik
-  - **Semua permintaan selalu ditandatangani secara kriptografis terlepas dari pengaturan ini**
+- PIN tidak disimpan di ponsel dan tidak dimasukkan ke kode QR. Konfigurasi hanya menyimpan hash dengan salt.
+- Lima kali salah akan mengunci input selama 60 detik, di semua perangkat.
+- PIN berlaku untuk koneksi baru dan koneksi ulang. Editor yang sudah terhubung tetap terhubung.
+- Tekan `i` lagi untuk mematikannya. Menyalakannya kembali akan meminta PIN baru.
 
 ## <a name="security"></a>Keamanan
 
-### Koneksi Terenkripsi
+- **Terenkripsi:** lalu lintas relay memakai TLS (WSS/HTTPS). [Jalur Cepat](./cli#fast-lane) memakai enkripsi WebRTC (DTLS).
+- **Ditandatangani:** setiap permintaan ditandatangani dengan rahasia yang dibuat di komputer Anda. Rahasia ini tidak pernah dikirim lewat internet. Jangan memindai kode QR dengan aplikasi pihak ketiga.
 
-Semua komunikasi menggunakan:
+**Praktik yang baik:**
 
-- **WSS (WebSocket Secure)**: Enkripsi TLS/SSL
-- **HTTPS**: Handshake awal yang terenkripsi
+1. Simpan `.spck-editor/` di `.gitignore`. Penyiapan menawarkan untuk menambahkannya.
+2. Sajikan hanya folder yang Anda perlukan: `spck --root /path/to/project`, bukan folder home Anda.
+3. Matikan yang tidak Anda pakai: `terminal`, `browserProxy`, atau `acp`.
+4. Di komputer bersama, jalankan `spck --logout` setelah selesai.
 
-### Enkripsi Fast Lane
+## <a name="user-authentication"></a>Verifikasi pengguna
 
-Saat [Fast Lane](./cli#fast-lane) aktif, data dikirim melalui koneksi WebRTC langsung yang dienkripsi dengan DTLS. Bukti autentikasi CLI terikat pada sesi DTLS tersebut, sehingga koneksi tidak dapat dibajak atau diputar ulang di kanal yang berbeda.
+Permintaan selalu ditandatangani. Verifikasi pengguna menambahkan pemeriksaan kedua: editor harus membuktikan bahwa ia login ke akun Spck Anda.
 
-### Penandatanganan Permintaan
+| | Mati (default) | Aktif |
+| --- | --- | --- |
+| Perlindungan | Permintaan bertanda tangan | Permintaan bertanda tangan + pemeriksaan akun |
+| Koneksi pertama | Cepat | 2–20 detik lebih lambat |
+| Spck Editor Lite | Berfungsi | **Tidak dapat terhubung** |
+| Perlu internet untuk memperbarui token | Tidak | Ya |
 
-Setiap permintaan ditandatangani secara kriptografis:
-
-- Kunci rahasia dihasilkan secara lokal, tidak pernah dikirimkan melalui internet
-- Disarankan untuk tidak menggunakan pemindai QR pihak ketiga yang mungkin mengekspos kunci rahasia Anda
-
-### Praktik Terbaik
-
-1. **Lindungi kredensial**:
-
-   ```bash
-   # Add to .gitignore (automatic during setup)
-   echo ".spck-editor/" >> .gitignore
-   ```
-
-2. **Logout di mesin bersama**:
-
-   ```bash
-   spck --logout
-   ```
-
-3. **Batasi direktori yang diekspos**:
-
-   ```bash
-   # Instead of entire home directory
-   spck --root /path/to/specific/project
-   ```
-
-4. **Nonaktifkan terminal jika tidak diperlukan**:
-
-   ```json
-   {
-     "terminal": {
-       "enabled": false
-     }
-   }
-   ```
-
-5. **Nonaktifkan browser proxy jika tidak diperlukan**:
-   ```json
-   {
-     "browserProxy": {
-       "enabled": false
-     }
-   }
-   ```
-
-6. **Nonaktifkan ACP (agen AI lokal) jika tidak diperlukan**:
-   ```json
-   {
-     "acp": {
-       "enabled": false
-     }
-   }
-   ```
-
-## <a name="user-authentication"></a>Autentikasi Pengguna
-
-Lite mendukung pengeditan proyek di komputer desktop atau VM publik melalui Spck CLI. Proyek Jarak Jauh memerlukan **akun Spck dan langganan Spck aktif**, terpisah dari pembelian satu kali Lite. Langganan membantu menanggung biaya berkelanjutan untuk hosting, pengoperasian, dan pemeliharaan server Spck. Alat pengeditan lokal dan Git yang disertakan tetap dapat digunakan tanpa langganan. Pengaturan CLI opsional `userAuthenticationEnabled` tidak menghapus persyaratan akun dan langganan ini.
-
-Spck CLI mendukung autentikasi pengguna Firebase opsional sebagai lapisan keamanan kedua di atas penandatanganan permintaan yang selalu aktif.
-
-### Cara Kerjanya
-
-Saat diaktifkan, CLI mengharuskan Anda masuk dengan akun Spck Editor Anda. Koneksi diautentikasi menggunakan token ID Firebase yang kedaluwarsa setiap jam dan diperbarui secara otomatis menggunakan token refresh aman yang disimpan di `~/.spck-editor/.credentials.json`.
-
-### Mengaktifkan Autentikasi Pengguna
+Aktifkan jika CLI berjalan di server yang terhubung ke internet dan Anda tidak memakai Lite:
 
 ```json
-{
-  "security": {
-    "userAuthenticationEnabled": true
-  }
-}
+{ "security": { "userAuthenticationEnabled": true } }
 ```
 
-### Pertukaran
-
-|                       | Dinonaktifkan (default)        | Diaktifkan                              |
-| --------------------- | ------------------------------ | --------------------------------------- |
-| **Perlindungan**      | Kunci penandatanganan rahasia  | + Verifikasi identitas Firebase         |
-| **Latensi awal**      | Tidak ada overhead autentikasi | Menambahkan 2–20 detik saat pertama kali terhubung |
-| **Spck Editor Lite**  | ✅ Didukung                   | ❌ Tidak didukung                       |
-| **Penggunaan offline**| Bekerja tanpa internet         | Memerlukan internet untuk pembaruan token |
-
-### Kapan Mengaktifkan
-
-**Tetap dinonaktifkan (default) ketika:**
-
-- Menggunakan **Spck Editor Lite** — Login Firebase tidak didukung di Lite; menyetel ini ke `true` akan mencegah pengguna Lite terhubung
-- Bekerja di jaringan lokal atau lingkungan tepercaya di mana kunci penandatanganan rahasia sudah cukup
-- Meminimalkan latensi koneksi adalah prioritas
-
-**Aktifkan ketika:**
-
-- CLI diekspos pada server yang dapat diakses melalui internet
-- Anda menginginkan verifikasi identitas pengguna sebagai lapisan kontrol akses tambahan di luar kunci penandatanganan
-
-> ⚠️ **Spck Editor Lite tidak mendukung autentikasi Firebase.** Jika `userAuthenticationEnabled` disetel ke `true`, Spck Editor Lite tidak dapat terhubung. Pertahankan pengaturan ini di `false` saat menggunakan Lite.

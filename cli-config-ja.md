@@ -1,14 +1,12 @@
 # <a name="cli-configuration"></a>CLI 設定
 
-## <a name="configuration"></a>設定
+<a name="configuration"></a>
 
-### 設定ファイルの場所
+各プロジェクトの設定は `.spck-editor/config/spck-cli.config.json` にあります。この `config` フォルダーは `~/.spck-editor/projects/<project-id>/` へのリンクなので、シークレットはプロジェクトの外に保存されます。
 
-設定はプロジェクトディレクトリ内の `.spck-editor/config/spck-cli.config.json` に保存されます。
+ほとんどのスイッチは、ファイルを編集しなくても[ダッシュボード](./cli#dashboard)から切り替えられます。
 
-**重要**: `.spck-editor/config` は `~/.spck-editor/projects/{project_id}/` への**シンボリックリンク**であり、シークレットをプロジェクトディレクトリの外に保持します。
-
-### デフォルト設定
+## <a name="default-config"></a>デフォルトの設定
 
 ```json
 {
@@ -18,7 +16,7 @@
   "terminal": {
     "enabled": true,
     "compactPrompt": true,
-    "maxBufferedLines": 10000,
+    "maxBufferedLines": 5000,
     "maxTerminals": 10
   },
   "security": {
@@ -37,193 +35,83 @@
       "**/build/**"
     ]
   },
-  "browserProxy": {
-    "enabled": true
-  },
-  "acp": {
-    "enabled": true
-  },
-  "fastLane": {
-    "enabled": true
-  }
+  "browserProxy": { "enabled": true },
+  "acp": { "enabled": true }
 }
 ```
 
-### ブラウザプロキシ設定
+ファイルに書かれていないオプションには、デフォルト値が使われます。
 
-- **`browserProxy.enabled`** (boolean): ブラウザプロキシ機能の有効/無効
-  - デフォルト: `true`
-  - `false` に設定すると、モバイルアプリが CLI 経由でブラウザプロキシセッションを開くのを防止
+## <a name="options"></a>オプション
 
-### ACP 設定（ローカル AI エージェント）
+### <a name="terminal"></a>ターミナル
 
-- **`acp.enabled`** (boolean): ACP（ローカル AI コーディングエージェント）統合の有効/無効
-  - デフォルト: `true`
-  - Spck Editor がこのホスト上にローカルインストールされた AI コーディングエージェント（Claude Code、Codex、Gemini CLI）を [Agent Client Protocol](https://agentclientprotocol.com/) 経由で制御できるかどうかを制御します
-  - `false` の場合、`acp.capabilities` は `{ available: false, agents: [] }` を返し、エディタのローカルエージェント切り替えは非表示になり、代わりにクラウド経路（SSE）が使用されます
-  - エージェントは間接的にシェルとファイルシステムにアクセスできるため、その攻撃面を望まない場合はプロジェクトごとにこのオプションを無効化してください
-  - **下位互換性**: このオプションが追加される前に作成された設定は、`acp: { enabled: true }` が自動的に埋め込まれた状態で読み込まれ、再保存されます
+| オプション | デフォルト | 説明 |
+| --- | --- | --- |
+| `terminal.enabled` | `true` | ターミナルを許可します。キー：`t`。 |
+| <a name="compact-prompt"></a>`terminal.compactPrompt` | `true` | Bash、Zsh、Fish、PowerShell で短いプロンプトを使います：`folder $`（root では `folder #`）。シェルの設定ファイルは変更しません。新しいターミナルに適用されます。キー：`p`。 |
+| `terminal.maxBufferedLines` | `5000` | ターミナルごとに保持するスクロールバックの行数。 |
+| `terminal.maxTerminals` | `10` | 同時に開けるターミナルの数。 |
 
-> 💡 **関連項目**: サポートされているエージェント（Claude Code、Codex、Gemini CLI）、認証、**課金**の完全なガイドについては [モバイルでの AI コーディングエージェント (ACP)](./cli-acp) を参照してください — Spck Editor のようなサードパーティツールから Claude Code を駆動した場合に Anthropic が適用する個別のレート制限バケットを含みます。
+### <a name="files"></a>ファイル
 
-### <a name="fast-lane-settings"></a>Fast Lane 設定
+| オプション | デフォルト | 説明 |
+| --- | --- | --- |
+| `filesystem.maxFileSize` | `"10MB"` | エディターが読み書きできる最大のファイルサイズ（例：`"50MB"`）。 |
+| `filesystem.watchIgnorePatterns` | ビルドと依存関係のフォルダー | 変更を監視しないパス。追加すると CPU 使用率を抑えられます。 |
+| `filesystem.followLinksOutsideRoot` | `false` | ルートフォルダーの外を指すシンボリックリンクやジャンクションを許可します。 |
 
-- **`fastLane.enabled`** (boolean): エディタが WebRTC 経由でこの CLI に直接接続することを許可（[Fast Lane](./cli#fast-lane)、Supporter および Gold アカウント）
-  - デフォルト: `true`（`fastLane` エントリのない設定は有効として扱われます）
-  - ピアツーピア通信が許可されていないネットワークでは `false` に設定すると、エディタはリレー経由で接続します
-  - CLI ダッシュボードの **`f`** キーでも切り替え可能
-  - 反映には CLI の再起動が必要
+### <a name="features"></a>機能
 
-### ターミナル設定
+| オプション | デフォルト | 説明 |
+| --- | --- | --- |
+| `browserProxy.enabled` | `true` | このコンピューターで動いているサーバーを、エディターでプレビューできるようにします。キー：`b`。 |
+| <a name="acp-settings"></a>`acp.enabled` | `true` | このコンピューターで、エディターがローカルの [AI エージェント](./cli-acp)を実行できるようにします。エージェントはコマンドの実行やファイルの編集ができます。キー：`a`。 |
+| `languageServer.enabled` | `true` | リモートの TypeScript と Python の言語サーバー。キー：`s`、または `--no-language-server`。適用するには再起動します。 |
+| <a name="fast-lane-settings"></a>`fastLane.enabled` | `true` | [ファストレーン](./cli#fast-lane)による直接接続を許可します。ピアツーピア通信をブロックするネットワークではオフにしてください。キー：`f`。適用するには再起動します。 |
 
-- **`terminal.enabled`** (boolean): ターミナルアクセスの有効/無効
-  - デフォルト: `true`
-  - `false` に設定すると、ターミナルへの不正アクセスのリスクを軽減
+### <a name="security-options"></a>セキュリティ
 
-<a name="compact-prompt"></a>
+| オプション | デフォルト | 説明 |
+| --- | --- | --- |
+| <a name="connection-pin"></a>`security.requirePin` | `false` | エディターの接続時に PIN を要求します。キー：`i`。 |
+| `security.userAuthenticationEnabled` | `false` | エディターの Spck アカウントも確認します。Lite は対応していません。キー：`u`。[下記](#user-authentication)をご覧ください。 |
 
-- **`terminal.compactPrompt`** (boolean): Bash、Zsh、Fish 用の短いプロンプト（`folder $`、root は `folder #`、ホームは `~`）。既定値は `true` で、項目のない古い設定にも適用されます。ダッシュボードの **`p`** で切り替えでき、新しいターミナルに反映されます。`false` で通常のプロンプトに戻せます。シェルの設定ファイルは変更しません。
+## <a name="pin"></a>接続 PIN
 
-- **`terminal.maxBufferedLines`** (number): 最大スクロールバックバッファ
-  - デフォルト: `10000`
-  - メモリ使用量に影響（10,000行あたり約 1MB）
+ダッシュボードで `i` を押し、4〜6 桁の PIN を入力して確認します。以降、エディターはファイル、Git、ターミナル、プレビュー、エージェントにアクセスする前にキーパッドを表示します。
 
-- **`terminal.maxTerminals`** (number): 最大同時ターミナルセッション数
-  - デフォルト: `10`
-  - 各ターミナルは約 5～10MB のメモリを使用
-
-### ファイルシステム設定
-
-- **`filesystem.maxFileSize`** (string): 読み取り/書き込みの最大ファイルサイズ
-  - デフォルト: `"10MB"`
-  - 使用可能な値: `"5MB"`、`"50MB"` など
-
-- **`filesystem.watchIgnorePatterns`** (string[]): ファイル監視から除外するパターン
-  - デフォルト: ビルド出力と依存関係を除外
-  - 大量の生成ファイルを避けることでパフォーマンスを向上
-
-### セキュリティ設定
-
-<a name="connection-pin"></a>
-
-- **`security.requirePin`** (boolean): 接続時に4～6桁の PIN を要求します。既定値は `false`。ダッシュボードで **`i`** を押し、PIN を選んで確認します。アプリはアクセス前に PIN を要求し、保存しません。QR コードにも含まれず、`security.pin` にはソルト付き検証値を保存します。5回失敗すると、端末や再接続をまたいで60秒間待機します。新規接続と再接続に適用され、既存の接続は維持されます。オフで解除し、再度オンにすると新しい PIN を選べます。
-
-- **`security.userAuthenticationEnabled`** (boolean): Firebase ユーザー認証の有効化
-  - デフォルト: `false`
-  - `false` の場合: 低レイテンシー、Lite との互換性あり、シークレット署名で保護
-  - `true` の場合: 追加のセキュリティレイヤー、ユーザー認証、初回接続時に 2～20秒の遅延が発生
-  - **この設定に関わらず、すべてのリクエストは常に暗号署名されます**
+- PIN はスマートフォンに保存されず、QR コードにも含まれません。設定ファイルには、ソルト付きのハッシュだけが保存されます。
+- 5 回間違えると、すべての端末で 60 秒間入力がロックされます。
+- PIN は新しい接続と再接続に適用されます。すでに接続しているエディターは接続されたままです。
+- もう一度 `i` を押すとオフになります。再びオンにすると、新しい PIN を求められます。
 
 ## <a name="security"></a>セキュリティ
 
-### 暗号化接続
+- **暗号化：** リレーの通信には TLS（WSS/HTTPS）を使います。[ファストレーン](./cli#fast-lane)は WebRTC の暗号化（DTLS）を使います。
+- **署名：** すべてのリクエストは、あなたのコンピューターで生成されたシークレットで署名されます。シークレットがインターネット上に送信されることはありません。QR コードをサードパーティのアプリで読み取らないでください。
 
-すべての通信で以下を使用：
+**おすすめの使い方：**
 
-- **WSS (WebSocket Secure)**: TLS/SSL 暗号化
-- **HTTPS**: 暗号化された初期ハンドシェイク
-
-### Fast Lane の暗号化
-
-[Fast Lane](./cli#fast-lane) が有効な場合、データは DTLS で暗号化された WebRTC の直接接続を流れます。CLI の認証証明はこの DTLS セッションに紐づけられているため、接続が乗っ取られたり、別のチャネルで再利用されたりすることはありません。
-
-### リクエスト署名
-
-すべてのリクエストは暗号署名されます：
-
-- シークレットキーはローカルで生成され、インターネット上には送信されない
-- シークレットキーが漏洩する可能性があるため、サードパーティの QR スキャナーの使用は推奨しない
-
-### ベストプラクティス
-
-1. **認証情報を保護する**:
-
-   ```bash
-   # Add to .gitignore (automatic during setup)
-   echo ".spck-editor/" >> .gitignore
-   ```
-
-2. **共有マシンからログアウトする**:
-
-   ```bash
-   spck --logout
-   ```
-
-3. **公開するディレクトリを制限する**:
-
-   ```bash
-   # Instead of entire home directory
-   spck --root /path/to/specific/project
-   ```
-
-4. **不要なターミナルを無効にする**:
-
-   ```json
-   {
-     "terminal": {
-       "enabled": false
-     }
-   }
-   ```
-
-5. **不要なブラウザプロキシを無効にする**:
-   ```json
-   {
-     "browserProxy": {
-       "enabled": false
-     }
-   }
-   ```
-
-6. **不要な ACP（ローカル AI エージェント）を無効にする**:
-   ```json
-   {
-     "acp": {
-       "enabled": false
-     }
-   }
-   ```
+1. `.spck-editor/` を `.gitignore` に入れておきます。セットアップ時に追加を提案されます。
+2. 必要なフォルダーだけを公開します：ホームフォルダーではなく、`spck --root /path/to/project` のように指定します。
+3. 使わない機能はオフにします：`terminal`、`browserProxy`、`acp`。
+4. 共有のコンピューターでは、作業が終わったら `spck --logout` を実行します。
 
 ## <a name="user-authentication"></a>ユーザー認証
 
-Liteは、Spck CLI経由でデスクトップや公開VM上のプロジェクトを編集できます。リモートプロジェクトには、Liteの買い切り購入とは別に、**Spckアカウントと有効なSpckサブスクリプション**が必要です。サブスクリプションは、Spckサーバーのホスティング、運用、保守にかかる継続的な費用を支えます。付属のローカル編集・Gitツールは引き続きサブスクリプションなしで利用できます。 CLIの任意設定`userAuthenticationEnabled`を変更しても、このアカウントとサブスクリプションの要件は変わりません。
+リクエストには常に署名が付きます。ユーザー認証は 2 つ目のチェックを追加し、エディターがあなたの Spck アカウントにサインインしていることを証明させます。
 
-Spck CLI は、常にアクティブなリクエスト署名に加えて、第二のセキュリティレイヤーとしてオプションの Firebase ユーザー認証をサポートしています。
+| | オフ（デフォルト） | オン |
+| --- | --- | --- |
+| 保護 | 署名付きリクエスト | 署名付きリクエスト + アカウントの確認 |
+| 最初の接続 | 速い | 2〜20 秒遅くなる |
+| Spck Editor Lite | 使える | **接続できない** |
+| トークンの更新にインターネット接続が必要 | いいえ | はい |
 
-### 仕組み
-
-有効にすると、CLI は Spck Editor アカウントでのサインインを要求します。接続は、1時間ごとに期限切れとなり `~/.spck-editor/.credentials.json` に保存された安全なリフレッシュトークンを使って自動更新される Firebase ID トークンで認証されます。
-
-### ユーザー認証の有効化
+CLI をインターネットに公開されたサーバーで実行していて、Lite を使わない場合はオンにしてください。
 
 ```json
-{
-  "security": {
-    "userAuthenticationEnabled": true
-  }
-}
+{ "security": { "userAuthenticationEnabled": true } }
 ```
 
-### トレードオフ
-
-|                          | 無効（デフォルト）             | 有効                                  |
-| ------------------------ | ------------------------------ | ------------------------------------- |
-| **保護**                 | シークレット署名キー           | + Firebase アイデンティティ検証       |
-| **初回レイテンシー**      | 認証オーバーヘッドなし         | 初回接続時に 2～20秒の遅延            |
-| **Spck Editor Lite**     | ✅ サポート対象               | ❌ 非サポート                         |
-| **オフライン使用**        | インターネット不要で動作       | トークン更新にインターネットが必要     |
-
-### 有効にするタイミング
-
-**無効のまま（デフォルト）にすべき場合:**
-
-- **Spck Editor Lite** を使用している場合 — Lite では Firebase ログインがサポートされていないため、`true` に設定すると Lite ユーザーは接続できなくなります
-- ローカルネットワークや信頼できる環境で作業しており、シークレット署名キーで十分な場合
-- 接続レイテンシーの最小化が優先事項の場合
-
-**有効にすべき場合:**
-
-- CLI がインターネット経由でアクセス可能なサーバーに公開されている場合
-- 署名キーを超える追加のアクセス制御レイヤーとして、ユーザーアイデンティティの検証が必要な場合
-
-> ⚠️ **Spck Editor Lite は Firebase 認証をサポートしていません。** `userAuthenticationEnabled` を `true` に設定すると、Spck Editor Lite は接続できなくなります。Lite を使用する場合は、この設定を `false` のままにしてください。

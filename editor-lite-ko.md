@@ -1,116 +1,86 @@
 # <a name="editor-lite"></a>Spck Editor Lite
 
-## <a name="overview"></a>개요
+<a name="overview"></a>
 
-Spck Editor Lite는 구독 없이 프리미엄 편집 기능을 잠금 해제하는 Spck Editor의 일회성 구매 버전입니다. Android와 iOS 모두에서 별도 앱으로 제공됩니다.
+Spck Editor Lite는 [Android](https://play.google.com/store/apps/details?id=io.spck.lite)와 [iOS](https://apps.apple.com/us/app/spck-editor-lite/id6479564286)용 별도 앱입니다. 한 번 구매하면 계정이나 구독 없이 프리미엄 편집 및 Git 도구를 계속 쓸 수 있습니다.
 
-Lite에는 무료 버전의 모든 기능에 더해 다음이 포함됩니다:
+무료 앱의 모든 기능에 더해 다음이 포함됩니다.
 
-- **Predictive Keyboard** -- 추가 키보드의 문맥 인식 기호 제안
-- **사용자 정의 스니펫** -- 탭 스톱 플레이스홀더가 있는 사용자 정의 코드 템플릿
-- **Neon 테마** -- 독점 에디터 테마
-- **향상된 Git 통합** — 풀 리퀘스트 관리; 커밋 파일 변경 및 diff
+- [예측 키보드](#predictive-keyboard): 커서 위치에 맞춰 순위를 매긴 기호를 한 번에 탭
+- [커스텀 스니펫](#custom-snippets): 자동 완성에 나타나는 나만의 코드 템플릿
+- **명령 팔레트** (⌘ K): 편집기의 모든 동작을 찾아 실행
+- [풀 리퀘스트와 커밋 diff](#enhanced-git-integration)
+- [네온 테마](#neon-theme)와 애니메이션 플로우 배경 (Lite 전용)
+- iOS의 [iPhone Duo 지원](./iphone-duo)
 
-이러한 기능은 Gold 또는 Supporter 구독이 활성화된 Spck Editor 정식 버전에서도 사용할 수 있습니다. Lite 앱은 동일한 기능을 일회성 구매로 제공합니다.
+## <a name="comparison"></a>Lite와 전체 앱 비교
 
-키보드 포커스, 메뉴 활성화 및 접근 가능한 문서 편집은 [스크린 리더 지원(실험적)](./screen-reader-support)을 참고하세요.
+| | Lite | 전체 앱 |
+| --- | --- | --- |
+| 가격 | 일회성 구매 | 무료 또는 월간 플랜 |
+| 예측 키보드, 명령 팔레트 | ✓ | 서포터 또는 금 |
+| 커스텀 스니펫 | ✓ | 금 |
+| 풀 리퀘스트와 커밋 diff | ✓ | 서포터, 금 또는 Node |
+| 네온 테마, 플로우 배경 | ✓ | — |
+| AI 채팅 | [로컬 에이전트](./cli-acp)만 | 크레딧을 쓰는 클라우드 AI와 로컬 에이전트 |
+| Labs(커뮤니티 프로젝트)와 골드 코인 | — | ✓ |
+| [원격 프로젝트](#remote-projects) | 무료는 하루 30분, CLI 계정에 플랜이 있으면 무제한 | 무료는 하루 30분, 플랜이 있으면 무제한 |
+
+전체 앱의 플랜은 [플랜과 골드](./plans)를 참고하세요.
 
 ## <a name="remote-projects"></a>원격 프로젝트
 
-Lite는 Spck CLI를 통해 데스크톱이나 공개 VM에 있는 프로젝트를 편집할 수 있습니다. 원격 프로젝트에는 Lite 일회성 구매와 별도로 **Spck 계정과 활성 Spck 구독**이 필요합니다. 구독은 Spck 서버의 지속적인 호스팅, 운영 및 유지 관리 비용을 지원합니다. 포함된 로컬 편집 및 Git 도구는 구독 없이 계속 사용할 수 있습니다.
+Lite는 [Spck CLI](./cli-start)를 통해 컴퓨터나 서버의 프로젝트를 편집할 수 있습니다. Lite에는 로그인이 없으므로, 한도는 **CLI가 로그인한** Spck 계정을 따릅니다. 무료 계정은 하루 30분입니다. 무제한 시간과 패스트 레인을 쓰려면 그 계정에 전체 Spck Editor 앱에서 구매한 서포터 또는 금 플랜이 있어야 합니다. [플랜: Lite의 원격 프로젝트](./plans#remote-projects)를 참고하세요.
 
-[Spck CLI](./cli-start) · [Spck](https://spck.io/pricing)
+## <a name="predictive-keyboard"></a>예측 키보드
 
-## <a name="predictive-keyboard"></a>Predictive Keyboard
+추가 키보드에서 키를 길게 누르는 대신, 예측 키보드는 커서 위치를 바탕으로 지금 가장 필요할 만한 기호를 보여 줍니다. 실제 코드에서 그 위치에 각 기호가 얼마나 자주 나오는지를 학습한 결과입니다.
 
-Predictive Keyboard는 표준 추가 키보드를 문맥 인식 기호 키 행으로 대체합니다. 키를 길게 눌러 메뉴에서 선택하는 대신, 파일 내 커서 위치에 따라 가장 가능성 높은 기호가 직접 표시됩니다.
+지원 언어: JavaScript, TypeScript, Python, HTML, CSS, JSON, Java, C++, Go, Markdown, 일반 텍스트.
 
-### 작동 방식
+Lite에서는 기본으로 켜져 있습니다. 기존 추가 키보드로 돌아가려면 **설정 → 터치 기능 → 예측 키보드**를 끄세요. 화면 키보드를 쓸 때만 나타나며, 물리 키보드에서는 나타나지 않습니다.
 
-예측은 언어별로 구축된 통계적 빈도 테이블에서 생성됩니다. 커서가 이동하면 키보드는 실제 코드에서 해당 유형의 위치에 각 기호가 얼마나 자주 나타나는지에 따라 기호를 재정렬합니다. 지원 언어에는 JavaScript, TypeScript, Python, HTML, CSS, JSON, Java, C++, Go, Markdown 및 일반 텍스트가 포함됩니다.
+## <a name="custom-snippets"></a>커스텀 스니펫
 
-### 활성화 또는 비활성화
+스니펫은 이름을 입력하면 자동 완성에 나타나는 템플릿입니다. 스니펫마다 언어가 정해져 있어서, JavaScript 스니펫은 Python 파일에 나타나지 않습니다.
 
-`Settings > Touch > Predictive Keyboard`에서 기능을 전환합니다. Lite에서는 Predictive Keyboard가 기본적으로 활성화되어 있습니다. 비활성화하면 표준 추가 키보드로 복원됩니다.
+**추가하는 방법:**
 
-> Predictive Keyboard는 터치 기기에서만 사용할 수 있습니다. 물리적 키보드를 사용하거나 외부 키보드가 연결된 태블릿 모드에서는 표시되지 않습니다.
+1. **설정 → 편집기 → 커스텀 스니펫**을 엽니다.
+2. 언어를 고르고 **+** 버튼을 탭합니다.
+3. 입력할 **트리거**와 삽입할 **본문**을 입력합니다.
 
-## <a name="custom-snippets"></a>사용자 정의 스니펫
+**자리표시자**를 쓰면 Tab으로 스니펫 안을 이동할 수 있습니다.
 
-사용자 정의 스니펫을 사용하면 입력 중 자동 완성 목록에 표시되는 재사용 가능한 코드 템플릿을 만들 수 있습니다. 각 스니펫은 특정 언어에 연결되므로 JavaScript 스니펫이 Python 파일에 표시되지 않습니다.
+| 구문 | 의미 |
+| --- | --- |
+| `$1`, `$2`, … | 순서대로 이동하는 탭 정지 위치 |
+| `${1:text}` | 기본 텍스트가 선택된 탭 정지 위치 |
+| `$0` | 마지막에 커서가 놓이는 위치 |
 
-### 스니펫 만들기
+예를 들어 트리거 `forloop`와 다음 본문을 쓰면:
 
-1. `Settings > Editor > Custom Snippets` 열기
-2. 언어 선택 (예: JavaScript, Python, HTML)
-3. **스니펫 추가** 탭
-4. **트리거** 입력 -- 스니펫을 호출하기 위해 입력하는 약어
-5. **본문** 입력 -- 삽입될 코드
-
-### 탭 스톱과 플레이스홀더
-
-스니펫은 탭 스톱을 지원하여 삽입 후 커서가 편집 가능한 위치 사이를 이동합니다:
-
-- `$1`, `$2`, `$3` -- 이동 순서대로 번호가 매겨진 탭 스톱
-- `$0` -- 모든 탭 스톱 이후의 최종 커서 위치
-- `${1:defaultText}` -- 쉽게 교체할 수 있도록 미리 선택된 플레이스홀더 텍스트가 있는 탭 스톱
-
-예시 -- JavaScript `for` 루프 스니펫:
-
-**트리거:** `forloop`
-
-**본문:**
 ```
 for (let ${1:i} = 0; ${1:i} < ${2:array}.length; ${1:i}++) {
   $0
 }
 ```
 
-`forloop`을 입력하고 자동 완성에서 선택하면 전체 루프가 삽입됩니다. Tab 키를 눌러 `i`, `array`, 루프 본문 사이를 이동합니다.
+스니펫을 파일로 내보내 다른 기기에서 가져올 수 있습니다. React, Vue, Django 등을 위한 기성 팩은 [커스텀 스니펫](./custom-snippets)을 참고하세요.
 
-### 가져오기 및 내보내기
+## <a name="neon-theme"></a>네온 테마와 플로우 배경
 
-모든 스니펫을 파일로 내보내고 다른 기기에서 가져올 수 있습니다. 이 기능은 휴대폰 간에 스니펫 컬렉션을 공유하거나 설정을 백업하는 데 유용합니다.
+네온은 선명한 강조 색을 쓰는 다크 테마로, Lite의 기본 테마입니다. **설정 → 외관 → 테마**에서 바꿀 수 있습니다. 애니메이션 플로우 배경은 **설정 → 외관 → 배경**에서 설정합니다.
 
-## <a name="neon-theme"></a>Neon 테마
+## <a name="enhanced-git-integration"></a>풀 리퀘스트와 커밋 diff
 
-Lite에는 **Neon** 에디터 테마가 포함되어 있습니다. 선명한 강조 색상의 다크 테마입니다. Lite에서 기본 테마로 설정되어 있으며 `Settings > Appearance > Theme`에서 언제든지 변경할 수 있습니다.
+Lite에는 로컬 프로젝트용 향상된 Git이 포함됩니다.
 
-## <a name="enhanced-git-integration"></a>향상된 Git 통합
+- GitHub, GitLab, Bitbucket Cloud, Azure DevOps에서 풀 리퀘스트를 만들고, 검토하고, 병합하고, 닫을 수 있습니다.
+- 모든 커밋에서 변경된 파일과 그 diff를 볼 수 있습니다.
 
-### 풀 리퀘스트 관리(Premium)
+Git 제공업체의 토큰은 여전히 필요합니다. 설정 방법은 [Git 지원](./git-support#git-credentials)을 참고하세요. Lite에서 **AI로 생성** 초안은 Spck CLI를 통한 [로컬 에이전트](./cli-acp)를 사용합니다.
 
-Lite는 구독 없이 전체 앱과 동일한 Premium 풀 리퀘스트 도구를 제공합니다. [풀 리퀘스트 관리](./git-support#pull-request-management)에서 요청 생성·탐색, diff 검토, 공급자 규칙에 따른 병합·닫기를 확인하세요.
+## <a name="iphone-duo"></a>iPhone Duo
 
-**Git menu → Git Credentials**에 토큰을 저장하세요. 새 요청에는 **Git menu → Create PR**, 관리에는 **Branches menu → Pull Requests**를 사용합니다. 선택적인 AI 초안에는 설정된 AI 서비스가 필요하며 Lite에 AI 크레딧이 포함되는 것은 아닙니다.
-
-### 커밋 파일 변경 및 diff
-
-Git 패널의 **History** 탭에서 커밋을 선택하여 추가·수정·삭제된 파일을 확인하세요. 파일을 선택하면 커밋의 첫 번째 부모와 비교한 읽기 전용 diff가 열립니다. 첫 커밋은 빈 트리와 비교합니다. 뷰어는 커밋된 버전을 사용하므로 커밋하지 않은 편집은 diff에 영향을 주지 않습니다. 바이너리 파일은 텍스트 diff로 표시할 수 없습니다.
-
-기록 항목을 길게 누르거나 마우스 오른쪽 버튼으로 클릭한 뒤 **View Commit**을 선택할 수도 있습니다.
-
-향상된 Git 통합은 다음에 포함됩니다.
-
-- **Spck Editor Lite:** 일회성 앱 구매로 영구 이용 가능하며 로그인은 필요 없습니다.
-- **Spck for NodeJS 터미널 평생 구매:** 구매한 계정에서 영구 이용 가능하며 로그인이 필요합니다.
-- **Supporter, Gold 또는 Node 구독:** 구독이 활성 상태인 동안 이용 가능하며 로그인이 필요합니다.
-
-[Git 지원](./git-support)에서 [토큰 설정](./git-support#git-credentials), [풀 리퀘스트 관리](./git-support#pull-request-management), [향상된 Git 통합](./git-support#enhanced-git-integration)을 확인하세요.
-
-## <a name="comparison"></a>기능 비교
-
-| 기능 | 무료 | Lite (일회성 구매) | 정식 (구독) |
-| --- | :---: | :---: | :---: |
-| 코드 편집 및 구문 강조 | 예 | 예 | 예 |
-| Git 연동 | 예 | 예 | 예 |
-| 향상된 Git 통합 | -- | 예 | Supporter / Gold / Node |
-| 추가 키보드 | 예 | 예 | 예 |
-| 터치 키보드 및 커서 | 예 | 예 | 예 |
-| 프로젝트 미리보기 | 예 | 예 | 예 |
-| Predictive Keyboard | -- | 예 | Gold / Supporter |
-| 사용자 정의 스니펫 | -- | 예 | Gold |
-| Neon 테마 | -- | 예 | -- |
-| AI 어시스턴트 | -- | -- | 예 |
-| 클라우드 동기화 | -- | -- | 예 |
-| Labs / 커뮤니티 프로젝트 | -- | -- | 예 |
+iPhone Duo에서 Lite는 접기, 회전, 키보드에 맞춰 화면을 조정하고 액션 바를 추가합니다. [iPhone Duo 지원](./iphone-duo)을 참고하세요.

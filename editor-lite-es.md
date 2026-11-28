@@ -1,116 +1,86 @@
 # <a name="editor-lite"></a>Spck Editor Lite
 
-## <a name="overview"></a>Descripcion general
+<a name="overview"></a>
 
-Spck Editor Lite es una version de compra unica de Spck Editor que desbloquea funciones de edicion premium sin necesidad de suscripcion. Esta disponible como una aplicacion independiente tanto en Android como en iOS.
+Spck Editor Lite es una app independiente para [Android](https://play.google.com/store/apps/details?id=io.spck.lite) e [iOS](https://apps.apple.com/us/app/spck-editor-lite/id6479564286). Una sola compra desbloquea para siempre las herramientas premium de edición y Git, sin cuenta ni suscripción.
 
-Lite incluye todo lo de la version gratuita, ademas de:
+Incluye todo lo de la app gratuita, y además:
 
-- **Predictive Keyboard** -- sugerencias de simbolos contextuales en el teclado adicional
-- **Snippets personalizados** -- plantillas de codigo definidas por el usuario con marcadores de tabulacion
-- **Tema Neon** -- un tema de editor exclusivo
-- **Integración Git mejorada** — Gestión de pull requests ; Archivos modificados y diffs de commits
+- [Teclado Predictivo](#predictive-keyboard): símbolos de un solo toque, ordenados según dónde está el cursor
+- [Fragmentos personalizados](#custom-snippets): tus propias plantillas de código en el autocompletado
+- **Paleta de comandos** (⌘ K): busca y ejecuta cualquier acción del editor
+- [Pull requests y diferencias de commits](#enhanced-git-integration)
+- [Tema Neon](#neon-theme) y el fondo animado Flow, solo en Lite
+- [Compatibilidad con iPhone Duo](./iphone-duo) en iOS
 
-Estas funciones tambien estan disponibles en la version completa de Spck Editor con una suscripcion Gold o Supporter activa. La aplicacion Lite ofrece la misma funcionalidad como compra unica.
+## <a name="comparison"></a>Lite frente a la app completa
 
-Para el foco del teclado, la activación de menús y la edición accesible, consulta [Compatibilidad con lectores de pantalla (experimental)](./screen-reader-support).
+| | Lite | App completa |
+| --- | --- | --- |
+| Precio | Compra única | Gratis, o un plan mensual |
+| Teclado Predictivo, Paleta de comandos | ✓ | Seguidor u Oro |
+| Fragmentos personalizados | ✓ | Oro |
+| Pull requests y diferencias de commits | ✓ | Seguidor, Oro o Node |
+| Tema Neon, fondo Flow | ✓ | — |
+| Chat de IA | Solo [agentes locales](./cli-acp) | IA en la nube con créditos, y agentes locales |
+| Labs (proyectos de la comunidad) y monedas de Oro | — | ✓ |
+| [Proyectos remotos](#remote-projects) | Gratis 30 min/día, o ilimitado con un plan en la cuenta de la CLI | Gratis 30 min/día, o ilimitado con un plan |
+
+Consulta [Planes y Oro](./plans) para ver los planes de la app completa.
 
 ## <a name="remote-projects"></a>Proyectos remotos
 
-Lite permite editar proyectos ubicados en tu computadora o en una VM pública mediante Spck CLI. Los proyectos remotos requieren una **cuenta de Spck y una suscripción activa de Spck**, aparte de la compra única de Lite. La suscripción ayuda a cubrir los costos continuos de alojamiento, operación y mantenimiento de los servidores de Spck. Las herramientas locales de edición y Git incluidas siguen disponibles sin suscripción.
+Lite puede editar proyectos de tu ordenador o de un servidor mediante [Spck CLI](./cli-start). Lite no tiene inicio de sesión, así que los límites dependen de la cuenta de Spck **con la que ha iniciado sesión la CLI**. Una cuenta gratuita tiene 30 minutos al día. Para tener tiempo ilimitado y Carril rápido, esa cuenta necesita Seguidor u Oro, comprado en la app completa Spck Editor. Consulta [Planes: proyectos remotos en Lite](./plans#remote-projects).
 
-[Spck CLI](./cli-start) · [Spck](https://spck.io/pricing)
+## <a name="predictive-keyboard"></a>Teclado Predictivo
 
-## <a name="predictive-keyboard"></a>Predictive Keyboard
+En lugar de mantener pulsadas las teclas del Teclado Extra, el Teclado Predictivo muestra los símbolos que es más probable que necesites en ese momento, según dónde esté el cursor. Aprende de la frecuencia con la que aparece cada símbolo en esa posición en código real.
 
-El Predictive Keyboard reemplaza el teclado adicional estandar con una fila de teclas de simbolos contextuales. En lugar de mantener presionada una tecla para elegir de un menu, los simbolos mas probables se muestran directamente segun la posicion del cursor en el archivo.
+Lenguajes compatibles: JavaScript, TypeScript, Python, HTML, CSS, JSON, Java, C++, Go, Markdown y texto sin formato.
 
-### Como funciona
+Está activado por defecto en Lite. Desactívalo en **Opciones → Toque → Teclado Predictivo** para recuperar el Teclado Extra estándar. Solo aparece con el teclado en pantalla, no con un teclado físico.
 
-Las predicciones se generan a partir de tablas de frecuencia estadistica construidas por lenguaje. Cuando el cursor se mueve, el teclado reordena los simbolos segun la frecuencia con la que cada uno aparece en ese tipo de posicion en codigo real. Los lenguajes compatibles incluyen JavaScript, TypeScript, Python, HTML, CSS, JSON, Java, C++, Go, Markdown y texto plano.
+## <a name="custom-snippets"></a>Fragmentos personalizados
 
-### Activar o desactivar
+Los fragmentos son plantillas que aparecen en el autocompletado cuando escribes su nombre. Cada uno pertenece a un lenguaje, así que los fragmentos de JavaScript no aparecen en los archivos de Python.
 
-Ve a `Settings > Touch > Predictive Keyboard` para activar o desactivar la funcion. En Lite, el Predictive Keyboard esta activado por defecto. Desactivarlo restaura el teclado adicional estandar.
+**Añadir uno:**
 
-> El Predictive Keyboard solo esta disponible en dispositivos tactiles. No aparece cuando se usa un teclado fisico o en modo tableta con un teclado externo conectado.
+1. Abre **Opciones → Editor → Fragmentos personalizados**.
+2. Elige el lenguaje y toca **+**.
+3. Escribe el **disparador** que vas a teclear y el **cuerpo** que se insertará.
 
-## <a name="custom-snippets"></a>Snippets personalizados
+Los **marcadores de posición** te permiten recorrer el fragmento con Tab:
 
-Los snippets personalizados te permiten crear plantillas de codigo reutilizables que aparecen en la lista de autocompletado mientras escribes. Cada snippet esta asociado a un lenguaje especifico, por lo que tus snippets de JavaScript no aparecen en archivos Python.
+| Sintaxis | Significado |
+| --- | --- |
+| `$1`, `$2`, … | Paradas de tabulación, en orden |
+| `${1:text}` | Parada de tabulación con un texto predeterminado seleccionado |
+| `$0` | Donde termina el cursor |
 
-### Crear un snippet
+Por ejemplo, el disparador `forloop` con este cuerpo:
 
-1. Abre `Settings > Editor > Custom Snippets`
-2. Selecciona el lenguaje (por ejemplo, JavaScript, Python, HTML)
-3. Toca **Agregar snippet**
-4. Ingresa un **disparador** -- la abreviatura que escribes para invocar el snippet
-5. Ingresa el **cuerpo** -- el codigo que se inserta
-
-### Tabulaciones y marcadores
-
-Los snippets admiten tabulaciones para que el cursor salte entre posiciones editables despues de la insercion:
-
-- `$1`, `$2`, `$3` -- tabulaciones numeradas en orden de recorrido
-- `$0` -- posicion final del cursor despues de todas las tabulaciones
-- `${1:defaultText}` -- una tabulacion con texto de marcador preseleccionado para facilitar el reemplazo
-
-Ejemplo -- un snippet de bucle `for` en JavaScript:
-
-**Disparador:** `forloop`
-
-**Cuerpo:**
 ```
 for (let ${1:i} = 0; ${1:i} < ${2:array}.length; ${1:i}++) {
   $0
 }
 ```
 
-Al escribir `forloop` y seleccionarlo del autocompletado, se inserta el bucle completo. Presiona Tab para saltar entre `i`, `array` y el cuerpo del bucle.
+Puedes exportar tus fragmentos a un archivo e importarlos en otro dispositivo. Para paquetes listos para usar de React, Vue, Django y más, consulta [Fragmentos personalizados](./custom-snippets).
 
-### Importar y exportar
+## <a name="neon-theme"></a>Tema Neon y fondo Flow
 
-Puedes exportar todos los snippets a un archivo e importarlos en otro dispositivo. Esto es util para compartir colecciones de snippets entre telefonos o hacer una copia de seguridad de tu configuracion.
+Neon es un tema oscuro con acentos brillantes, y el predeterminado en Lite. Cámbialo en **Opciones → Apariencia → Tema**. Elige el fondo animado Flow en **Opciones → Apariencia → Fondo**.
 
-## <a name="neon-theme"></a>Tema Neon
+## <a name="enhanced-git-integration"></a>Pull requests y diferencias de commits
 
-Lite incluye el tema de editor **Neon**, un tema oscuro con colores de acento vibrantes. Esta establecido como tema predeterminado en Lite y se puede cambiar en cualquier momento en `Settings > Appearance > Theme`.
+Lite incluye Git mejorado para los proyectos locales:
 
-## <a name="enhanced-git-integration"></a>Integración Git mejorada
+- Crea, revisa, fusiona y cierra pull requests en GitHub, GitLab, Bitbucket Cloud y Azure DevOps.
+- Consulta los archivos que cambiaron en cualquier commit y sus diferencias.
 
-### Gestión de pull requests (Premium)
+Sigues necesitando un token de tu proveedor de Git. Consulta [Compatibilidad con Git](./git-support#git-credentials) para configurarlo. En Lite, los borradores de **Generar con IA** usan un [agente local](./cli-acp) a través de Spck CLI.
 
-Lite incluye las mismas herramientas Premium de pull requests que la aplicación completa, sin suscripción. Consulta [Gestión de pull requests](./git-support#pull-request-management) para crear y consultar solicitudes, revisar diffs y fusionar o cerrar solicitudes según las reglas del proveedor.
+## <a name="iphone-duo"></a>iPhone Duo
 
-Guarda el token en **Git menu → Git Credentials**. Usa **Git menu → Create PR** para crear solicitudes y **Branches menu → Pull Requests** para gestionarlas. La redacción opcional con IA requiere un servicio configurado y no supone una asignación de créditos IA incluida en Lite.
-
-### Archivos modificados y diffs de commits
-
-Abre **History** en el panel Git y selecciona un commit para ver archivos añadidos, modificados y eliminados. Selecciona un archivo para abrir un diff de solo lectura respecto al primer padre. En el primer commit se compara con un árbol vacío. El visor usa versiones confirmadas; los cambios sin confirmar no afectan al diff. Los archivos binarios no se muestran como diffs de texto.
-
-También puedes mantener pulsada una entrada del historial, o hacer clic derecho, y elegir **View Commit**.
-
-La integración Git mejorada se incluye con:
-
-- **Spck Editor Lite:** desbloqueada permanentemente con la compra única, sin iniciar sesión.
-- **Compra de por vida del terminal Spck for NodeJS:** desbloqueada para siempre para la cuenta propietaria; requiere iniciar sesión.
-- **Suscripciones Supporter, Gold o Node:** desbloqueada mientras la suscripción esté activa; requiere iniciar sesión.
-
-Consulta [Compatibilidad con Git](./git-support) para la [configuración de tokens](./git-support#git-credentials), la [gestión de pull requests](./git-support#pull-request-management) y la [integración Git mejorada](./git-support#enhanced-git-integration).
-
-## <a name="comparison"></a>Comparacion de funciones
-
-| Funcion | Gratuito | Lite (Compra unica) | Completo (Suscripcion) |
-| --- | :---: | :---: | :---: |
-| Edicion de codigo y resaltado de sintaxis | Si | Si | Si |
-| Integracion con Git | Si | Si | Si |
-| Integración Git mejorada | -- | Sí | Supporter / Gold / Node |
-| Teclado adicional | Si | Si | Si |
-| Teclado tactil y cursores | Si | Si | Si |
-| Vista previa del proyecto | Si | Si | Si |
-| Predictive Keyboard | -- | Si | Gold / Supporter |
-| Snippets personalizados | -- | Si | Gold |
-| Tema Neon | -- | Si | -- |
-| Asistente de IA | -- | -- | Si |
-| Sincronización en la nube | -- | -- | Si |
-| Labs / Proyectos de la comunidad | -- | -- | Si |
+En iPhone Duo, Lite se adapta al plegado, a la rotación y al teclado, y añade una barra de acciones. Consulta [Compatibilidad con iPhone Duo](./iphone-duo).

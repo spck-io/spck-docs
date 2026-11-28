@@ -1,22 +1,21 @@
 # <a name="custom-snippets"></a>Benutzerdefinierte Snippets
 
-Die Funktion [Benutzerdefinierte Snippets](./editor-lite#custom-snippets) von Spck Editor ermöglicht es Ihnen, wiederverwendbare Codevorlagen zu definieren, die in der Autocomplete-Liste erscheinen. Diese Seite bietet einsatzbereite Starter-Pakete für die häufigsten Muster der beliebtesten Frameworks – damit Sie sich das Schreiben des Boilerplate-Codes sparen können.
+Fertige Snippet-Pakete für beliebte Frameworks. Importieren Sie eines, und seine Snippets erscheinen in der Autovervollständigung, sobald Sie ihren Namen tippen.
 
-> **Verfügbarkeit:** Benutzerdefinierte Snippets ist eine Premium-Funktion. Sie wird mit einem [Gold-Abonnement](https://spck.io/pricing) in der Vollversion von Spck Editor freigeschaltet oder als Einmalkauf über [Spck Editor Lite](./editor-lite).
+Benutzerdefinierte Snippets erfordern [Spck Editor Lite](./editor-lite) oder einen [Gold-Tarif](./plans#feature-access). Wie Sie eigene schreiben, lesen Sie unter [Benutzerdefinierte Snippets in Lite](./editor-lite#custom-snippets).
 
-Jedes Paket ist eine JSON-Konfiguration, die nach Sprachmodus gegliedert ist (`javascript_ls` für die Frontend-Frameworks, `python_ls` für die Python-Frameworks, `html_ls`/`css_ls` für Template- und Style-Fragmente). Wählen Sie ein Framework, klicken Sie auf **JSON kopieren** und fügen Sie es im Snippet-Konfigurationseditor in Spck Editor ein.
+## <a name="how-to-use"></a>Ein Paket importieren
 
-## <a name="how-to-use"></a>Verwendung
+1. Wählen Sie unten ein Paket und tippen Sie auf **JSON kopieren**.
+2. Öffnen Sie in Spck Editor **Einstellungen → Editor → Individuelle Snippets**.
+3. Tippen Sie oben auf das Symbol **Code**, um die Snippets als JSON zu bearbeiten.
+4. Fügen Sie das JSON ein und tippen Sie auf **Aktualisieren**.
 
-1. Wählen Sie unten ein Framework und klicken Sie auf **JSON kopieren**.
-2. Öffnen Sie in Spck Editor `Settings > Editor > Custom Snippets`.
-3. Tippen Sie auf das **Code**-Symbol (oben in der Snippet-Liste), um die Konfiguration als JSON zu bearbeiten.
-4. Fügen Sie das kopierte JSON ein und tippen Sie dann auf **Update**, um Ihre Snippet-Konfiguration zu überschreiben.
-5. Die Snippets erscheinen in der Autocomplete-Liste Ihres Editors, sobald Sie deren Auslösernamen eingeben.
+**Aktualisieren ersetzt alle Ihre aktuellen Snippets.** Um sie zu behalten, führen Sie das JSON vor dem Einfügen zusammen.
 
-![Importieren eines benutzerdefinierten Snippet-Pakets in Spck Editor](https://docs.spck.io/assets/gifs/custom-snippet-import.gif)
+![Ein Snippet-Paket in Spck Editor importieren](https://docs.spck.io/assets/gifs/custom-snippet-import.gif)
 
-Alle Snippets verwenden Tab-Stopp-Platzhalter (`$1`, `$2`, `$0`), sodass der Cursor nach dem Einfügen zwischen den bearbeitbaren Positionen springt. Siehe die [Referenz für Benutzerdefinierte Snippets](./editor-lite#custom-snippets) für die Platzhalter-Syntax.
+Jedes Paket ist nach Sprache gegliedert: `javascript_ls`, `python_ls`, `html_ls` oder `css_ls`.
 
 ## <a name="snippet-packs"></a>Snippet-Pakete
 
@@ -33,7 +32,7 @@ Alle Snippets verwenden Tab-Stopp-Platzhalter (`$1`, `$2`, `$0`), sodass der Cur
   </div>
 
   <div class="snippet-tab-pane" data-pack="react">
-    <p>Hooks (useState, useEffect, useRef, useMemo, useCallback, useContext, useReducer), funktionale und Arrow-Komponenten, Custom Hooks, forwardRef und Context-Provider-Muster.</p>
+    <p>Hooks (useState, useEffect, useRef, useMemo, useCallback, useContext, useReducer), Funktions- und Pfeilfunktions-Komponenten, eigene Hooks, forwardRef und Context-Provider-Muster.</p>
     <p>Zielmodus: <code>javascript_ls</code> · <a href="/assets/snippets/react.json" download>react.json herunterladen</a></p>
     <div class="snippet-copy-wrap">
       <button type="button" class="snippet-copy-btn" data-target="snippet-json-react">JSON kopieren</button>
@@ -42,7 +41,7 @@ Alle Snippets verwenden Tab-Stopp-Platzhalter (`$1`, `$2`, `$0`), sodass der Cur
   </div>
 
   <div class="snippet-tab-pane" data-pack="nextjs">
-    <p>App-Router-Gerüst (page, layout, loading, error, not-found), Route-Handler, Server-Actions, generateMetadata/StaticParams, Link, Image, dynamische Imports, Navigations-Hooks und Middleware.</p>
+    <p>App-Router-Gerüste (page, layout, loading, error, not-found), Route Handler, Server Actions, generateMetadata/StaticParams, Link, Image, dynamischer Import, Navigations-Hooks und Middleware.</p>
     <p>Zielmodus: <code>javascript_ls</code> · <a href="/assets/snippets/nextjs.json" download>nextjs.json herunterladen</a></p>
     <div class="snippet-copy-wrap">
       <button type="button" class="snippet-copy-btn" data-target="snippet-json-nextjs">JSON kopieren</button>
@@ -51,7 +50,7 @@ Alle Snippets verwenden Tab-Stopp-Platzhalter (`$1`, `$2`, `$0`), sodass der Cur
   </div>
 
   <div class="snippet-tab-pane" data-pack="vue">
-    <p>Composition-API-Primitive, Lifecycle-Hooks, defineProps/Emits, Pinia-Store und Options-API-Fallback (Skriptseite) sowie SFC-Gerüst, v-for/v-if/v-model/v-bind/v-on, Slots, Transitions und router-link (Templateseite).</p>
+    <p>Grundbausteine der Composition API, Lifecycle-Hooks, defineProps/Emits, Pinia-Store und Options API als Alternative (Skriptseite) sowie SFC-Gerüste, v-for/v-if/v-model/v-bind/v-on, Slots, Transitions und router-link (Template-Seite).</p>
     <p>Zielmodi: <code>javascript_ls</code> + <code>html_ls</code> · <a href="/assets/snippets/vue.json" download>vue.json herunterladen</a></p>
     <div class="snippet-copy-wrap">
       <button type="button" class="snippet-copy-btn" data-target="snippet-json-vue">JSON kopieren</button>
@@ -60,7 +59,7 @@ Alle Snippets verwenden Tab-Stopp-Platzhalter (`$1`, `$2`, `$0`), sodass der Cur
   </div>
 
   <div class="snippet-tab-pane" data-pack="svelte">
-    <p>Reaktive Deklarationen, Lifecycle, alle Store-Typen und Event-Dispatcher (Skriptseite) sowie Komponentengerüst, {#if}/{#each}/{#await}/{#key}-Blöcke, bind:/on:/class:/use:-Direktiven, Store-Abonnement und Slots (Templateseite).</p>
+    <p>Reaktive Deklarationen, Lifecycle, alle Store-Typen und Event-Dispatcher (Skriptseite) sowie Komponentengerüst, Blöcke {#if}/{#each}/{#await}/{#key}, Direktiven bind:/on:/class:/use:, Store-Abonnements und Slots (Template-Seite).</p>
     <p>Zielmodi: <code>javascript_ls</code> + <code>html_ls</code> · <a href="/assets/snippets/svelte.json" download>svelte.json herunterladen</a></p>
     <div class="snippet-copy-wrap">
       <button type="button" class="snippet-copy-btn" data-target="snippet-json-svelte">JSON kopieren</button>
@@ -69,7 +68,7 @@ Alle Snippets verwenden Tab-Stopp-Platzhalter (`$1`, `$2`, `$0`), sodass der Cur
   </div>
 
   <div class="snippet-tab-pane" data-pack="tailwind">
-    <p>Häufige Utility-Gruppierungen (flex/grid-Layouts, Karten, Buttons, Eingabefelder, Badges, Alerts), responsive und Dark-Mode-Varianten sowie CSS-seitige @apply/@layer/@tailwind-Direktiven.</p>
+    <p>Gängige Utility-Kombinationen (Flex-/Grid-Layouts, Karten, Buttons, Eingabefelder, Badges, Hinweise), Varianten für Responsive und Dark Mode sowie die CSS-Direktiven @apply/@layer/@tailwind.</p>
     <p>Zielmodi: <code>html_ls</code> + <code>css_ls</code> · <a href="/assets/snippets/tailwind.json" download>tailwind.json herunterladen</a></p>
     <div class="snippet-copy-wrap">
       <button type="button" class="snippet-copy-btn" data-target="snippet-json-tailwind">JSON kopieren</button>
@@ -78,7 +77,7 @@ Alle Snippets verwenden Tab-Stopp-Platzhalter (`$1`, `$2`, `$0`), sodass der Cur
   </div>
 
   <div class="snippet-tab-pane" data-pack="express">
-    <p>App-Gerüst, alle HTTP-Methoden, async Route mit try/catch, Middleware, Auth-Middleware, Error-Handler, Router-Modul, CORS, statische Dateien und Hilfsfunktionen für Request-Parameter.</p>
+    <p>App-Gerüst, alle HTTP-Methoden, asynchrone Route mit try/catch, Middleware, Auth-Middleware, Fehlerhandler, Router-Modul, CORS, statische Dateien und Helfer für Request-Parameter.</p>
     <p>Zielmodus: <code>javascript_ls</code> · <a href="/assets/snippets/express.json" download>express.json herunterladen</a></p>
     <div class="snippet-copy-wrap">
       <button type="button" class="snippet-copy-btn" data-target="snippet-json-express">JSON kopieren</button>
@@ -87,7 +86,7 @@ Alle Snippets verwenden Tab-Stopp-Platzhalter (`$1`, `$2`, `$0`), sodass der Cur
   </div>
 
   <div class="snippet-tab-pane" data-pack="fastapi">
-    <p>App-Gerüst, GET/POST/PUT/DELETE-Routen, async Handler, Path- und Query-Parameter, Pydantic-Modelle, Depends, HTTPException, APIRouter, BackgroundTasks, CORS-Middleware, Datei-Uploads und Lifespan-Handler.</p>
+    <p>App-Gerüste, Routen für GET/POST/PUT/DELETE, asynchrone Handler, Pfad- und Query-Parameter, Pydantic-Modelle, Depends, HTTPException, APIRouter, BackgroundTasks, CORS-Middleware, Datei-Uploads und Lifespan-Handler.</p>
     <p>Zielmodus: <code>python_ls</code> · <a href="/assets/snippets/fastapi.json" download>fastapi.json herunterladen</a></p>
     <div class="snippet-copy-wrap">
       <button type="button" class="snippet-copy-btn" data-target="snippet-json-fastapi">JSON kopieren</button>
@@ -96,7 +95,7 @@ Alle Snippets verwenden Tab-Stopp-Platzhalter (`$1`, `$2`, `$0`), sodass der Cur
   </div>
 
   <div class="snippet-tab-pane" data-pack="django">
-    <p>Modelle, funktionsbasierte und klassenbasierte Views, DRF APIView/ViewSet/Serializer, Formulare, urlpatterns, Admin-Registrierung, Migrationen, Custom Manager, Signals und Management Commands.</p>
+    <p>Models, funktions- und klassenbasierte Views, DRF APIView/ViewSet/Serializer, Formulare, urlpatterns, Admin-Registrierung, Migrationen, eigene Manager, Signale und Management-Befehle.</p>
     <p>Zielmodus: <code>python_ls</code> · <a href="/assets/snippets/django.json" download>django.json herunterladen</a></p>
     <div class="snippet-copy-wrap">
       <button type="button" class="snippet-copy-btn" data-target="snippet-json-django">JSON kopieren</button>
@@ -179,22 +178,10 @@ Alle Snippets verwenden Tab-Stopp-Platzhalter (`$1`, `$2`, `$0`), sodass der Cur
 
 ## <a name="customizing"></a>Snippets anpassen
 
-Diese Pakete sind nur Ausgangspunkte – die meisten Entwickler fügen mit der Zeit eigene Muster hinzu. Sie können jedes Snippet direkt in der App bearbeiten:
+Bearbeiten Sie jedes Snippet in der App, oder bearbeiten Sie zuerst das heruntergeladene JSON. Jedes Snippet besteht aus einem `name` (was Sie tippen) und einem `snippet` (was eingefügt wird).
 
-![Bearbeiten eines benutzerdefinierten Snippets in Spck Editor](https://docs.spck.io/assets/gifs/custom-snippet-editing.gif)
+![Ein benutzerdefiniertes Snippet in Spck Editor bearbeiten](https://docs.spck.io/assets/gifs/custom-snippet-editing.gif)
 
-Nützliche Ergänzungen, die in Betracht zu ziehen sind:
+Lohnende Snippets: Seiten- oder Komponentengerüste für Ihr Projekt, Test-Boilerplate, Logging-Aufrufe und Ihr üblicher API-Aufruf mit Fehlerbehandlung.
 
-- **Komponentengerüste**, die zur Dateistruktur Ihres Projekts passen (z. B. ein `page`-Snippet, das Ihre Standard-Imports und Ihren Layout-Wrapper enthält).
-- **Test-Boilerplate** – die `describe`/`it`-Struktur Ihres Test-Frameworks mit den Imports, die Sie immer benötigen.
-- **Logging- oder Telemetrie-Aufrufe** mit Ihren projektspezifischen Event-Namen vorausgefüllt.
-- **API-Client-Aufrufe** – verpacken Sie Ihr Standard-`fetch`-/axios-/SDK-Aufrufmuster mit Fehlerbehandlung.
-
-Das JSON-Format ist einfach – jedes Snippet besteht nur aus einem `name` (was in der Autocomplete-Liste erscheint) und einem `snippet`-Body. Bearbeiten Sie das heruntergeladene JSON in einem beliebigen Texteditor, bevor Sie es in die Snippet-Konfiguration einfügen.
-
-## <a name="see-also"></a>Siehe auch
-
-- [Referenz für Benutzerdefinierte Snippets](./editor-lite#custom-snippets) – Platzhalter-Syntax, Geltungsbereich und wie Sie Snippets in der App verwalten.
-- [Spck Editor Lite](./editor-lite) – Einmalkauf-Version, die Benutzerdefinierte Snippets enthält.
-- [Preise](https://spck.io/pricing) – Details zum Gold-Abonnement für die Vollversion von Spck Editor.
-- [Erste Schritte](./editor) – Installation und Überblick über die Funktionen von Spck Editor.
+<a name="see-also"></a>

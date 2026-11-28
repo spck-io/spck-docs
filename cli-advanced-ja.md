@@ -1,221 +1,68 @@
 # <a name="cli-advanced-usage"></a>CLI の高度な使い方
 
-## <a name="cli-commands"></a>CLI コマンド
+<a name="cli-commands"></a>すべてのコマンドとダッシュボードのキーについては、[CLIリファレンス](./cli#commands)をご覧ください。
 
-### 基本コマンド
+## <a name="advanced-usage"></a>複数のプロジェクト
 
-```bash
-# CLI を起動する
-spck
-
-# セットアップウィザードを実行する
-spck --setup
-
-# アカウント情報を表示する
-spck --account
-
-# ログアウトして認証情報を削除する
-spck --logout
-
-# ヘルプを表示する
-spck --help
-
-# バージョンを表示する
-spck --version
-```
-
-### 高度なオプション
+プロジェクトごとに CLI を 1 つずつ、それぞれ別のターミナルで実行します。各 CLI は独自の設定と接続を持ち、プランの [CLI の枠](./cli#connection-limits)を 1 つずつ使います。
 
 ```bash
-# カスタム設定ファイルを使用する
-spck --config /path/to/config.json
-spck -c /path/to/config.json
-
-# ルートディレクトリを上書きする
-spck --root /path/to/project
-spck -r /path/to/project
-
-# リレーサーバーを上書きする（例: 特定のリージョンを使用する）
-spck --server cli-eu-1.spck.io
-spck -s cli-na-1.spck.io
+cd ~/projects/app && spck     # terminal 1
+cd ~/projects/api && spck     # terminal 2
 ```
 
-### ダッシュボード
+どちらも Spck Editor の **プロジェクト** パネルに表示されます。[フォルダー間でファイルをコピーする](./cli-file-transfer)ときも、この方法を使います。
 
-対話型ターミナルでは全画面ダッシュボードが開きます。新しいプロジェクトでは最初の接続まで QR コードを表示し、以後の起動ではメイン画面を表示します。接続中のエディタ、Ping、Relay/Fast Lane の状態、利用可能なツールを確認できます。出力のリダイレクト時やサービス実行時は通常のログを出力します。
+## <a name="custom-config"></a>カスタム設定ファイル
 
-| ビュー | キー |
-|------|------|
-| メイン | `l` ログ、`c` 接続 QR コード、`m` ターミナルの管理、`q` `q` 終了 |
-| 設定 (メインビュー) | `t` ターミナル、`b` ブラウザプロキシ、`a` AI エージェント、`s` 言語サーバー、`u` ユーザー認証、`f` Fast Lane、`w` スリープを防止, `p` 短いシェルプロンプト、`i` 接続時に PIN を要求 |
-| ログ | `↑` `↓` / `j` `k` スクロール、`PgUp` `PgDn` ページ移動、`←` `→` 長い行を左右に移動、`g` `G` 先頭 / 末尾の行、`Esc` 戻る |
-| ターミナル | `↑` `↓` / `j` `k` 選択、`x` `x` 強制終了 (終了済みのターミナルは削除)、`Esc` 戻る |
-| QR コード | `c` / `Esc` 戻る |
-
-`Ctrl+L` で画面を再描画し、`Ctrl+C` でどのビューからでも終了します。CLI の切断中にもう一度 `Ctrl+C` を押すと、すぐに終了します。
-
-## <a name="ai-coding-agents"></a>AI コーディングエージェント (ACP)
-
-Spck CLI は、[Agent Client Protocol (ACP)](https://agentclientprotocol.com/) を介して、ローカルにインストールされた AI コーディングエージェント（**Claude Code**、**Codex**、**Gemini CLI**）と Spck Editor の AI チャットを橋渡しします。モデルはご自身のサブスクリプションで自分のマシン上で動作し、ディスク上の実ファイルを編集し、権限プロンプトをスマートフォンに転送します。
-
-![Spck Editor の AI チャットのローカル AI モードで、スマートフォンから Claude Code を駆動](https://docs.spck.io/assets/gifs/acp-ai.gif)
-
-→ **[モバイルでの AI コーディングエージェント (ACP)](./cli-acp)** — 完全ガイド：サポートされているエージェント、インストール、課金・レート制限（Anthropic がサードパーティ向けに適用する Claude Code の個別クォータを含む）、設定、FAQ、トラブルシューティング。
-
-> 💡 **ヒント**: **tmux** を使用すると、切断後も AI エージェントセッションを継続できます。デスクトップで tmux セッションを開始し（`tmux new -s code`）、エージェントを起動してから、スマートフォンの Spck CLI ターミナルで再接続します（`tmux attach -t code`）。シェルベースのエージェントにも ACP モードのエージェントにも使えます。永続的なリモートサーバーのセットアップを含む完全なガイドは [Tmux の使い方](./tmux) を参照してください。
-
-## <a name="advanced-usage"></a>高度な使い方
-
-### 複数プロジェクト
-
-異なるプロジェクト向けに別々の CLI インスタンスを同時実行する:
+用途ごとに設定ファイルを分けておき、`-c` で選びます。
 
 ```bash
-# ターミナル 1: プロジェクト A
-cd /path/to/projectA
-spck
-
-# ターミナル 2: プロジェクト B
-cd /path/to/projectB
-spck
+spck -c ~/configs/dev.json
+spck -c ~/configs/server.json
 ```
 
-各プロジェクトは独自の設定と接続を保持します。
-
-> 💡 **ヒント**: 複数の CLI インスタンスを使用してデスクトップとスマートフォン間でファイルを転送することもできます。ステップバイステップのガイドは [モバイルとデスクトップ間のファイル転送](./cli-file-transfer) を参照してください。
-
-### カスタム設定ファイル
-
-異なるシナリオ向けに特化した設定を作成する:
-
-```bash
-# 開発用設定
-spck --config ~/configs/dev-config.json
-
-# 本番用設定（読み取り専用、ターミナルなし）
-spck --config ~/configs/prod-config.json
-```
-
-### 環境別のセットアップ
-
-**ローカル開発:**
+たとえば、インターネットに公開されたサーバーでは、ターミナルをオフにして[ユーザー認証](./cli-config#user-authentication)をオンにするとよいでしょう。
 
 ```json
 {
-  "security": {
-    "userAuthenticationEnabled": false
-  },
-  "terminal": {
-    "enabled": true
-  }
+  "security": { "userAuthenticationEnabled": true },
+  "terminal": { "enabled": false }
 }
 ```
 
-**本番サーバー:**
+## <a name="high-cpu"></a>CPU 使用率を下げる
 
-```json
-{
-  "security": {
-    "userAuthenticationEnabled": true
-  },
-  "terminal": {
-    "enabled": false
-  }
-}
-```
-
-### CPU 使用率が高い場合
-
-無視パターンを追加してファイル監視を減らす:
+CLI の CPU 使用率が高い場合、たいていは監視しているファイルが多すぎます。生成されるフォルダーを `watchIgnorePatterns` に追加してください。
 
 ```json
 {
   "filesystem": {
     "watchIgnorePatterns": [
-      "**/.git/**",
-      "**/.spck-editor/**",
-      "**/node_modules/**",
-      "**/dist/**",
-      "**/build/**",
-      "**/.next/**",
-      "**/coverage/**",
-      "**/.cache/**"
+      "**/.git/**", "**/.spck-editor/**", "**/node_modules/**",
+      "**/dist/**", "**/build/**", "**/.next/**", "**/coverage/**", "**/.cache/**"
     ]
   }
 }
 ```
 
-同時ターミナル数を制限する:
+`terminal.maxTerminals` を下げることもできます。
 
-```json
-{
-  "terminal": {
-    "maxTerminals": 5
-  }
-}
-```
+## <a name="mobile-prompt"></a>短いシェルプロンプト
 
-## <a name="mobile-prompt"></a>モバイル向けシェルプロンプトの短縮
+長いプロンプトは、スマートフォンの画面では折り返されてしまいます。CLI は、Bash、Zsh、Fish、PowerShell ではすでに[コンパクトなプロンプト](./cli-config#compact-prompt)（`folder $`）を使います。ほかのシェルや、独自のプロンプトを使いたい場合は、自分で設定します。
 
-Spck CLI は Bash、Zsh、Fish で短いプロンプトを標準で有効にします。通常は `folder $`、root は `folder #`、ホームは `~` です。ダッシュボードの **`p`** または **`terminal.compactPrompt`** で切り替えでき、新しいターミナルに適用されます。シェルの設定ファイルは変更しません。[短いプロンプト](./cli-config#compact-prompt) を参照してください。
+| シェル | 追加する内容 | 適用方法 |
+| --- | --- | --- |
+| Bash（`~/.bashrc`） | `export PS1='\$ '` | `source ~/.bashrc` |
+| Zsh（`~/.zshrc`） | `PROMPT='$ '` | `source ~/.zshrc` |
+| PowerShell（`$PROFILE`） | `function prompt { "$ " }` | `. $PROFILE` |
+| コマンドプロンプト | `PROMPT $$` | 現在のセッションのみ。設定を残すには、値が `$$` の `PROMPT` 環境変数を追加します。 |
 
-その他のシェル、または標準の短いプロンプトを無効にして独自の形式を使う場合は、以下の手動設定例を利用できます。
+独自のプロンプトを設定した場合は、ダッシュボードで `p` を押して、組み込みのプロンプトをオフにしてください。
 
-### Bash
+## <a name="ai-coding-agents"></a>AI エージェントと長時間のセッション
 
-`~/.bashrc` に以下を追加する:
-
-```bash
-export PS1='\$ '
-```
-
-シェルを再起動せずに適用する:
-
-```bash
-source ~/.bashrc
-```
-
-### Zsh
-
-`~/.zshrc` に以下を追加する:
-
-```zsh
-PROMPT='$ '
-```
-
-シェルを再起動せずに適用する:
-
-```zsh
-source ~/.zshrc
-```
-
-### PowerShell (Windows)
-
-プロファイルファイルがまだ存在しない場合は作成し、開く:
-
-```powershell
-New-Item -Path $PROFILE -Type File -Force
-notepad $PROFILE
-```
-
-プロファイルに以下を追加する:
-
-```powershell
-function prompt { "$ " }
-```
-
-シェルを再起動せずに適用する:
-
-```powershell
-. $PROFILE
-```
-
-### コマンドプロンプト (Windows)
-
-現在のセッション用に最小限のプロンプトを設定する:
-
-```cmd
-PROMPT $$
-```
-
-永続的にするには、**コントロールパネル → システム → システムの詳細設定 → 環境変数** から `PROMPT` を値 `$$` の**ユーザー**または**システム**環境変数として追加してください。
+- [AIコーディングエージェント (ACP)](./cli-acp)：Spck Editor の AI チャットから Claude Code、Codex、Gemini CLI を実行します。
+- [Tmux を使う](./tmux)：切断した後も CLI とエージェントを動かし続けます。
+- [Claude スキル：Linux サービス](./claude-skill)：起動時に CLI を自動的に開始します。

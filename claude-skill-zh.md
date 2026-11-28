@@ -1,46 +1,12 @@
 # <a name="claude-skill"></a>Claude 技能：将 Spck CLI 作为 Linux 服务运行
 
-本页提供一个可下载的 [Claude Code 技能](https://docs.claude.com/en/docs/claude-code/skills)，用于自动化在 Linux 上将 Spck CLI（`spck`）安装为 `systemd` 服务的过程。安装技能后，你可以让 Claude Code "将 spck 作为服务运行"，它会检查你的环境、生成填入实际绝对路径的正确 unit 文件、安装并验证其是否正常运行——无需从清单中复制粘贴命令。
+这个 [Claude Code 技能](https://docs.claude.com/en/docs/claude-code/skills)会把 Spck CLI 设置为 `systemd` 服务，让它开机自动启动，并在崩溃后自动重启。对 Claude Code 说“把 spck 作为服务运行”，它就会检查您的系统，用您真实的路径编写单元文件，安装该文件，并确认服务正在运行。
 
-该技能自动化了与 [使用 Tmux → 替代方案：Linux 服务](./tmux#linux-service) 中描述的相同 systemd 配置，并加入了手动编写 unit 文件时容易遗漏的预检检查和失败诊断。
+它完成的工作与[手动设置](./tmux#linux-service)相同，另外还会做一些手动操作时容易遗漏的检查。
 
-## <a name="download"></a>下载
+## <a name="download"></a><a name="installation"></a>安装
 
-下载技能文件并保存到本地 Claude Code 技能目录：
-
-```bash
-mkdir -p ~/.claude/skills/spck-cli-service
-curl -fsSL https://docs.spck.io/assets/skills/spck-cli-service/SKILL.md \
-  -o ~/.claude/skills/spck-cli-service/SKILL.md
-```
-
-或手动下载：<a href="/assets/skills/spck-cli-service/SKILL.md" download>SKILL.md</a>——放置到 `~/.claude/skills/spck-cli-service/SKILL.md`。
-
-## <a name="what-the-skill-does"></a>技能的作用
-
-被调用时，技能引导 Claude Code 完成完整安装：
-
-1. 验证主机是运行 `systemd` 的 Linux。
-2. 解析 `spck` 的绝对路径（避免导致 `ExecStart` 失效的 `PATH` 不匹配）。
-3. 如果 `node` 通过 `nvm` 安装则发出警告——这些路径在每次 Node 升级时都会变化，并静默地破坏 unit。
-4. 确认 `~/.spck-editor/.credentials.json` 存在（CLI 必须在作为服务运行之前至少以交互方式运行一次）。
-5. 根据需求在**用户服务**（`systemctl --user`，无需 `sudo`）和**系统服务**之间选择。
-6. 写入填入实际路径的 unit 文件——无占位符。
-7. 执行 `daemon-reload`、`enable --now`，然后追踪 journal 以确认 CLI 已连接到中继服务器。
-
-技能还记录了七种最常见的故障模式（错误的 `ExecStart` 路径、缺少凭证、项目目录权限错误、触发 `start-limit-hit` 的重启循环、npm 升级后的过期 nvm 路径等），以便 Claude Code 能够诊断损坏的服务而不是简单地重新生成 unit 文件。
-
-## <a name="installation"></a>安装
-
-<div class="ptabs">
-  <div class="ptabs-nav">
-    <button type="button" class="ptabs-btn" data-tab="claude-code">Claude Code (CLI)</button>
-    <button type="button" class="ptabs-btn" data-tab="claude-desktop">Claude Desktop</button>
-  </div>
-  <div class="ptabs-body">
-    <div class="ptabs-pane" data-tab="claude-code">
-
-**第 1 步 — 下载技能文件：**
+请把技能安装在**将要运行 `spck` 的 Linux 机器上**。如果是远程服务器，请通过 SSH 在该服务器上运行 Claude Code。
 
 ```bash
 mkdir -p ~/.claude/skills/spck-cli-service
@@ -48,106 +14,48 @@ curl -fsSL https://docs.spck.io/assets/skills/spck-cli-service/SKILL.md \
   -o ~/.claude/skills/spck-cli-service/SKILL.md
 ```
 
-**第 2 步 — 验证 Claude Code 已识别它：**
+也可以下载 <a href="/assets/skills/spck-cli-service/SKILL.md" download>SKILL.md</a> 并保存到该文件夹。然后启动 Claude Code，运行 `/skills`，确认列表中有 `spck-cli-service`。如果没有，请重启 Claude Code。
 
-```bash
-claude /skills
-```
-
-你应该在列表中看到 `spck-cli-service`。如果没有，重启 Claude Code 让它重新扫描技能目录。
-
-</div>
-    <div class="ptabs-pane" data-tab="claude-desktop">
-
-Claude Desktop 在 macOS 和 Linux 上从同一个 `~/.claude/skills/` 目录加载技能。在 Windows 上，路径是 `%USERPROFILE%\.claude\skills\`——但技能本身只在 Linux 主机上工作，因此请将其安装在你想运行 `spck` 的机器上，而不是运行 Claude Desktop 的机器上。
-
-如果你管理的是远程 Linux 服务器，请在该服务器上通过 SSH 运行 Claude Code（或通过 Spck CLI 终端，它为服务器提供完整的 shell 访问）。在本地 Mac 上安装技能无法帮助配置远程 Linux 服务。
-
-</div>
-  </div>
-</div>
+使用该技能之前，请先以交互方式运行一次 `spck`，完成登录。
 
 ## <a name="usage"></a>使用方法
 
-安装后，用自然语言向 Claude Code 发出请求来调用技能。可以触发技能的示例：
+用自然语言提问即可，例如：
 
-- "将 spck 安装为 systemd 服务"
-- "让 Spck CLI 开机自启"
-- "我的 spck-cli.service 一直在重启，你能调试一下吗？"
-- "将 spck 作为守护进程运行，这样 SSH 断开后也能继续工作"
+- “把 spck 安装为 systemd 服务”
+- “让 Spck CLI 开机自动启动”
+- “我的 spck-cli.service 一直在重启，能帮我调试吗？”
 
-Claude Code 会读取技能，执行预检（会提示你批准每个命令），然后生成并安装 unit 文件。在批准前审查每个命令——特别是在 `sudo` 下写入 `/etc/systemd/system/` 的命令。
+Claude Code 在执行每条命令前都会征求您的同意。请仔细检查，尤其是写入 `/etc/systemd/system/` 的 `sudo` 命令。
 
-## <a name="what-gets-installed"></a>安装内容
+## <a name="what-the-skill-does"></a>检查内容
 
-技能安装一个单独的 unit 文件。用户服务的文件路径为：
+<a name="why-a-skill-instead-of-copy-paste"></a>
 
-```bash
-~/.config/systemd/user/spck-cli.service
-```
+- 机器运行的是带有 `systemd` 的 Linux。
+- `ExecStart` 使用 `spck` 的绝对路径。systemd 无法使用登录 shell 的 `PATH`。
+- Node 不是通过 `nvm` 安装的，因为它的路径会随每次 Node 升级而改变，导致服务失效。
+- 您已经登录（存在 `~/.spck-editor/.credentials.json`）。否则服务会悄无声息地退出。
+- 服务用户拥有项目文件夹。否则 CLI 会因 `EACCES` 失败并不断重启。
+- 无头服务器上的用户服务已启用 `loginctl enable-linger`，因此无需登录会话也能运行。
 
-内容类似：
+接着，它会选择**用户服务**（`~/.config/systemd/user/spck-cli.service`，无需 `sudo`）或**系统服务**（`/etc/systemd/system/spck-cli.service`），启用该服务，并检查日志，确认 CLI 已连接到中继。如果服务之后出现故障，该技能会帮助 Claude Code 诊断问题，而不只是重写文件。
 
-```ini
-[Unit]
-Description=Spck CLI Server
-After=network-online.target
-Wants=network-online.target
-
-[Service]
-Type=simple
-WorkingDirectory=%h/your-project
-ExecStart=/usr/local/bin/spck
-Restart=on-failure
-RestartSec=5
-StartLimitIntervalSec=60
-StartLimitBurst=5
-
-[Install]
-WantedBy=default.target
-```
-
-对于系统服务，文件位于 `/etc/systemd/system/spck-cli.service`，并添加 `User=` 和 `Group=` 指令。技能根据你的环境选择正确的变体，并将实际绝对路径写入文件。
-
-## <a name="why-a-skill-instead-of-copy-paste"></a>为什么用技能而不是复制粘贴？
-
-[tmux 文档](./tmux#linux-service)中的 unit 文件只是起点，但服务要真正正常工作需要几件事都正确：
-
-- `ExecStart` 必须是 `spck` 的**绝对路径**。在登录 shell 中执行 `which spck` 会解析 `.bashrc` 中的 PATH 操作，但 systemd 看不到这些。
-- 如果 `spck` 通过 `nvm` 安装，路径中嵌入了 Node 版本——升级 Node 会静默地破坏服务，直到下次重启。
-- CLI 必须至少以交互方式运行一次才能创建 `~/.spck-editor/.credentials.json`。没有凭证的全新服务启动会干净地退出，没有明显错误。
-- `User=` 必须拥有 `WorkingDirectory`，否则文件监视会遇到 `EACCES` 并导致 CLI 进入重启循环。
-- 用户服务在无头服务器上需要 `loginctl enable-linger`，否则只有在登录会话活跃时才会运行。
-
-技能将这些全部自动化，这样你就不必记住这些细节。
+<a name="what-gets-installed"></a>
 
 ## <a name="uninstall"></a>卸载
 
-禁用并删除服务：
-
 ```bash
+# User service
 systemctl --user disable --now spck-cli
 rm ~/.config/systemd/user/spck-cli.service
 systemctl --user daemon-reload
-```
 
-对于系统服务：
-
-```bash
+# System service
 sudo systemctl disable --now spck-cli
 sudo rm /etc/systemd/system/spck-cli.service
 sudo systemctl daemon-reload
-```
 
-从 Claude Code 中删除技能本身：
-
-```bash
+# The skill itself
 rm -rf ~/.claude/skills/spck-cli-service
 ```
-
-## <a name="see-also"></a>另请参阅
-
-- [移动端 AI 编程助手 (ACP)](./cli-acp) — 当 CLI 作为服务运行后，这就是让您从手机驱动 Claude Code（以及 Codex / Gemini）的关键所在，费用通过您自己的 Anthropic 订阅而非 Spck Editor 配额扣除。
-- [使用 Tmux](./tmux) — 使用 `tmux` 在 SSH 断开时保持 CLI 运行的替代方法。
-- [高级用法](./cli-advanced) — 完整的 CLI 命令参考、配置覆盖和多项目设置。
-- [配置](./cli-config) — unit 文件未涵盖的终端、文件系统、安全和认证设置。

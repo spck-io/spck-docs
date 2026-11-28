@@ -1,255 +1,84 @@
-# <a name="ai-coding-agents-acp"></a>KI-Programmieragenten auf dem Mobilgerät (ACP)
+# <a name="ai-coding-agents-acp"></a>KI-Coding-Agenten auf dem Smartphone (ACP)
 
-Führen Sie **Claude Code**, **OpenAI Codex** oder **Gemini CLI** direkt von Ihrem Smartphone aus über den **AI Chat** des Spck Editors aus. Die Spck CLI verbindet Ihren Editor über das offene [Agent Client Protocol (ACP)](https://agentclientprotocol.com/) mit lokal installierten Agenten-CLIs, sodass das Modell auf Ihrem Rechner, mit Ihrem Abo, gegen Ihre echten Dateien läuft — während Sie es vom Mobilgerät aus überwachen.
+Führen Sie **Claude Code**, **OpenAI Codex** oder **Gemini CLI** auf Ihrem Computer aus und steuern Sie den Agenten über den **KI-Chat** von Spck Editor auf Ihrem Smartphone. Der Agent arbeitet mit Ihren echten Dateien und Ihrem eigenen KI-Abo. Spck CLI überträgt die Nachrichten über das offene [Agent Client Protocol (ACP)](https://agentclientprotocol.com/).
 
-![ACP-Modus für lokale KI im AI Chat des Spck Editors, der Claude Code auf einem Desktop von einem Smartphone aus steuert](https://docs.spck.io/assets/gifs/acp-ai.gif)
+![Claude Code vom Smartphone aus über den KI-Chat von Spck Editor steuern](https://docs.spck.io/assets/gifs/acp-ai.gif)
 
-## <a name="acp-overview"></a>Was ist ACP und warum sollte man es nutzen?
+<a name="acp-overview"></a>
 
-Das Agent Client Protocol (ACP) ist ein offener Standard von Zed Industries für die Kommunikation zwischen Editor und KI-Agent, im selben Geist wie das Language Server Protocol (LSP). Spck CLI 0.6.0+ implementiert ACP und fungiert als **Transportschicht** zwischen dem AI Chat des Spck Editors (dem Client) und jedem ACP-fähigen Agenten-Binary, das Sie installiert haben (dem Agenten).
+## <a name="acp-installation"></a>Einrichten
 
-Im Vergleich zum serverbasierten AI Chat in der App bietet Ihnen der lokale ACP-Pfad:
+1. **Installieren und starten Sie [Spck CLI](./cli-start)** in Ihrem Projektordner (Version 0.8.0 oder neuer).
+2. **Melden Sie sich beim Agenten an**, auf demselben Computer und mit demselben Benutzerkonto, unter dem die CLI läuft:
 
-- **Ihr eigenes Abo** — Agenten-Aufrufe werden Ihrem Claude Code / ChatGPT / Gemini-Konto in Rechnung gestellt, nicht Ihrem AI-Kontingent im Spck Editor.
-- **Echter Dateisystemzugriff** — Agenten lesen und schreiben echte Dateien auf der Festplatte über die CLI, nicht die In-Memory-Kopien des Editors.
-- **Native Tools** — Datei-Watcher, Language-Server und Shell-Befehle laufen auf Ihrem realen Rechner.
-- **Kontinuität mit dem Desktop** — dasselbe `claude` / `gemini` / `codex` Login, das Sie am Schreibtisch verwenden, treibt auch den mobilen Chat an.
+   | Agent | Installation | Anmeldung |
+   | --- | --- | --- |
+   | Claude Code | In Spck CLI enthalten | `claude` |
+   | OpenAI Codex | In Spck CLI enthalten | `codex login` |
+   | Gemini CLI | [`gemini` installieren](https://github.com/google-gemini/gemini-cli) | `gemini` |
 
-## <a name="acp-supported-agents"></a>Unterstützte KI-Agenten
+3. **Verbinden Sie Spck Editor** mit der CLI, öffnen Sie den **KI-Chat** und wählen Sie den Agenten in der Auswahl.
 
-Spck CLI 0.8.0+ enthält die ACP-Adapter für Claude Code und Codex; eine globale Adapter-Installation ist nicht nötig. Melden Sie sich mit dem eigenen Login des Agenten auf dem CLI-Rechner an. Gemini CLI wird separat installiert und über `PATH` erkannt.
+Das Dashboard listet die gefundenen Agenten auf. Fehlt einer, drücken Sie `l` für Details.
 
-| Agent             | Installation                                                                         |
-| ----------------- | ------------------------------------------------------------------------------------ |
-| **Claude Code** | ACP-Adapter in Spck CLI enthalten; auf dem CLI-Rechner anmelden |
-| **OpenAI Codex** | ACP-Adapter in Spck CLI enthalten; auf dem CLI-Rechner anmelden |
-| **Gemini CLI**    | [`gemini`](https://github.com/google-gemini/gemini-cli)                              |
+<a name="acp-supported-agents"></a><a name="acp-authentication"></a>
 
-## <a name="acp-installation"></a>Installation und Einrichtung
+Jeder Agent behält seine eigene Anmeldung auf Ihrem Computer. Spck Editor sieht diese Zugangsdaten nie. Wenn Sie auf einen anderen Rechner wechseln, melden Sie sich dort erneut an.
 
-### 1. Spck CLI installieren
+## <a name="acp-billing"></a>Abrechnung und Limits
 
-Falls Sie es noch nicht haben:
+Die Nutzung des Agenten rechnet Ihr KI-Anbieter ab (Anthropic, OpenAI oder Google), nicht Spck. Spck berechnet nichts zusätzlich und verbraucht für ACP-Chats nicht das KI-Kontingent Ihres Spck-Tarifs.
 
-```bash
-npm install -g spck
-# oder ohne Installation ausführen
-npx spck@latest
-```
+> **Claude Code:** Wenn Claude Code von einem Drittanbieter-Tool wie Spck Editor gesteuert wird, rechnet Anthropic die Nutzung auf ein **separates Rate-Limit** an, getrennt von Ihren interaktiven `claude`-Sitzungen. Eines kann erschöpft sein, während das andere noch Spielraum hat. Prüfen Sie `/usage` in `claude`, die [Anthropic Console](https://platform.claude.com/usage) und die [Kosten von Claude Code](https://code.claude.com/docs/en/costs).
 
-Siehe [Erste Schritte mit der Spck CLI](./cli-start) für den vollständigen Erstkonfigurations-Assistenten.
+- **Codex:** verwendet Ihre ChatGPT-Anmeldung oder Ihren OpenAI-API-Schlüssel, mit denselben Limits, als würden Sie `codex` selbst ausführen.
+- **Gemini CLI:** verwendet Ihr Google-Konto oder Ihren Gemini-API-Schlüssel. Siehe [Rate-Limits von Gemini](https://ai.google.dev/gemini-api/docs/rate-limits).
 
-### 2. Gewünschte Agenten vorbereiten
+**Spck-Tarif:** Ein kostenloses Konto (30 Minuten CLI-Zeit pro Tag) genügt, in der Vollversion wie in Lite. Siehe [Tarife](./plans#feature-access).
 
-Nutzen Sie die enthaltenen Claude-Code- oder Codex-Adapter oder installieren Sie Gemini CLI separat. Sie können den Agenten pro Chat wählen. Melden Sie sich auf demselben Rechner und unter demselben Benutzerkonto an, mit dem Spck CLI läuft.
+## <a name="acp-vs-server-routed"></a>Lokaler Agent oder Cloud-KI-Chat
 
-### 3. Jeden Agenten einmal authentifizieren
+| | Cloud-KI-Chat (ohne CLI) | Lokaler Agent (ACP) |
+| --- | --- | --- |
+| Läuft auf | Den Servern von Spck | Ihrem Computer |
+| Dateien | Das Projekt im Editor | Echte Dateien unter dem Stammordner der CLI |
+| Bezahlt mit | KI-Kontingent Ihres Spck-Tarifs | Ihrem Konto beim KI-Anbieter |
+| CLI muss laufen | Nein | Ja |
+| Berechtigungsabfragen auf Ihrem Smartphone | Wo nötig | Ja |
 
-Die Agenten-CLIs verwalten ihre eigenen Logins außerhalb des Spck Editors:
+Beide lesen eine Datei `AGENTS.md` im Projektstammordner, sodass Sie dem Chat dauerhafte Anweisungen geben können. Lokale Agenten lesen sie selbst; der Cloud-Chat fügt sie jedem Prompt hinzu (bis zu 20.000 Zeichen).
 
-```bash
-claude            # Anthropic Claude Code Login-Flow
-codex login       # OpenAI Codex Login-Flow (von codex-acp verwendet)
-gemini            # Google Gemini Login-Flow
-```
+Sie können im KI-Chat jederzeit zwischen beiden wechseln.
 
-Wenn Sie diesen Schritt überspringen, zeigt der Spck Editor beim ersten Start eines Chats eine Fehlermeldung wie `ACP agent requires authentication; run <binary> login and retry` an.
+## <a name="acp-configuration"></a>ACP ausschalten
 
-### 4. Spck CLI starten
-
-```bash
-cd /path/to/your/project
-spck
-```
-
-Das Dashboard listet verfügbare Agenten unter den Fähigkeiten auf. Mit **`l`** öffnen Sie die Erkennungs-Logs vom Start. Wenn kein lokaler Agent verfügbar ist, nutzen Sie die Cloud-Option im KI-Chat.
-
-### 5. Spck Editor verbinden
-
-Scannen Sie den QR-Code oder verwenden Sie die [manuelle Eingabe](./cli-start#connecting). Sobald die Verbindung steht, öffnen Sie den **AI Chat** im Spck Editor — der Transportumschalter zeigt die lokalen Agenten neben der Cloud-Option an.
-
-## <a name="acp-authentication"></a>Authentifizierung
-
-Jeder Agent verwaltet seine eigenen Zugangsdaten auf dem Rechner, auf dem die Spck CLI läuft. Führen Sie den Login-Flow einmal pro Agent aus:
-
-```bash
-# Claude Code
-claude
-
-# Codex (codex-acp nutzt das eigene Login der Codex-CLI)
-codex login
-
-# Gemini CLI
-gemini
-```
-
-Wenn Sie neu installieren oder den Rechner wechseln, wiederholen Sie das Login auf dem neuen Host. Die Authentifizierung erfolgt **pro Host, pro Agent** — der Spck Editor selbst speichert diese Zugangsdaten niemals.
-
-## <a name="acp-billing"></a>Abrechnung und Ratenlimits
-
-Da ACP den Agenten auf Ihrem Rechner mit Ihren eigenen Zugangsdaten ausführt, **wird die gesamte Nutzung Ihrem Konto bei diesem Anbieter in Rechnung gestellt** — nicht Ihrem Spck-Editor-Abo. Spck Editor und die Spck-Relay-Server fungieren in diesem Modus als reine Transportschicht und verbrauchen kein AI-Kontingent in der App für ACP-Verkehr.
-
-### Claude Code Abrechnung
-
-> ⚠️ **Wichtig — Claude Code wendet ein separates Ratenlimit-Kontingent an, wenn es von Drittanbieter-Tools angesteuert wird.**
->
-> Wenn Claude Code von einem Drittanbieter-Client über ACP aufgerufen wird, zählt Anthropic diesen Verkehr gegen ein **anderes Ratenlimit-Kontingent** als Ihre interaktiven `claude` CLI-Sitzungen mit einem Pro / Max-Abo. Praktische Konsequenz: Sie können das Drittanbieter-Kontingent ausschöpfen, während Sie noch interaktiven Claude-Code-Spielraum haben (oder umgekehrt), und Sie können sie nicht zusammenführen.
->
-> Prüfen Sie `/usage` innerhalb von `claude` und die [Anthropic Console](https://platform.claude.com/usage), um Ihren aktuellen Verbrauch zu sehen, und beachten Sie die [Claude Code Kosten- und Limit-Dokumentation](https://code.claude.com/docs/en/costs) für die Zahlen, die zu Ihrem Tarif gehören.
-
-### Codex (codex-acp) Abrechnung
-
-Abgerechnet über das eigene Auth der OpenAI Codex CLI — Ihren OpenAI API-Schlüssel oder ChatGPT-Login. Die Nutzung zählt gegen den Tarif dieses Kontos. Preise und Kontingente entsprechen der interaktiven `codex`-Nutzung; siehe [openai.com/codex](https://github.com/openai/codex) und Ihr OpenAI-Dashboard für aktuelle Zahlen.
-
-### Gemini CLI Abrechnung
-
-Abgerechnet über Ihr Google-Konto oder Ihren Gemini-API-Schlüssel. Die Nutzung zählt gegen den Gemini-Tarif oder das API-Kontingent dieses Logins. Siehe [ai.google.dev](https://ai.google.dev/gemini-api/docs/rate-limits) für Ratenlimit-Details.
-
-## <a name="acp-configuration"></a>Konfiguration
-
-ACP ist standardmäßig aktiviert und wird über die `spck-cli.config.json` des Projekts konfiguriert:
+ACP ist standardmäßig an. Damit Spck Editor auf einem Computer keine Agenten ausführt, drücken Sie `a` im Dashboard oder setzen Sie:
 
 ```json
-{
-  "acp": {
-    "enabled": true
-  }
-}
+{ "acp": { "enabled": false } }
 ```
 
-Siehe [Konfiguration → ACP-Einstellungen](./cli-config#acp-settings) für das vollständige Schema.
+Agenten werden bei jedem Start der CLI erkannt. Gemini CLI erscheint nur, wenn `gemini` installiert ist.
 
-### ACP pro Projekt deaktivieren
+## <a name="acp-tmux"></a>Lang laufende Sitzungen
 
-Wenn Sie nicht möchten, dass der Spck Editor einen lokalen Agenten auf diesem Host steuern kann:
+Bricht die Verbindung ab, läuft der Agent weiter, und der Chat holt beim erneuten Verbinden auf. Schließen Sie aber das Terminal der CLI, stoppt alles. Für lange Aufgaben starten Sie die CLI in [tmux](./tmux) oder führen sie als [Linux-Dienst](./claude-skill) aus.
 
-```json
-{
-  "acp": {
-    "enabled": false
-  }
-}
-```
+## <a name="acp-faq"></a>FAQ
 
-Bei Deaktivierung versteckt der Transportumschalter des Editors die lokale Agenten-Option und jeder `acp.*`-RPC wird mit `FEATURE_DISABLED` abgelehnt. Der Einrichtungsassistent stellt diese Frage beim ersten Start (Standard `Y`); Konfigurationen, die der Option vorausgehen, werden automatisch mit `acp.enabled: true` geladen und neu gespeichert.
+**Kann ich Claude Code auf meinem Smartphone nutzen?** Ja. Melden Sie sich auf Ihrem Computer mit `claude` an, führen Sie `spck` aus, verbinden Sie sich aus Spck Editor und wählen Sie im KI-Chat Claude Code.
 
-### Einen einzelnen Agenten deaktivieren
+**Kann ich den Agenten statt auf meinem Laptop auf einem Server ausführen?** Ja. Jeder Linux- oder macOS-Rechner, auf dem Spck CLI läuft, funktioniert.
 
-Um einen _bestimmten_ Agenten nicht mehr anzubieten und ACP für die anderen aktiviert zu lassen, deinstallieren Sie das Binary dieses Agenten. Die Erkennung läuft bei jedem CLI-Start, sodass der Transportumschalter des Editors ihn aus der Liste entfernt.
-
-## <a name="acp-vs-server-routed"></a>Lokales ACP vs. serverbasierter AI Chat
-
-| Fähigkeit                            | Serverbasiert (Standard, ohne CLI) | Lokal (ACP, CLI verbunden)              |
-| ------------------------------------ | ---------------------------------- | --------------------------------------- |
-| Wo das Modell läuft                  | Spck Cloud                         | Ihr Rechner                             |
-| Zugangsdaten                         | Ihr Spck-Editor-Konto              | Das eigene Login / der API-Schlüssel des Agenten |
-| Dateizugriff                         | In-Memory-Dateisystem des Editors  | Echte Dateien auf der Festplatte über das CLI-Root |
-| Zählt gegen AI-Kontingent des Spck Editors | Ja                           | **Nein** — wird beim Agenten-Anbieter abgerechnet |
-| Funktioniert ohne laufende CLI       | Ja                                 | Nein (CLI + WebSocket erforderlich)     |
-| Verfügbare Agenten                   | Spck-gehostete Modelle             | Claude Code, Codex, Gemini CLI          |
-| Tool-Berechtigungsabfragen auf dem Smartphone | Wo zutreffend             | Ja, über ACP weitergeleitet             |
-| Token-Streaming                      | Ja                                 | Ja                                      |
-| Multi-Turn-Chat                      | Ja                                 | Ja                                      |
-
-Sie können den Transport mitten im Projekt wechseln — der AI Chat zeigt jeweils diejenigen Pfade an, die basierend auf dem CLI-Verbindungsstatus und den erkannten Agenten verfügbar sind.
-
-## <a name="acp-tmux"></a>Pairing mit Tmux für langlaufende Sitzungen
-
-ACP-Sitzungen bleiben über Editor-Reconnects hinweg bestehen, aber der Spck-CLI-Prozess selbst endet, wenn sein Terminal geschlossen wird. Für langlaufende Agentenarbeit — große Refactorings, mehrstündige Planungssitzungen — starten Sie die CLI in einer [tmux](./tmux)-Sitzung, damit sie SSH-Abbrüche, Terminal-Schließungen und Laptop-Schlafmodi überlebt:
-
-```bash
-tmux new -s spck
-spck
-# Ctrl+B dann D zum Lösen
-```
-
-Sie können sich auch von Ihrem Smartphone aus über das Spck-CLI-Terminal wieder verbinden und mit `tmux attach -t spck` den Agenten live überwachen. Siehe [Tmux verwenden](./tmux#use-case-1-sharing-agent-sessions-across-desktop-and-mobile) für das vollständige Muster, einschließlich des Betriebs der CLI als dauerhafter Hintergrunddienst.
-
-Für Linux-Hosts bietet die Seite [Claude Skill: Linux Service](./claude-skill) eine Ein-Befehl-Einrichtung, um die Spck CLI als `systemd`-Dienst zu betreiben, sodass die WebSocket — und alle ACP-Sitzungen darauf — beim Booten automatisch starten.
-
-## <a name="acp-faq"></a>Häufig gestellte Fragen
-
-### Kann ich Claude Code auf meinem Smartphone nutzen?
-
-Ja. Installieren Sie Claude Code auf Ihrem Desktop, authentifizieren Sie sich mit `claude`, und starten Sie dann `spck` in Ihrem Projekt. Verbinden Sie den Spck Editor von Ihrem Smartphone aus und wählen Sie Claude Code im Transportumschalter des AI Chats. Das Modell läuft auf Ihrem Desktop mit Ihrem Abo; Sie steuern es vom Smartphone aus.
-
-### Sieht der Spck Editor meinen Claude / OpenAI / Gemini API-Schlüssel?
-
-Nein. Jede Agenten-CLI verwaltet ihre eigenen Zugangsdaten auf dem Rechner, auf dem die Spck CLI läuft. ACP-Nachrichten werden über die verschlüsselte WebSocket-Verbindung zwischen Smartphone und CLI getunnelt, aber die eigenen Auth-Tokens des Agenten verlassen Ihren Host niemals.
-
-### Gibt es zusätzliche Kosten für die Nutzung von Claude Code über den Spck Editor?
-
-Keine zusätzlichen Spck-Editor-Gebühren. Die Nutzung des Agenten zählt gegen Ihren Anthropic- / OpenAI- / Google-Tarif genauso, als würden Sie den Agenten interaktiv am Schreibtisch nutzen — außer dass Anthropic ein separates Ratenlimit-Kontingent für Drittanbieter-Clients anwendet; siehe [Abrechnung und Ratenlimits](#acp-billing) oben.
-
-### Brauche ich ein bezahltes Spck-Editor-Abo, um ACP zu nutzen?
-
-In der Vollversion: Nein. Die kostenlose Stufe (30 Min/Tag CLI-Verbindung) reicht aus, um jeden ACP-Agenten anzusteuern. Nur der serverbasierte AI Chat in der App verbraucht das Spck-Editor-AI-Kontingent.
-
-Lite unterstützt Remote-Projekte auf Ihrem Desktop oder einer öffentlichen VM über Spck CLI. Dafür sind ein **Spck-Konto und ein aktives Spck-Abonnement** erforderlich, zusätzlich zum einmaligen Lite-Kauf. Das Abonnement hilft, die laufenden Kosten für Hosting, Betrieb und Wartung der Spck-Server zu decken. Die enthaltenen lokalen Editor- und Git-Werkzeuge bleiben ohne Abonnement nutzbar.
-
-### Was passiert, wenn ich meine WLAN-Verbindung mitten im Chat verliere?
-
-Der Agentenprozess bleibt auf dem CLI-Host am Leben. Wenn der Editor sich wieder verbindet, wird die Sitzung mit vollständigem Chatverlauf fortgesetzt. Streaming-Ausgaben, die ankamen, während Sie offline waren, werden bei der erneuten Verbindung wiedergegeben.
-
-### Kann ich Agenten auf einem Remote-Server statt auf meinem Laptop ausführen?
-
-Ja. Führen Sie die Spck CLI auf jedem erreichbaren Linux/macOS-Host aus — einer Dev-VM, einem Heimserver, einer Workstation — und verbinden Sie sich über den Relay-Server. Kombinieren Sie es mit [tmux](./tmux) oder dem [systemd-Skill](./claude-skill), um die CLI zwischen Verbindungen am Leben zu halten.
-
-### Funktioniert ACP mit dem Spck Editor Lite?
-
-Ja. ACP-Verkehr nutzt denselben WebSocket-Transport wie Dateisystem und Git, was Spck Editor Lite unterstützt. Stellen Sie sicher, dass `security.userAuthenticationEnabled` in Ihrer CLI-Konfiguration auf `false` gesetzt ist — Firebase-Auth wird in Lite nicht unterstützt. Siehe [Konfiguration → Benutzerauthentifizierung](./cli-config#user-authentication).
-
-### Warum erscheint mein Agent nicht im AI Chat?
-
-Prüfen Sie das CLI-Startup-Log auf die Zeile pro Agent:
-
-- Agent nicht erkannt — installieren Sie ihn (siehe [Unterstützte KI-Agenten](#acp-supported-agents)).
-- Erkannt, aber fehlt im Editor — vergewissern Sie sich, dass Sie den eigenen Login-Flow des Agenten abgeschlossen haben (`claude`, `codex login`, `gemini`).
-- ACP deaktiviert — prüfen Sie `acp.enabled` in `.spck-editor/config/spck-cli.config.json`. Siehe [Konfiguration](./cli-config#acp-settings).
+**Funktioniert es mit Lite?** Ja. In Lite verwendet der KI-Chat nur lokale Agenten. Lassen Sie die [Benutzerverifizierung](./cli-config#user-authentication) ausgeschaltet; ist sie an, kann sich Lite nicht verbinden.
 
 ## <a name="acp-troubleshooting"></a>Fehlerbehebung
 
-### Agent erkannt, aber Sitzung startet nicht
-
-Meistens bedeutet das, dass der Agent nicht authentifiziert ist. Führen Sie den Login-Flow des Agenten auf dem CLI-Host aus:
-
-```bash
-claude              # dann den Browser-Auth abschließen
-codex login
-gemini
-```
-
-Wenn das Problem weiter besteht, prüfen Sie die Logs der CLI in `.spck-editor/logs/` für die stderr-Ausgabe des Agenten, die normalerweise auf das fehlschlagende Auth oder Binary hinweist.
-
-### Ratenlimit-Fehler während eines Chats
-
-Bei Claude Code gibt der Editor die Anthropic-429-Meldung wortwörtlich weiter. Prüfen Sie die [Anthropic Console Nutzungsseite](https://platform.claude.com/usage) und die [Claude Code Kosten-Docs](https://code.claude.com/docs/en/costs) — denken Sie daran, dass das Drittanbieter-Ratenlimit-Kontingent von Ihrem interaktiven `claude`-Kontingent getrennt ist.
-
-Bei Codex und Gemini gibt der Editor den eigenen Kontingentfehler des Anbieters weiter. Lösen Sie es über die Konsole des Anbieters.
-
-### CLI stürzt beim Start einer ACP-Sitzung ab
-
-Spck CLI loggt den ACP-Verkehr nach `.spck-editor/logs/`. Verfolgen Sie die neueste Log-Datei, während Sie das Problem reproduzieren:
-
-```bash
-tail -f .spck-editor/logs/spck-*.log
-```
-
-Melden Sie einen Bug unter [github.com/spck-editor](https://github.com/spck-editor) mit dem relevanten Ausschnitt.
-
-### Agent ändert Dateien außerhalb des Projekt-Roots
-
-ACP-Agenten sind auf das konfigurierte `root`-Verzeichnis der CLI beschränkt. Wenn Sie Schreibvorgänge außerhalb davon sehen, melden Sie ein Issue — das sollte nicht passieren. Als Workaround führen Sie `spck --root /path/to/specific/project` aus, um den Bereich weiter einzugrenzen.
-
-## <a name="acp-see-also"></a>Siehe auch
-
-- [Erste Schritte mit der Spck CLI](./cli-start) — installieren, authentifizieren und erstmals verbinden
-- [CLI-Referenz](./cli) — Relay-Server, täglicher Workflow, Verbindungslimits
-- [Konfiguration → ACP-Einstellungen](./cli-config#acp-settings) — die `acp.enabled`-Konfigurationsoption
-- [Erweiterte Nutzung](./cli-advanced) — CLI-Flags, mehrere Projekte, Tipps für mobile Prompts
-- [Tmux verwenden](./tmux) — ACP-Sitzungen über Reconnects hinweg am Leben halten
-- [Claude Skill: Linux Service](./claude-skill) — Spck CLI als `systemd`-Dienst betreiben, sodass ACP immer verfügbar ist
-- [Agent Client Protocol Spezifikation](https://agentclientprotocol.com/) — der offene Standard, den ACP implementiert
-- [Claude Code Dokumentation](https://docs.claude.com/en/docs/claude-code/overview)
-- [Gemini CLI Repository](https://github.com/google-gemini/gemini-cli)
-- [OpenAI Codex CLI](https://github.com/openai/codex)
+| Problem | Lösung |
+| --- | --- |
+| Agent fehlt im KI-Chat | Installieren Sie ihn (nur Gemini), melden Sie sich an und prüfen Sie, ob ACP an ist (`a` im Dashboard). Starten Sie die CLI neu. |
+| „ACP agent requires authentication“ | Führen Sie die Anmeldung des Agenten auf dem Computer der CLI aus: `claude`, `codex login` oder `gemini`. |
+| Sitzung startet nicht | Wie oben. Prüfen Sie dann die Logs in `.spck-editor/logs/`. |
+| Fehler wegen Rate-Limits | Die Meldung stammt von Ihrem KI-Anbieter. Prüfen Sie dessen Nutzungsseite. Denken Sie bei Claude Code an das [separate Limit](#acp-billing). |
+| CLI stürzt während eines Chats ab | Führen Sie beim Nachstellen `tail -f .spck-editor/logs/spck-*.log` aus und senden Sie die Ausgabe an [support@spck.io](mailto:support@spck.io). |
+| Agent bearbeitet Dateien außerhalb des Projekts | Agenten sind auf den Stammordner der CLI beschränkt. Bitte melden Sie das, und schränken Sie den Zugriff mit `spck --root` ein. |

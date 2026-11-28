@@ -1,326 +1,108 @@
-# <a name="getting-started"></a>Primeiros Passos
+# <a name="getting-started"></a>Primeiros passos
 
-## <a name="getting-started-overview"></a>Visão Geral
+<a name="getting-started-overview"></a>
 
-O Spck Editor é uma solução de edição de código móvel com múltiplas variantes projetadas para desenvolvedores.
+O Spck Editor é um editor de código feito para celulares e tablets, com Git, pré-visualização de projetos e IA integrados.
 
-### Versões
+## <a name="versions"></a>Baixe o app
 
-#### Spck Editor (Gratuito)
+| App | Plataformas | O que é |
+| --- | --- | --- |
+| **Spck Editor** | [Android](https://play.google.com/store/apps/details?id=io.spck) · [iOS](https://apps.apple.com/us/app/spck-editor/id1507309511) · [Navegador](https://spck.io/editor) | Grátis, com assinaturas opcionais Torcedor e Ouro |
+| **[Spck Editor Lite](./editor-lite)** | [Android](https://play.google.com/store/apps/details?id=io.spck.lite) · [iOS](https://apps.apple.com/us/app/spck-editor-lite/id6479564286) | Compra única que desbloqueia ferramentas premium de edição e Git |
+| **Spck for NodeJS** | [Android](https://play.google.com/store/apps/details?id=io.spck.editor.node) | Adiciona um terminal com Node.js e npm |
 
-- Funcionalidade básica de edição de código móvel
-- Integração Git nativa no Android e iOS; Git do navegador via isomorphic-git
+Para colocar o editor no seu próprio site, veja [Incorporar o editor](./editor-embed). Para comparar planos e entender o ouro e os créditos de IA, veja [Planos e Ouro](./plans).
 
-#### Spck Editor Lite
+## <a name="getting-started-terminology"></a>Termos usados nesta documentação
 
-**Preço**: Pagamento único
-**Recursos**:
+| Termo | Significado |
+| --- | --- |
+| Teclado Extra | Fileira de símbolos de programação acima do teclado do celular. Mantenha uma tecla pressionada para ver mais símbolos. |
+| Teclado de Toque | Fileira com setas, Tab e outras teclas de edição. |
+| Barra de Ação | Barra de Copiar / Recortar / Colar que aparece acima do texto selecionado. |
+| Cursores de Toque | Alças na tela para mover o cursor e a seleção. |
+| Teclas ⌘ / ⌥ | Ctrl (Command no Mac) e Alt (Option no Mac) no Teclado de Toque. Ative-as em **Preferências → Toque**. |
+| Menu Arquivos | A aba **Arquivos** no menu lateral. |
+| Modo Tablet | Layout estilo desktop para telas grandes, em **Preferências → Toque**. |
 
-- Snippets Personalizados
-- Teclado Preditivo
-- Tema Neon Exclusivo
-- Integração Git aprimorada
+## <a name="keyboard-shortcuts"></a>Atalhos de teclado
 
-#### Spck para NodeJS
+<a name="keyboard-shortcuts-overview"></a>
 
-**Plataforma**: Exclusivo para Android
-**Recurso Principal**: Terminal integrado com suporte NodeJS
+Eles funcionam com um teclado físico ou com as teclas ⌘ e ⌥ do Teclado de Toque. Veja todos em **Preferências → Editor → Atalhos do Teclado**.
 
-A integração Git aprimorada está incluída em uma assinatura Node ativa ou é desbloqueada permanentemente com a compra vitalícia do terminal. Ambas as opções exigem login.
+### <a name="keyboard-shortcuts-editor"></a>Edição
 
-#### Versão para Navegador
+| Atalho | Ação |
+| --- | --- |
+| ⌘ Z / ⌘ ⇧ Z | Desfazer / Refazer |
+| ⌘ D | Duplicar linha |
+| ⌘ / | Comentar ou descomentar linha |
+| ⌥ F | Formatar código |
+| ⌘ F | Localizar |
+| ⌘ G / ⌘ ⇧ G | Localizar próximo / anterior (usa o texto selecionado) |
+| ⌘ L | Ir para a linha |
 
-- Incorporável em qualquer site
-- Interface leve de edição de código
+### <a name="keyboard-shortcuts-quick-actions"></a>App
 
-[Incorporar o editor](./editor-embed)
+| Atalho | Ação |
+| --- | --- |
+| ⌘ O | Arquivos recentes |
+| ⌘ M | Mostrar ou ocultar o menu |
+| ⌘ ⇧ C | Commit do Git |
+| ⌘ ⇧ P | Executar a pré-visualização do projeto |
+| ⌘ ⌥ P | Mostrar ou ocultar a pré-visualização do projeto |
+| ⌘ P | Pré-visualizar o arquivo atual (Markdown, SVG) |
+| ⌘ ⇧ B | Abrir a pré-visualização no navegador (projetos remotos) |
+| ⌘ K | Paleta de comandos (Torcedor, Ouro ou Lite) |
 
-### Recursos Principais
+<a name="screen-reader-support"></a>Para usar só o teclado ou um leitor de tela, veja [Suporte a leitores de tela](./screen-reader-support).
 
-- Design mobile-first
-- [Suporte e limitações do Git](./git-support)
-- Compatibilidade multiplataforma
-- [Suporte a leitores de tela (experimental)](./screen-reader-support)
+## <a name="touch-settings"></a>Configurações de toque
 
-### <a name="git-credentials"></a>Credenciais Git e pull requests
+Todas ficam em **Preferências → Toque**:
 
-<a name="pull-request-management"></a>
+| Configuração | O que faz |
+| --- | --- |
+| <a name="touch-settings-extra"></a>Teclado Extra | Símbolos de programação acima do teclado. |
+| <a name="touch-settings-predictive"></a>Teclado Preditivo | Substitui o Teclado Extra por símbolos de um toque, ordenados pelo que você provavelmente vai digitar em seguida. Ativado por padrão no Lite. Requer Torcedor, Ouro ou Lite. [Saiba mais](./editor-lite#predictive-keyboard) |
+| <a name="touch-settings-touch"></a>Teclado de Toque | Setas, Tab e mais. As teclas podem ser personalizadas. |
+| Mostrar tecla ⌘ / Mostrar tecla ⌥ | Adiciona Ctrl e Alt ao Teclado de Toque para atalhos e múltiplos cursores. |
+| <a name="touch-settings-action-bar"></a>Barra de Ação | Barra de Copiar / Recortar / Colar ao selecionar. |
+| <a name="touch-settings-cursors"></a>Cursores de Toque | Alças de seleção. Desative-as só se você usa mouse ou trackpad. |
+| Modo Tablet | Layout estilo desktop para telas grandes. |
 
-Veja [Suporte ao Git](./git-support) para [configurar tokens](./git-support#git-credentials), [gerenciar pull requests](./git-support#pull-request-management) e usar a [Integração Git aprimorada](./git-support#enhanced-git-integration).
+## <a name="file-navigation"></a>Navegar entre arquivos
 
-### Uso Recomendado
+<a name="file-navigation-overview"></a>
 
-- Edição de código em movimento
-- Modificações rápidas de projetos
-- Aprendizado e prototipagem
+- **Menu Arquivos:** navegue pelo projeto. Toque no ícone de localizar para ir até o arquivo aberto.
+- **Breadcrumb:** navegue a partir da pasta do arquivo atual.
+- **Arquivos recentes (⌘ O):** pesquise arquivos pelo nome.
+- Menus **Procurar** e **Controle de Versão:** abra arquivos a partir dos resultados da pesquisa ou das alterações do Git.
 
-## <a name="getting-started-terminology"></a>Terminologia
+### <a name="file-navigation-tabs"></a>Abas de arquivo
 
-| Termo                | Descrição                                                                                                                                          |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Menu de Navegação    | Refere-se à Primeira Aba no menu lateral em dispositivos móveis, este menu não está disponível na versão para navegador ou no modo Tablet          |
-| Menu de Arquivos     | Refere-se à aba _File_ no menu lateral ou na barra lateral                                                                                         |
-| Teclado Extra        | Em dispositivos móveis existe um teclado adicional com símbolos de codificação comumente usados para inserção rápida                              |
-| Teclado de Toque     | Geralmente isto se refere à linha de teclas contendo as teclas de seta, a tecla tab e mais                                                         |
-| Barra de Ação de Toque | Este é o menu flutuante que aparece acima do cursor quando o texto é selecionado em dispositivo móvel/toque                                      |
-| Cursores de Toque    | Os cursores em tela que aparecem em dispositivo móvel/toque quando o texto é selecionado ou o cursor está ativo                                    |
-| Modo Tablet          | Isto se refere a uma configuração que pode ser ativada em dispositivos de toque maiores como um tablet                                             |
-| Tecla ⌘              | Este símbolo no Teclado de Toque é o mesmo que a tecla Ctrl no Windows ou a tecla Command no Mac                                                   |
-| Tecla ⌥              | Este símbolo no Teclado de Toque é o mesmo que a tecla Alt no Windows ou a tecla Option no Mac                                                     |
+A aba de um arquivo recém-aberto é temporária até você editá-lo (**Preferências → Aparência → Modo de Abas de Arquivo**: *Fixar em Editar*). Escolha *Sempre fixar* para manter todas as abas. As abas podem ser ordenadas por nome, extensão ou caminho. Para ocultá-las, desative **Preferências → Aparência → Abas de arquivo**.
 
-&nbsp;
+## <a name="advanced-editing"></a>Dicas de edição
 
-&nbsp;
+- **Selecionar uma palavra:** toque duas vezes nela.
+- **Envolver uma seleção** com `()`, `[]`, `{}`, `''` ou `""`: selecione o texto e digite o caractere de abertura.
+- **Indentar um bloco:** selecione-o e pressione Tab.
+- <a name="multiple-cursors"></a>**Múltiplos cursores:** ative a tecla ⌥, segure ⌥ e ⌘ e toque onde quiser cada cursor. Ou use **Add Cursor Above** / **Add Cursor Below** na Paleta de comandos.
 
-# <a name="screen-reader-support"></a>Suporte a leitores de tela (experimental)
+## <a name="zen-mode"></a>Modo Zen: mais espaço em telas pequenas
 
-O suporte a leitores de tela é **experimental**. Veja o [guia de leitores de tela](./screen-reader-support) para ativação, edição, navegação pelo teclado, limitações e [feedback](./screen-reader-support#screen-reader-feedback).
+Desative estas opções para dar mais espaço ao código:
 
-&nbsp;
+1. **Preferências → Editor → Números de Linha**
+2. **Preferências → Aparência → Abas de arquivo** (use ⌘ O para trocar de arquivo)
+3. **Preferências → Toque → Barra de Ação** (use o Teclado Extra ou ⌘ C / ⌘ V)
 
-&nbsp;
+## <a name="enhanced-git-integration"></a>Git
 
-# <a name="keyboard-shortcuts"></a>Atalhos de Teclado
+<a name="git-credentials"></a><a name="pull-request-management"></a><a name="merge-conflict-resolution"></a><a name="git-limitations"></a><a name="git-limitations-overview"></a><a name="git-limitations-memory"></a><a name="git-limitations-symlinks"></a><a name="git-limitations-cli"></a>
 
-## <a name="keyboard-shortcuts-overview"></a>Visão Geral
-
-Desbloqueie uma eficiência ultrarrápida com estes atalhos de teclado úteis! Embora não seja um catálogo completo, estas joias irão potencializar sua produtividade e tornar a navegação um passeio.
-
-### Destaques Principais
-
-- **Não exaustivo**: Uma seleção curada dos atalhos mais práticos
-- **Propósito**: Impulsionar seu fluxo de trabalho com comandos rápidos e intuitivos
-- **Benefício**: Economize tempo e reduza a dependência do mouse
-
-> 💡 **Dica Pro**: Memorize estes atalhos e veja sua produtividade decolar! 🌟
-
-Você pode visualizar a lista completa de atalhos indo em `Settings > Editor > Keyboard Shortcuts`
-
-> Usuários premium também podem acessar os Atalhos de Teclado diretamente do Teclado Extra ou usando o atalho `⌘ K`
-
-> Ative a tecla Ctrl/Command (⌘) e a tecla Alt/Options ativando `Settings > Touch > Show ⌘ Key` e `Settings > Touch > Show ⌥ Key`
-
-Para foco do teclado, ativação de menus e edição acessível, veja [Suporte a leitores de tela (experimental)](./screen-reader-support).
-
-## <a name="keyboard-shortcuts-editor"></a>Editor
-
-| Atalho | Ação                                                  |
-| ------ | ----------------------------------------------------- |
-| ⌘ A    | Selecionar Tudo                                       |
-| ⌘ C    | Copiar                                                |
-| ⌘ V    | Colar                                                 |
-| ⌘ X    | Recortar                                              |
-| ⌘ Z    | Desfazer                                              |
-| ⌘ ⇧ Z  | Refazer                                               |
-| ⌘ D    | Duplicar Linha                                        |
-| ⌘ /    | Comentar/Descomentar Linha                            |
-| ⌥ F    | Formatar Código                                       |
-| ⌘ F    | Localizar                                             |
-| ⌘ G    | Localizar Próximo (Funciona com texto selecionado)    |
-| ⌘ ⇧ G  | Localizar Anterior                                    |
-| ⌘ L    | Ir para a Linha                                       |
-
-## <a name="keyboard-shortcuts-quick-actions"></a>Ações Rápidas
-
-| Atalho | Ação                                                 |
-| ------ | ---------------------------------------------------- |
-| ⌘ ⇧ C  | Git Commit                                           |
-| ⌘ O    | Abrir Arquivos Recentes                              |
-| ⌘ ⇧ P  | Iniciar Pré-visualização do Projeto                  |
-| ⌘ P    | Alternar Pré-visualização de Arquivo (SVG, Markdown) |
-| ⌘ K    | **Supporter+**: Abrir Atalhos                        |
-
-&nbsp;
-
-&nbsp;
-
-# <a name="touch-settings"></a>Configurações de Toque
-
-## <a name="touch-settings-extra"></a>Teclado Extra
-
-- O Teclado Extra é um teclado de símbolos projetado para Dispositivos de Toque.
-- Teclas/Símbolos adicionais podem ser acessados pressionando e mantendo as teclas, o que abre um menu de opções.
-- Você pode ativá-lo ou desativá-lo no menu `Settings > Touch > Extra Keyboard`.
-
-> 💡 **Dica Pro**: Veja _**Edição Avançada**_ para dicas sobre como envolver texto, que é compatível com o Teclado Extra.
-
-## <a name="touch-settings-touch"></a>Teclado de Toque
-
-- As Teclas de Toque consistem em uma linha de teclas incluindo Teclas de Seta, Tecla Command e outras teclas frequentemente usadas.
-- Este recurso está disponível em Dispositivos de Toque.
-- Você pode alterná-lo ligado ou desligado na seção `Settings > Touch > Touch Keyboard`.
-
-> 💡 **Dica Pro**: Você pode personalizar teclas individuais neste teclado ajustando as configurações.
-
-## <a name="touch-settings-action-bar"></a>Barra de Ação de Toque
-
-- Uma barra de ação aparecerá com opções de Copiar, Recortar e Colar quando o texto for selecionado.
-- Este recurso pode ser ativado ou desativado em `Settings > Touch > Touch Action Bar`.
-
-## <a name="touch-settings-cursors"></a>Cursores de Toque
-
-- Cursores em tela que aparecem quando o texto é selecionado ou o cursor está ativo.
-- Este recurso pode ser ativado ou desativado em `Settings > Touch > Touch Cursors`.
-
-> 💡 **Dica Pro**: Não é recomendado desativar este recurso a menos que você tenha um mouse/dispositivo apontador pareado com o dispositivo móvel. Desativar os cursores de toque pode melhorar a visibilidade da tela durante a edição e melhorar a experiência de edição ao usar dispositivos apontadores externos.
-
-## <a name="touch-settings-predictive"></a>Teclas Preditivas
-
-- Teclas Preditivas é um recurso premium que substitui o Teclado Extra padrão.
-- Oferece entrada de símbolos com um toque em vez de ter que pressionar e selecionar no Teclado Extra regular
-- As teclas são ordenadas pela frequência estatística de símbolos aparecendo em uma posição específica no arquivo.
-- Pode ser ativado ou desativado em `Settings > Touch > Predictive Keyboard`.
-
-> 💡 **Dica Pro**: As Teclas Preditivas substituem o Teclado Extra regular que alguns usuários podem preferir. As Teclas Preditivas são uma opção padrão na versão **Lite** do editor, e podem ser desativadas para recuperar o Teclado Extra regular.
-
-&nbsp;
-
-&nbsp;
-
-# <a name="file-navigation"></a>Navegação de Arquivos
-
-## <a name="file-navigation-overview"></a>Visão Geral
-
-- Existem múltiplos métodos para navegar entre arquivos
-- Você pode navegar pelos arquivos usando Arquivos no menu lateral
-- Você pode usar o breadcrumb para navegar pelos arquivos começando pelo diretório do arquivo atual
-- Você pode abrir Arquivos Recentes `Ctrl-O` para pesquisar rapidamente arquivos
-- Você pode usar o ícone "Locate" no menu lateral de Arquivos para identificar rapidamente os arquivos atuais
-- Os menus laterais de Controle de Origem e Pesquisa também oferecem maneiras únicas de navegar entre arquivos
-
-## <a name="file-navigation-tabs"></a>Gerenciamento de Abas de Arquivos
-
-### Comportamento das Abas
-
-- Os arquivos são automaticamente desafixados quando abertos inicialmente
-- As abas tornam-se fixadas quando edições são feitas
-
-### Opções de Classificação de Abas
-
-Os arquivos podem ser classificados por:
-
-- Ordem alfabética
-- Extensão do arquivo
-- Caminho do arquivo
-
-### Canais de Navegação Alternativos
-
-- **Menu de Controle de Origem**: Navegar pelos arquivos através do contexto de controle de versão
-- **Menu de Pesquisa**: Encontrar e acessar arquivos com base em critérios de pesquisa
-
-> 💡 **Dica Pro**: As Abas de Arquivo podem ser desativadas da visualização em `Settings > Appearance > Show File Tabs`. Veja _Modo Zen_ para maximizar o espaço de tela em dispositivos menores.
-
-&nbsp;
-
-&nbsp;
-
-# <a name="advanced-editing"></a>Edição Avançada
-
-## Usando o teclado Preditivo com eficiência
-
-### Seleção Básica
-
-- Toque duas vezes para selecionar uma palavra ou bloco de texto
-
-### Envolver Texto
-
-Envolva rapidamente o texto selecionado usando pares de parênteses ou aspas:
-
-- Parênteses: `( )`
-- Colchetes: `[ ]`
-- Chaves: `{ }`
-- Aspas simples: `' '`
-- Aspas duplas: `" "`
-
-### Navegação e Edição
-
-#### Pesquisa de Texto
-
-- `⌘ G`: Localizar próxima instância
-- `⌘ ⇧ G`: Localizar instância anterior
-
-#### Indentação
-
-- Selecione um bloco de texto
-- Pressione Tab para indentar
-
-&nbsp;
-
-## <a name="multiple-cursors"></a>Múltiplos Cursores
-
-### Configuração Rápida
-
-- Ative múltiplos cursores com a tecla Alt/Option! ✨
-- Navegue até `Settings > Touch > Show ⌥ Key` para ativar
-
-### Como Usar
-
-1. Selecione as teclas ⌥ e ⌘
-2. Clique para colocar os cursores exatamente onde você deseja
-3. Edite várias linhas simultaneamente com facilidade! 💻
-
-> 💡 **Dica Pro**: Edição multi-cursor = transformação de código ultrarrápida! ⚡️
-> Também é possível adicionar múltiplos cursores usando o comando da paleta de comandos `Add Cursor Above` e `Add Cursor Below` que adicionariam um cursor diretamente acima ou abaixo da posição atual do cursor.
-
-&nbsp;
-
-&nbsp;
-
-# <a name="enhanced-git-integration"></a>Suporte ao Git
-
-Veja o [guia Git](./git-support) para credenciais, gerenciamento de pull requests, inspeção de commits e acesso à Integração Git aprimorada.
-
-<a name="merge-conflict-resolution"></a>
-
-O Git básico inclui [resolução de conflitos](./git-support#merge-conflict-resolution) no visualizador com **Accept Current**, **Accept Incoming**, **Accept Both** e **Resolve**.
-
-## <a name="git-limitations"></a>Limitações do Git
-
-<a name="git-limitations-overview"></a>
-<a name="git-limitations-memory"></a>
-<a name="git-limitations-symlinks"></a>
-<a name="git-limitations-cli"></a>
-
-Android e iOS usam libgit2 nativo em projetos locais; o navegador usa isomorphic-git e projetos remotos, o binário Git do anfitrião. Veja [Limitações do Git](./git-support#git-limitations) para armazenamento, memória, links simbólicos e alternativas remotas.
-
-&nbsp;
-
-&nbsp;
-
-# <a name="zen-mode"></a>🌟 Modo Zen
-
-## Visão Geral
-
-O Modo Zen é uma configuração de editor encantadora e maximizadora de espaço projetada para transformar sua experiência de codificação em telas compactas.
-
-O modo Zen consiste em:
-
-- Desativar `Show Line Numbers` nas configurações
-- Desativar `Show File Tab`
-- Desativar `Touch Action Bar`
-
-### Recursos Principais
-
-#### 🧘‍♀️ Espaço de Tela Maximizado
-
-- **Adeus aos Números de Linha!**
-  - Libere o precioso espaço horizontal
-  - Evite que o texto pareça apertado
-  - Adote a aparência limpa e minimalista
-
-#### 🎨 Interface Simplificada
-
-- **Minimização da Barra de Ação**
-  - Diga adeus às barras de ferramentas desordenadas
-  - Utilize métodos de entrada alternativos:
-    - Botões de colar/recortar do teclado extra
-    - Atalhos de teclado (`Ctrl-C/Ctrl-V`)
-
-#### 📂 Navegação Simplificada
-
-- **Eliminação de Abas de Arquivo**
-  - `Ctrl-O` se torna seu novo melhor amigo de navegação
-  - Espaço de trabalho mais limpo
-  - Troca de contexto mais rápida
-
-> 💡 **Dica Pro**: O estilo de codificação de cada um não é o mesmo! Recomendamos experimentar com o Modo Zen para ver se ressoa com seu fluxo de trabalho. Seu ambiente de codificação perfeito está a apenas alguns toques de distância! 🌈✨
+Veja [Suporte ao Git](./git-support) para [tokens](./git-support#git-credentials), [pull requests](./git-support#pull-request-management), [conflitos de merge](./git-support#merge-conflict-resolution) e [limitações](./git-support#git-limitations).

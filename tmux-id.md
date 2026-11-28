@@ -1,6 +1,9 @@
 # <a name="tmux"></a>Menggunakan Tmux dengan Spck CLI
 
-Tmux (Terminal Multiplexer) memungkinkan sesi terminal berjalan secara independen dari jendela atau koneksi SSH yang memulainya. Bagi pengguna Spck CLI, ini berarti Anda dapat menjaga sesi tetap aktif saat koneksi terputus, berbagi sesi agen yang sedang berjalan antara desktop dan perangkat mobile, serta menjalankan CLI secara persisten di server jarak jauh meskipun koneksi SSH Anda terputus.
+Tmux membuat sesi terminal tetap berjalan setelah Anda menutup jendela atau koneksi SSH terputus. Gunakan untuk:
+
+- [Berbagi satu sesi antara komputer dan ponsel](#use-case-1-sharing-agent-sessions-across-desktop-and-mobile), misalnya agen AI yang sedang berjalan.
+- [Menjaga CLI tetap berjalan di server jarak jauh](#use-case-2-persistent-cli-on-a-remote-server) setelah SSH terputus.
 
 ## <a name="installation"></a>Instalasi
 
@@ -20,36 +23,20 @@ brew install tmux
 </div>
     <div class="ptabs-pane" data-tab="linux">
 
-**Ubuntu / Debian**
-
 ```bash
-sudo apt-get install tmux
-```
-
-**Fedora / RHEL**
-
-```bash
-sudo dnf install tmux
-```
-
-**Arch Linux**
-
-```bash
-sudo pacman -S tmux
+sudo apt-get install tmux   # Ubuntu / Debian
+sudo dnf install tmux       # Fedora / RHEL
+sudo pacman -S tmux         # Arch
 ```
 
 </div>
     <div class="ptabs-pane" data-tab="windows">
 
-Tmux berjalan secara native di Linux. Di Windows, gunakan [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/install), lalu instal tmux di dalam WSL.
-
-**Langkah 1 — Instal WSL (PowerShell sebagai Administrator):**
+Tmux memerlukan Linux. Instal [WSL](https://learn.microsoft.com/en-us/windows/wsl/install) dari PowerShell sebagai Administrator, lalu instal tmux di dalamnya:
 
 ```powershell
 wsl --install
 ```
-
-**Langkah 2 — Buka terminal WSL dan instal tmux:**
 
 ```bash
 sudo apt-get install tmux
@@ -59,55 +46,28 @@ sudo apt-get install tmux
   </div>
 </div>
 
-## <a name="use-case-1-sharing-agent-sessions-across-desktop-and-mobile"></a>Kasus Penggunaan 1: Berbagi Sesi Agen Antara Desktop dan Mobile
+## <a name="use-case-1-sharing-agent-sessions-across-desktop-and-mobile"></a>Berbagi sesi antara komputer dan ponsel
 
-Alur kerja tmux paling powerful bersama Spck CLI adalah memulai agen coding AI di desktop Anda dan melanjutkannya secara mulus dari perangkat mobile — atau sebaliknya. Keduanya melihat kondisi terminal yang persis sama termasuk riwayat gulir lengkap.
+1. Di komputer, mulai sesi bernama dan jalankan alat Anda di dalamnya:
 
-> 💡 **Tip**: Jika Anda menggunakan agen yang kompatibel dengan ACP (Claude Code, Codex, Gemini CLI), Anda dapat menjalankannya dari AI Chat Spck Editor tanpa berbagi terminal sama sekali. Lihat [Agen AI Coding di Mobile (ACP)](./cli-acp) — tmux tetap berguna untuk agen berbasis shell atau ketika Anda ingin melihat output mentah agen secara live di seluruh perangkat.
+   ```bash
+   tmux new -s code
+   claude
+   ```
 
-### Memulai Sesi di Desktop
+2. Di ponsel, hubungkan Spck Editor ke CLI, buka terminal, lalu attach:
 
-Buat sesi tmux bernama:
+   ```bash
+   tmux attach -t code
+   ```
 
-```bash
-tmux new -s code
-```
+Kedua layar menampilkan sesi langsung yang sama, termasuk riwayat gulirnya. Jalankan `tmux attach -t code` di komputer untuk melanjutkannya lagi.
 
-Jalankan agen AI di dalam sesi:
+> Untuk mengobrol dengan Claude Code, Codex, atau Gemini CLI alih-alih menonton terminalnya, gunakan [ACP](./cli-acp).
 
-```bash
-claude
-```
+## <a name="use-case-2-persistent-cli-on-a-remote-server"></a>Menjaga CLI tetap berjalan di server
 
-Agen berjalan di dalam tmux. Lepaskan koneksi kapan saja dengan menekan **Ctrl+B** lalu **D** — sesi dan semua yang berjalan di dalamnya terus berjalan di latar belakang.
-
-### Menghubungkan dari Mobile
-
-1. Buka Spck Editor dan hubungkan ke server CLI Anda
-2. Buka terminal dari panel terminal Spck Editor
-3. Hubungkan ke sesi tmux yang sedang berjalan:
-
-```bash
-tmux attach -t code
-```
-
-Anda melihat terminal yang persis sama seperti di desktop — termasuk agen yang berjalan, outputnya, dan riwayat gulir lengkap. Beberapa klien dapat terhubung secara bersamaan dan melihat output langsung.
-
-### Kembali ke Desktop
-
-Hubungkan kembali dari terminal mana pun kapan saja:
-
-```bash
-tmux attach -t code
-```
-
-## <a name="use-case-2-persistent-cli-on-a-remote-server"></a>Kasus Penggunaan 2: CLI Persisten di Server Jarak Jauh
-
-Jika Anda menjalankan Spck CLI di server jarak jauh melalui SSH, CLI akan berhenti saat sesi SSH berakhir — baik karena Anda menutup laptop, kehilangan Wi-Fi, maupun koneksi yang timeout. Tmux menjaga proses tetap berjalan di server terlepas dari kondisi koneksi Anda.
-
-### Pengaturan di Server Jarak Jauh
-
-SSH ke server Anda dan mulai sesi tmux bernama sebelum menjalankan CLI:
+Melalui SSH, CLI berhenti saat koneksi berakhir. Sebagai gantinya, jalankan CLI di dalam tmux:
 
 ```bash
 ssh user@your-server.com
@@ -115,83 +75,57 @@ tmux new -s spck
 spck
 ```
 
-CLI sekarang berjalan di dalam tmux di server. Tutup koneksi SSH — atau putuskan sepenuhnya — dan CLI tetap berjalan.
+Tekan **Ctrl+B**, lalu **D** untuk detach. Sekarang Anda dapat menutup SSH; CLI tetap berjalan dan Spck Editor masih dapat terhubung.
 
-### Menghubungkan Kembali Setelah Terputus
+Untuk kembali ke sesi itu nanti:
 
 ```bash
 ssh user@your-server.com
 tmux attach -t spck
 ```
 
-CLI melanjutkan tepat di mana ia berhenti. Klien mobile dapat terhubung kembali melalui server relay seperti biasa.
+## <a name="linux-service"></a>Alternatif: jalankan sebagai layanan Linux
 
-### Menampilkan Daftar Sesi yang Berjalan
+Agar CLI berjalan saat komputer menyala dan dimulai ulang jika crash, jalankan sebagai layanan systemd. [Claude Skill](./claude-skill) dapat menyiapkannya untuk Anda, atau lakukan secara manual:
 
-```bash
-tmux ls
-```
+1. Instal CLI secara global (`npm install -g spck`), lalu jalankan `spck` sekali di folder proyek agar CLI login dan menyimpan pengaturan Anda.
+2. Buat `/etc/systemd/system/spck-cli.service`. Gunakan nama pengguna Anda, path proyek Anda, dan output dari `which spck`:
 
-## <a name="linux-service"></a>Alternatif: Layanan Linux
+   ```ini
+   [Unit]
+   Description=Spck CLI
+   After=network-online.target
+   Wants=network-online.target
 
-Untuk pengaturan yang sepenuhnya otomatis yang memulai CLI saat boot tanpa manajemen tmux manual apa pun, jalankan Spck CLI sebagai layanan systemd.
+   [Service]
+   Type=simple
+   User=your-username
+   WorkingDirectory=/path/to/your/project
+   ExecStart=/usr/local/bin/spck
+   Restart=on-failure
+   RestartSec=5
 
-### Membuat File Layanan
+   [Install]
+   WantedBy=multi-user.target
+   ```
 
-```bash
-sudo nano /etc/systemd/system/spck-cli.service
-```
+3. Jalankan layanannya, lalu pastikan layanan itu berjalan:
 
-```ini
-[Unit]
-Description=Spck CLI Server
-After=network.target
+   ```bash
+   sudo systemctl daemon-reload
+   sudo systemctl enable --now spck-cli
+   sudo systemctl status spck-cli
+   journalctl -u spck-cli -f    # live logs
+   ```
 
-[Service]
-Type=simple
-User=your-username
-WorkingDirectory=/path/to/your/project
-ExecStart=/usr/bin/npx spck
-Restart=on-failure
-RestartSec=5
+## <a name="essential-tmux-commands"></a>Perintah tmux
 
-[Install]
-WantedBy=multi-user.target
-```
-
-Ganti `your-username` dan `/path/to/your/project` dengan nilai Anda yang sebenarnya. Jika Anda menginstal `spck` secara global (`npm install -g spck`), ganti `ExecStart` dengan output dari `which spck`.
-
-### Mengaktifkan dan Memulai
-
-```bash
-sudo systemctl daemon-reload
-sudo systemctl enable spck-cli
-sudo systemctl start spck-cli
-```
-
-### Memeriksa Status dan Log
-
-```bash
-# Lihat status
-sudo systemctl status spck-cli
-
-# Ikuti log langsung
-journalctl -u spck-cli -f
-```
-
-Layanan mulai otomatis setiap kali reboot dan memulai ulang sendiri jika proses mengalami crash.
-
-## <a name="essential-tmux-commands"></a>Perintah Tmux Penting
-
-| Perintah | Aksi |
+| Perintah | Tindakan |
 | --- | --- |
-| `tmux new -s name` | Membuat sesi bernama baru |
-| `tmux attach -t name` | Menghubungkan ke sesi yang sudah ada |
-| `tmux ls` | Menampilkan semua sesi |
-| `tmux kill-session -t name` | Menghentikan sesi |
-| Ctrl+B, D | Melepaskan dari sesi (tetap berjalan) |
-| Ctrl+B, C | Membuat jendela baru |
-| Ctrl+B, N | Beralih ke jendela berikutnya |
-| Ctrl+B, P | Beralih ke jendela sebelumnya |
-| Ctrl+B, [ | Masuk mode gulir (tombol panah / PgUp / PgDn) |
-| Q | Keluar dari mode gulir |
+| `tmux new -s name` | Memulai sesi bernama |
+| `tmux attach -t name` | Attach ke sesi |
+| `tmux ls` | Menampilkan daftar sesi |
+| `tmux kill-session -t name` | Mengakhiri sesi |
+| Ctrl+B, D | Detach (sesi tetap berjalan) |
+| Ctrl+B, C / N / P | Jendela baru / berikutnya / sebelumnya |
+| Ctrl+B, [ | Mode gulir (Q untuk keluar) |

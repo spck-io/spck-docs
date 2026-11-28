@@ -1,22 +1,21 @@
 # <a name="custom-snippets"></a>Custom Snippets
 
-Spck Editor's [Custom Snippets](./editor-lite#custom-snippets) feature lets you define reusable code templates that show up in the autocomplete list. This page provides ready-to-paste starter packs for the most common patterns across popular frameworks — so you can skip writing the boilerplate yourself.
+Ready-made snippet packs for popular frameworks. Import one and its snippets show up in autocomplete when you type their names.
 
-> **Availability:** Custom Snippets is a premium feature. It's unlocked with a [Gold subscription](https://spck.io/pricing) in the full Spck Editor, or as a one-time purchase via [Spck Editor Lite](./editor-lite).
+Custom Snippets needs [Spck Editor Lite](./editor-lite) or a [Gold plan](./plans#feature-access). To write your own, see [Custom Snippets in Lite](./editor-lite#custom-snippets).
 
-Each pack is a JSON config keyed by language mode (`javascript_ls` for the frontend frameworks, `python_ls` for the Python ones, `html_ls`/`css_ls` for template and style fragments). Pick a framework, hit **Copy JSON**, and paste it into the snippet configuration editor in Spck Editor.
+## <a name="how-to-use"></a>Import a pack
 
-## <a name="how-to-use"></a>How to Use
+1. Pick a pack below and tap **Copy JSON**.
+2. In Spck Editor, open **Settings → Editor → Custom Snippets**.
+3. Tap the **Code** icon at the top to edit the snippets as JSON.
+4. Paste, then tap **Update**.
 
-1. Pick a framework below and click **Copy JSON**.
-2. In Spck Editor, open `Settings > Editor > Custom Snippets`.
-3. Tap the **Code** icon (top of the snippet list) to edit the configuration as JSON.
-4. Paste the copied JSON in, then tap **Update** to overwrite your snippet configuration.
-5. The snippets will appear in your editor's autocomplete list as you type their trigger name.
+**Update replaces all your current snippets.** To keep them, merge the JSON before pasting.
 
-![Importing a custom snippet pack in Spck Editor](https://docs.spck.io/assets/gifs/custom-snippet-import.gif)
+![Importing a snippet pack in Spck Editor](https://docs.spck.io/assets/gifs/custom-snippet-import.gif)
 
-All snippets use tab-stop placeholders (`$1`, `$2`, `$0`) so the cursor jumps between editable positions after insertion. See the [Custom Snippets reference](./editor-lite#custom-snippets) for the placeholder syntax.
+Each pack is keyed by language: `javascript_ls`, `python_ls`, `html_ls`, or `css_ls`.
 
 ## <a name="snippet-packs"></a>Snippet Packs
 
@@ -177,24 +176,12 @@ All snippets use tab-stop placeholders (`$1`, `$2`, `$0`) so the cursor jumps be
 })();
 </script>
 
-## <a name="customizing"></a>Customizing the Snippets
+## <a name="customizing"></a>Make them your own
 
-These packs are starting points — most developers add their own patterns over time. You can edit any snippet directly inside the app:
+Edit any snippet in the app, or edit the downloaded JSON first. Each snippet is a `name` (what you type) and a `snippet` (what's inserted).
 
 ![Editing a custom snippet in Spck Editor](https://docs.spck.io/assets/gifs/custom-snippet-editing.gif)
 
-Useful additions to consider:
+Good snippets to add: page or component scaffolds for your project, test boilerplate, logging calls, and your usual API call with error handling.
 
-- **Component scaffolds** matching your project's file structure (e.g. a `page` snippet that includes your standard imports and layout wrapper).
-- **Test boilerplate** — your testing framework's `describe`/`it` structure with the imports you always need.
-- **Logging or telemetry** calls with your project-specific event names pre-filled.
-- **API client calls** — wrap your standard `fetch` / axios / SDK call pattern with error handling.
-
-The JSON format is straightforward — each snippet is just a `name` (what shows in autocomplete) and a `snippet` body. Edit the downloaded JSON in any text editor before pasting it into the snippet configuration.
-
-## <a name="see-also"></a>See Also
-
-- [Custom Snippets reference](./editor-lite#custom-snippets) — placeholder syntax, scoping, and how to manage snippets in-app.
-- [Spck Editor Lite](./editor-lite) — one-time-purchase version that includes Custom Snippets.
-- [Pricing](https://spck.io/pricing) — Gold subscription details for the full Spck Editor.
-- [Getting Started](./editor) — installation and an overview of Spck Editor features.
+<a name="see-also"></a>
